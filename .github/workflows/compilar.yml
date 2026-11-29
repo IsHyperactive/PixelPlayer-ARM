@@ -1,4 +1,4 @@
-name: Compilar y publicar Studium Portable
+name: Compilar Studium Portable
 
 on:
   push:
@@ -6,14 +6,6 @@ on:
     tags: ['v*']
   pull_request:
     branches: [main]
-  workflow_dispatch:
-    inputs:
-      authorize_release:
-        description: "Autoriza explícitamente actualizar/publicar la release v0.1.1"
-        required: true
-        default: false
-        type: boolean
-
 concurrency:
   group: studium-portable-${{ github.ref }}
   cancel-in-progress: true
@@ -278,137 +270,3 @@ jobs:
           if-no-files-found: error
           retention-days: 14
 
-  release:
-    name: Unificar publicación portable
-    if: github.event_name == 'workflow_dispatch' && inputs.authorize_release == true && github.ref == 'refs/tags/v0.1.1'
-    needs: [windows, linux, macos]
-    runs-on: ubuntu-24.04
-    permissions:
-      contents: write
-    steps:
-      - uses: actions/checkout@v4
-      - name: Descargar solo los paquetes portables
-        uses: actions/download-artifact@v4
-        with:
-          pattern: Studium-*-Portable
-          path: release-assets
-          merge-multiple: true
-      - name: Inventario y hashes
-        env:
-          SHA: ${{ github.sha }}
-          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
-          REPO_URL: ${{ github.server_url }}/${{ github.repository }}
-        run: |
-          cd release-assets
-          sha256sum * > SHA256SUMS.txt
-          {
-            echo "# <img src=\"https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/main/recursos/icono.svg\" width=\"72\" align=\"left\" alt=\"Icono Studium\" /> Studium Portable"
-            echo
-            echo "Una aplicación local-first para estudiar, organizar materiales y mantener tus sesiones de aprendizaje. Portable, sin cuentas y sin sincronización obligatoria."
-            echo
-            echo "## Qué puedes hacer"
-            echo "- **Biblioteca:** añade, edita, elimina, busca y filtra materiales por materia. Organiza apuntes, libros, enlaces y recursos."
-            echo "- **Notas:** escribe y guarda notas de estudio."
-            echo "- **Tarjetas de repaso:** crea tarjetas de pregunta/respuesta y repásalas con intervalos básicos."
-            echo "- **Sesiones de enfoque:** temporizador de 15, 25, 45 o 60 minutos; pausa, reinicio y registro de sesiones."
-            echo "- **Progreso:** consulta minutos de estudio, objetivos diarios, materiales, tarjetas pendientes y materias."
-            echo "- **Respaldo:** exporta e importa tus datos en JSON."
-            echo
-            echo "## Firma de Windows"
-            echo "La firma Authenticode es opcional en CI y requiere un certificado de firma de código configurado como GitHub Secrets. Sin certificado, los EXE directos de Windows quedan sin firmar; SmartScreen puede advertir."
-            echo
-            echo "## Qué hace Studium"
-            echo "- Importa PDF, EPUB, DOCX, TXT y Markdown y extrae texto en el dispositivo."
-            echo "- Crea resúmenes, esquemas, conceptos, preguntas, tarjetas y planes de estudio a partir del material importado."
-            echo "- El plan base es heurístico local; opcionalmente puedes ampliarlo con un modelo IA configurado para producir explicaciones, actividades y preguntas adicionales. La IA recibe extractos seleccionados, no necesariamente el documento completo; las citas se verifican contra el texto enviado."
-            echo "- Tutor IA conversacional con contexto recuperado de tu biblioteca, usando Ollama local o proveedores OpenAI-compatible (OpenAI o endpoint personalizado). El modelo no viene incluido ni es entrenado por Studium."
-            echo "- Los PDF escaneados requieren OCR, aún no incluido. Verifica respuestas, evidencias y preguntas generadas."
-            echo
-            echo "## Descargas"
-            echo "| Plataforma | Arquitectura | Formato |"
-            echo "|---|---|---|"
-            echo "| Windows | x64 | EXE directo |"
-            echo "| Windows | ARM64 | EXE directo |"
-            echo "| Linux | x64 | AppImage |"
-            echo "| Linux | ARM64 | AppImage |"
-            echo "| macOS | Intel x64 | ZIP con .app |"
-            echo "| macOS | Apple Silicon ARM64 | ZIP con .app |"
-            echo
-            echo "## Uso"
-            echo "- Windows: descarga Studium.exe y ejecútalo directamente. Requiere WebView2."
-            echo "- Linux: concede permiso de ejecución al AppImage y ábrelo. Puede necesitar FUSE 2."
-            echo "- macOS: extrae el ZIP y mueve/abre Studium.app. No está firmado ni notarizado."
-            echo "- Los datos se conservan en el directorio portable de Studium. Mantén el directorio completo."
-            echo
-            echo "## Integridad"
-            echo "Verifica los archivos con SHA256SUMS.txt."
-            echo
-            echo "## Build"
-            echo "- Commit: [${SHA}](${REPO_URL}/commit/${SHA})"
-            echo "- Workflow: [Ver compilación](${RUN_URL})"
-            echo
-            echo "## Limitaciones conocidas"
-            echo "No incluye OCR, exámenes automáticos, audio, anotación con lápiz, sincronización ni cuentas. Las funciones IA requieren configurar y conectar un proveedor/modelo; el modelo puede equivocarse, recibe extractos seleccionados y no está entrenado ni incluido en Studium. El plan heurístico local puede omitir detalles; comprueba las evidencias y preguntas."
-            echo
-            echo "## Sobre la versión"
-            echo "Lanzamiento oficial estable de Studium 0.1.1. Windows ofrece ejecutables EXE directos; Linux AppImage y macOS apps portables en ZIP. No incluye instaladores, DEB, DMG, APK ni versiones duplicadas."
-          } > RELEASE_NOTES.md
-      - name: Publicar una única release portable
-        uses: softprops/action-gh-release@v2
-        with:
-          tag_name: v0.1.1
-          name: Studium 0.1.1 — Lanzamiento oficial
-          target_commitish: ${{ github.sha }}
-          prerelease: false
-          make_latest: true
-          body_path: release-assets/RELEASE_NOTES.md
-          files: release-assets/*
-      - name: Verificar release estable y assets
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          set -euo pipefail
-          release="$(gh api "repos/${GITHUB_REPOSITORY}/releases/tags/v0.1.1")"
-          test "$(jq -r .prerelease <<< "$release")" = "false"
-          test "$(jq -r .tag_name <<< "$release")" = "v0.1.1"
-          assets="$(jq -r '.assets[].name' <<< "$release")"
-          for expected in "Studium-Windows-x64.exe" "Studium-Windows-arm64.exe" "Studium-0.1.1-Linux-x64.AppImage" "Studium-0.1.1-Linux-arm64.AppImage" "Studium-macOS-x64-Portable.zip" "Studium-macOS-arm64-Portable.zip" "RELEASE_NOTES.md" "SHA256SUMS.txt"; do
-            grep -Fxq "$expected" <<< "$assets" || { echo "Falta asset: $expected"; exit 1; }
-          done
-          echo "Release estable v0.1.1 verificada con los ocho assets esperados."
-      - name: Descargar y verificar contenido, SHA256 y formatos
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          set -euo pipefail
-          check="${RUNNER_TEMP}/release-check"
-          mkdir -p "${check}"
-          gh release download v0.1.1 --repo "${GITHUB_REPOSITORY}" --dir "${check}"
-          cd "${check}"
-          sha256sum -c SHA256SUMS.txt
-          test "$(wc -l < SHA256SUMS.txt)" -eq 6
-          for name in "Studium-Windows-x64.exe" "Studium-Windows-arm64.exe"; do
-            test -s "${name}"
-            file "${name}" | grep -q PE32
-            python3 -c 'import struct,sys; d=open(sys.argv[1],"rb").read(); p=struct.unpack_from("<I",d,0x3c)[0]; assert d[p:p+4]==bytes.fromhex("50450000"); machine=struct.unpack_from("<H",d,p+4)[0]; expected={"Studium-Windows-x64.exe":0x8664,"Studium-Windows-arm64.exe":0xAA64}[sys.argv[1]]; assert machine==expected, "wrong PE architecture"; assert struct.unpack_from("<H",d,p+24+68)[0]==2, "GUI subsystem not set"' "${name}"
-          done
-          for name in "Studium-0.1.1-Linux-x64.AppImage" "Studium-0.1.1-Linux-arm64.AppImage"; do
-            test -s "${name}"
-            file "${name}" | grep -q ELF
-          done
-          for name in "Studium-macOS-x64-Portable.zip" "Studium-macOS-arm64-Portable.zip"; do
-            test -s "${name}"
-            unzip -l "${name}" | grep -q "Studium.app/Contents/Info.plist"
-          done
-          for arch in x64 arm64; do
-            zip="Studium-macOS-${arch}-Portable.zip"
-            binary="${check}/studium-${arch}"
-            unzip -p "${zip}" "Studium.app/Contents/MacOS/studium" > "${binary}"
-            file "${binary}" | grep -q "Mach-O"
-            if [ "${arch}" = "x64" ]; then file "${binary}" | grep -q "x86_64"; else file "${binary}" | grep -q "arm64"; fi
-          done
-          if grep -Eiq 'compilación[[:space:]]+[0-9]+|build[[:space:]]+[0-9]+' RELEASE_NOTES.md; then
-            echo "Las notas contienen un número de compilación interno."
-            exit 1
-          fi
-          echo "Se verificaron los seis paquetes, sus hashes, los formatos y las notas públicas."
