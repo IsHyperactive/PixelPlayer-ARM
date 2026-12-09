@@ -19,11 +19,14 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 
 import com.kayoi.pixelplayerdesktop.data.model.Artist
 import com.kayoi.pixelplayerdesktop.data.model.QuickAccessType
@@ -79,6 +82,60 @@ fun ArtistsTab(
         val quickAccessItems by viewModel.quickAccessItems.collectAsState()
         val pinnedArtistIds = remember(quickAccessItems) {
             quickAccessItems.filter { it.type == QuickAccessType.ARTIST }.mapNotNull { it.targetKey.toLongOrNull() }.toSet()
+        }
+
+        val artistSongsById by produceState<Map<Long, List<Song>>>(
+            initialValue = emptyMap(),
+            songs,
+            artists
+        ) {
+            value = withContext(Dispatchers.Default) {
+                val tracksByArtist = artists.associate { it.id to mutableListOf<Song>() }
+                val artistNames = artists.map { it.id to it.name.trim().lowercase() }
+                val artistIdsByName = artists.associate { it.name.trim().lowercase() to it.id }
+
+                songs.forEach { song ->
+                    val matchedIds = LinkedHashSet<Long>()
+                    if (song.artistId != 0L) matchedIds.add(song.artistId)
+                    song.artists.forEach { songArtist ->
+                        if (songArtist.id != 0L) matchedIds.add(songArtist.id)
+                        artistIdsByName[songArtist.name.trim().lowercase()]?.let(matchedIds::add)
+                    }
+
+                    val rawArtist = song.artist.trim().lowercase()
+                    if (rawArtist.isNotEmpty()) {
+                        artistNames.forEach { (artistId, artistName) ->
+                            if (artistName.isNotEmpty() && rawArtist.contains(artistName)) {
+                                matchedIds.add(artistId)
+                            }
+                        }
+                    }
+
+                    matchedIds.forEach { artistId ->
+                        tracksByArtist[artistId]?.add(song)
+                    }
+                }
+
+                val trackOrder = compareBy<Song> { it.discNumber ?: 1 }
+                    .thenBy { if (it.trackNumber > 0) it.trackNumber else Int.MAX_VALUE }
+                    .thenBy { it.title.lowercase() }
+
+                tracksByArtist.mapValues { (_, tracks) ->
+                    tracks.groupBy { it.album.ifBlank { "Unknown Album" } }
+                        .map { (_, albumTracks) ->
+                            val maxYear = albumTracks.asSequence()
+                                .map { it.year }
+                                .filter { it > 0 }
+                                .maxOrNull() ?: 0
+                            maxYear to albumTracks.sortedWith(trackOrder)
+                        }
+                        .sortedWith(
+                            compareByDescending<Pair<Int, List<Song>>> { it.first }
+                                .thenBy { it.second.firstOrNull()?.album?.lowercase().orEmpty() }
+                        )
+                        .flatMap { it.second }
+                }
+            }
         }
         val artistsGridState = rememberLazyGridState()
         val artistsListState = rememberLazyListState()
@@ -151,33 +208,6 @@ fun ArtistsTab(
                         ((gridAvailableWidth + spacing) / (minSize + spacing)).toInt().coerceAtLeast(1)
                     }
 
-                    val songsForArtist: (Artist) -> List<Song> = remember(songs) {
-                        { artist ->
-                            val filtered = songs.filter { song ->
-                                (song.artistId != 0L && song.artistId == artist.id) ||
-                                song.artists.any { it.id == artist.id || it.name.equals(artist.name, ignoreCase = true) } ||
-                                song.artist.contains(artist.name, ignoreCase = true)
-                            }
-                            filtered.groupBy { it.album.ifBlank { "Unknown Album" } }
-                                .map { (_, songsInAlbum) ->
-                                    val maxYear = songsInAlbum.map { it.year }.filter { it > 0 }.maxOrNull()
-                                    Pair(
-                                        maxYear ?: 0,
-                                        songsInAlbum.sortedWith(
-                                            compareBy<Song> { it.discNumber ?: 1 }
-                                                .thenBy { if (it.trackNumber > 0) it.trackNumber else Int.MAX_VALUE }
-                                                .thenBy { it.title.lowercase() }
-                                        )
-                                    )
-                                }
-                                .sortedWith(
-                                    compareByDescending<Pair<Int, List<Song>>> { it.first }
-                                        .thenBy { it.second.firstOrNull()?.album?.lowercase().orEmpty() }
-                                )
-                                .flatMap { it.second }
-                        }
-                    }
-
                     if (isArtistsListView) {
                         LazyColumn(
                             state = artistsListState,
@@ -190,7 +220,7 @@ fun ArtistsTab(
                                 key = { _, it -> it.name },
                                 contentType = { _, _ -> "artist_list_item" }
                             ) { index, artist ->
-                                val artistSongs = remember(artist, songs) { songsForArtist(artist) }
+                                val artistSongs = artistSongsById[artist.id].orEmpty()
                                 val isPinned = artist.id in pinnedArtistIds
                                 val onTogglePin = remember(isPinned, artist) {
                                     { viewModel.togglePin("artist_${artist.id}", artist.name, QuickAccessType.ARTIST, artist.id.toString(), isPinned) }
@@ -229,7 +259,7 @@ fun ArtistsTab(
                                 key = { _, it -> it.name },
                                 contentType = { _, _ -> "artist_grid_item" }
                             ) { index, artist ->
-                                val artistSongs = remember(artist, songs) { songsForArtist(artist) }
+                                val artistSongs = artistSongsById[artist.id].orEmpty()
                                 val isPinned = artist.id in pinnedArtistIds
                                 val onTogglePin = remember(isPinned, artist) {
                                     { viewModel.togglePin("artist_${artist.id}", artist.name, QuickAccessType.ARTIST, artist.id.toString(), isPinned) }
