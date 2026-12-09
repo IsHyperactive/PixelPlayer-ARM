@@ -41,10 +41,10 @@ jobs:
       - name: Install 7-Zip
         shell: pwsh
         run: |
-          if (-not (Get-Command 7z -ErrorAction SilentlyContinue) -and -not (Test-Path "C:\\Program Files\\7-Zip\\7z.exe")) {
+          if (-not (Get-Command 7z -ErrorAction SilentlyContinue) -and -not (Test-Path "C:\Program Files\\7-Zip\\7z.exe")) {
             choco install 7zip -y --no-progress
           }
-          if (-not (Get-Command 7z -ErrorAction SilentlyContinue) -and -not (Test-Path "C:\\Program Files\\7-Zip\\7z.exe")) {
+          if (-not (Get-Command 7z -ErrorAction SilentlyContinue) -and -not (Test-Path "C:\Program Files\\7-Zip\\7z.exe")) {
             throw "7-Zip installation failed."
           }
 
