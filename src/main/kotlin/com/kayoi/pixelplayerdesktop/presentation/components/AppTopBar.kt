@@ -78,7 +78,7 @@ fun AppTopBar(
     BoxWithConstraints(
         modifier = modifier
             .fillMaxWidth()
-            .height(64.dp)
+            .height(72.dp)
     ) {
         val availableWidth = maxWidth
         val isNarrow = availableWidth < 780.dp
@@ -141,7 +141,7 @@ fun AppTopBar(
                     IconButton(
                         onClick = onGoBack,
                         enabled = canGoBack,
-                        modifier = Modifier.size(32.dp)
+                        modifier = Modifier.size(48.dp)
                     ) {
                         Icon(
                             painter = painterResource(Res.drawable.ic_automirrored_rounded_arrow_back),
@@ -160,7 +160,7 @@ fun AppTopBar(
                     IconButton(
                         onClick = onGoForward,
                         enabled = canGoForward,
-                        modifier = Modifier.size(32.dp)
+                        modifier = Modifier.size(48.dp)
                     ) {
                         Icon(
                             painter = painterResource(Res.drawable.ic_automirrored_rounded_arrow_forward),
@@ -252,7 +252,7 @@ fun AppTopBar(
                     ) {
                         Box(
                             modifier = Modifier
-                                .size(24.dp)
+                                .size(40.dp)
                                 .clip(CircleShape)
                                 .clickable { onSearchQueryChange("") },
                             contentAlignment = Alignment.Center
