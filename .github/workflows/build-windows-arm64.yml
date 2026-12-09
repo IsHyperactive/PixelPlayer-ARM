@@ -30,11 +30,11 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Set up JDK 21
+      - name: Set up JDK 22
         uses: actions/setup-java@v5
         with:
           distribution: temurin
-          java-version: "21"
+          java-version: "22"
           architecture: aarch64
           cache: gradle
 
@@ -74,11 +74,11 @@ jobs:
             throw "Expected native Windows ARM64. OSArchitecture=$osArch; PROCESSOR_ARCHITECTURE=$env:PROCESSOR_ARCHITECTURE; PROCESSOR_ARCHITEW6432=$env:PROCESSOR_ARCHITEW6432"
           }
 
-      - name: Set up JDK 21 ARM64
+      - name: Set up JDK 22 ARM64
         uses: actions/setup-java@v5
         with:
           distribution: temurin
-          java-version: "21"
+          java-version: "22"
           architecture: aarch64
           cache: gradle
 
