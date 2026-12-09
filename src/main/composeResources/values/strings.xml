@@ -557,4 +557,6 @@
     <string name="eq_sliders">Sliders</string>
     <string name="eq_graph">Graph</string>
     <string name="eq_hybrid">Hybrid</string>
+    <string name="common_retry">Retry</string>
+    <string name="playlist_dismissed">Playlist dismissed</string>
 </resources>
