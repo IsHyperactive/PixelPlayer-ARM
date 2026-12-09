@@ -6,7 +6,6 @@ on:
   push:
     branches:
       - main
-      - migration/pixelplayer-arm64
     paths:
       - "src/**"
       - "build.gradle.kts"
@@ -25,7 +24,7 @@ concurrency:
 jobs:
   functional-tests:
     name: Functional tests
-    runs-on: ubuntu-24.04
+    runs-on: windows-11-arm
     timeout-minutes: 30
     steps:
       - name: Checkout
@@ -36,11 +35,16 @@ jobs:
         with:
           distribution: temurin
           java-version: "21"
-          architecture: x64
+          architecture: aarch64
           cache: gradle
 
+      - name: Verify native ARM64 runner
+        shell: pwsh
+        run: |
+          if ([System.Runtime.InteropServices.RuntimeInformation]::OSArchitecture.ToString() -ne 'Arm64') { throw 'Tests must run on native Windows ARM64.' }
       - name: Run complete test suite
-        run: ./gradlew test --no-daemon --stacktrace
+        shell: pwsh
+        run: .\gradlew.bat test --no-daemon --stacktrace
 
   build-windows-arm64:
     name: Native Windows ARM64 package
