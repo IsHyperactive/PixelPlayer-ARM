@@ -522,4 +522,11 @@
     <string name="settings_clear_saved_speeds_title">¿Borrar todas las velocidades guardadas?</string>
     <string name="settings_clear_saved_speeds_message">Se eliminarán las velocidades personalizadas de las %1$d canciones guardadas y se restablecerán los valores predeterminados.</string>
     <string name="common_unknown">Desconocido</string>
+
+    <string name="update_available_title">Actualización disponible</string>
+    <string name="update_available_version">%1$s ya está disponible (versión actual: v%2$s)</string>
+    <string name="update_release_notes">Notas de la versión</string>
+    <string name="update_skip_notification">No volver a avisarme de esta versión</string>
+    <string name="update_view_release">Ver versión</string>
+    <string name="update_later">Más tarde</string>
 </resources>
