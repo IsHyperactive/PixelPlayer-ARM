@@ -13,7 +13,7 @@ permissions:
 
 jobs:
   dispatch-stable-release:
-    if: contains(github.event.head_commit.added, '.github/workflows/publish-stable-once.yml')
+    if: github.event.head_commit.message != 'chore: remove one-time stable release trigger'
     runs-on: ubuntu-latest
     steps:
       - name: Dispatch the official Windows ARM64 stable release
@@ -24,19 +24,19 @@ jobs:
             const repo = context.repo.repo;
             const path = ".github/workflows/publish-stable-once.yml";
 
+            const { data: file } = await github.rest.repos.getContent({
+              owner,
+              repo,
+              path,
+              ref: "main"
+            });
+
             await github.rest.actions.createWorkflowDispatch({
               owner,
               repo,
               workflow_id: "release.yml",
               ref: "main",
               inputs: { release_type: "stable" }
-            });
-
-            const { data: file } = await github.rest.repos.getContent({
-              owner,
-              repo,
-              path,
-              ref: "main"
             });
 
             await github.rest.repos.deleteFile({
