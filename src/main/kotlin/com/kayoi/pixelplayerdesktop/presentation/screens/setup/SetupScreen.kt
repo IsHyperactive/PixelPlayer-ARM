@@ -553,7 +553,7 @@ private fun FeatureHighlightCard(
             Surface(
                 shape = CircleShape,
                 color = colors.primaryContainer.copy(alpha = 0.7f),
-                modifier = Modifier.size(36.dp)
+                modifier = Modifier.size(48.dp)
             ) {
                 Box(contentAlignment = Alignment.Center) {
                     Icon(
@@ -780,7 +780,7 @@ private fun DirectoryItemCard(
 
             IconButton(
                 onClick = onRemove,
-                modifier = Modifier.size(32.dp)
+                modifier = Modifier.size(48.dp)
             ) {
                 Icon(
                     painter = painterResource(Res.drawable.ic_rounded_close),
@@ -847,7 +847,7 @@ private fun PreferencesStepContent(
                 Surface(
                     shape = RoundedCornerShape(12.dp),
                     color = colors.secondaryContainer,
-                    modifier = Modifier.size(38.dp)
+                    modifier = Modifier.size(48.dp)
                 ) {
                     Box(contentAlignment = Alignment.Center) {
                         Icon(
@@ -907,7 +907,7 @@ private fun PreferencesStepContent(
                     Surface(
                         shape = RoundedCornerShape(12.dp),
                         color = colors.secondaryContainer,
-                        modifier = Modifier.size(38.dp)
+                        modifier = Modifier.size(48.dp)
                     ) {
                         Box(contentAlignment = Alignment.Center) {
                             Icon(
@@ -956,7 +956,7 @@ private fun PreferencesStepContent(
                     Surface(
                         shape = RoundedCornerShape(12.dp),
                         color = colors.secondaryContainer,
-                        modifier = Modifier.size(38.dp)
+                        modifier = Modifier.size(48.dp)
                     ) {
                         Box(contentAlignment = Alignment.Center) {
                             Icon(
