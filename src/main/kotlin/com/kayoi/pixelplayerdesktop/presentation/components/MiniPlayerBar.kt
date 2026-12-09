@@ -301,7 +301,7 @@ fun MiniPlayerBar(
                         AppTooltip("Stop & Close") {
                             IconButton(
                                 onClick = onCloseClick,
-                                modifier = Modifier.size(44.dp)
+                                modifier = Modifier.size(48.dp)
                             ) {
                                 Icon(
                                     painter = painterResource(Res.drawable.ic_rounded_close),
@@ -466,7 +466,7 @@ fun MiniPlayerBar(
                             AppTooltip(if (isBuffering) "Buffering…" else if (isPlaying) "Pause" else "Play") {
                                 FilledIconButton(
                                     onClick = onPlayPauseClick,
-                                    modifier = Modifier.size(if (isMedium) 36.dp else 40.dp),
+                                    modifier = Modifier.size(48.dp),
                                     shape = RoundedCornerShape(playPauseCorner),
                                     colors = IconButtonDefaults.filledIconButtonColors(
                                         containerColor = colors.primary,
@@ -492,7 +492,7 @@ fun MiniPlayerBar(
                             AppTooltip("Next") {
                                 FilledIconButton(
                                     onClick = onNextClick,
-                                    modifier = Modifier.size(if (isMedium) 36.dp else 40.dp),
+                                    modifier = Modifier.size(48.dp),
                                     shape = CircleShape,
                                     colors = IconButtonDefaults.filledIconButtonColors(
                                         containerColor = colors.onPrimary,
@@ -515,7 +515,7 @@ fun MiniPlayerBar(
                             AppTooltip(repeatLabel) {
                                 FilledIconButton(
                                     onClick = onCycleRepeat,
-                                    modifier = Modifier.size(if (isMedium) 32.dp else 36.dp),
+                                    modifier = Modifier.size(48.dp),
                                     shape = CircleShape,
                                     colors = IconButtonDefaults.filledIconButtonColors(
                                         containerColor = if (repeatMode > 0) colors.primary else Color.Transparent,
