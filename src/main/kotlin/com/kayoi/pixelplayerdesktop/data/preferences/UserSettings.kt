@@ -19,7 +19,8 @@ data class UserSettings(
     val isMuted: Boolean = false,
     val isShuffleEnabled: Boolean = false,
     val repeatMode: Int = 0, // 0: OFF, 1: ALL, 2: ONE
-    val fetchDeezerArtistImages: Boolean = false,
+    val fetchDeezerArtistImages: Boolean = true,
+    val artistImagesPreferenceInitialized: Boolean = false,
     val fetchOnlineLyrics: Boolean = false,
     val excludedDirectories: List<String> = emptyList(),
     val artistDelimiters: List<String> = listOf("/", ";", ",", "+", "&"),
