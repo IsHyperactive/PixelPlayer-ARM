@@ -26,6 +26,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.withContext
 
 import com.kayoi.pixelplayerdesktop.data.model.Album
@@ -91,6 +92,7 @@ fun AlbumsTab(
             songs,
             albums
         ) {
+            delay(120)
             value = withContext(Dispatchers.Default) {
                 val songsByAlbumId = songs.asSequence()
                     .filter { it.albumId != 0L }
