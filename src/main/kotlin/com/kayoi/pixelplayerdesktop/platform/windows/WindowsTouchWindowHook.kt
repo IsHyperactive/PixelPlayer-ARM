@@ -13,7 +13,13 @@ import java.awt.event.ComponentAdapter
 import java.awt.event.ComponentEvent
 import javax.swing.SwingUtilities
 
-/** Bridges native WM_POINTER input from the frame and Skiko child windows into Compose. */
+/**
+ * Bridges native WM_POINTER input from the frame and Skiko's direct child HWNDs into Compose.
+ *
+ * Keep the native callback surface deliberately small: every subclassed HWND sends *all* of its
+ * window messages through the JVM callback, not only WM_POINTER. Recursively subclassing every
+ * descendant adds avoidable work to the UI thread and can make normal painting/input feel sluggish.
+ */
 internal class WindowsTouchWindowHook private constructor(
     private val window: Window,
     private val touchInput: WindowsTouchInput,
@@ -26,10 +32,15 @@ internal class WindowsTouchWindowHook private constructor(
 
     private val subclasses = linkedMapOf<Long, Subclass>()
     private var closed = false
+    private var refreshScheduled = false
 
     private val componentListener = object : ComponentAdapter() {
         override fun componentShown(event: ComponentEvent?) = scheduleRefresh()
-        override fun componentResized(event: ComponentEvent?) = scheduleRefresh()
+        override fun componentResized(event: ComponentEvent?) {
+            // The Skiko canvas is normally created during show. Retry on resize only until
+            // a child HWND has been found; do not enumerate the window tree during resize drags.
+            if (subclasses.size <= 1) scheduleRefresh()
+        }
     }
 
     fun install() {
@@ -40,7 +51,12 @@ internal class WindowsTouchWindowHook private constructor(
     }
 
     private fun scheduleRefresh() {
-        if (!closed) SwingUtilities.invokeLater(::refreshChildWindows)
+        if (closed || refreshScheduled) return
+        refreshScheduled = true
+        SwingUtilities.invokeLater {
+            refreshScheduled = false
+            refreshChildWindows()
+        }
     }
 
     private fun refreshChildWindows() {
@@ -49,10 +65,15 @@ internal class WindowsTouchWindowHook private constructor(
         val nativeHandle = Native.getComponentPointer(window) ?: return
         val root = HWND(nativeHandle)
         subclass(root)
-        User32.INSTANCE.EnumChildWindows(root, WinUser.WNDENUMPROC { child, _ ->
+
+        // WM_POINTER is delivered to the Skiko canvas child. Walk only direct children,
+        // matching Compose Desktop's HWND layout; EnumChildWindows recursively hooks unrelated
+        // descendants too, multiplying callbacks for every ordinary Windows message.
+        var child = User32.INSTANCE.GetWindow(root, WinUser.GW_CHILD)
+        while (child != null && Pointer.nativeValue(child.pointer) != 0L) {
             subclass(child)
-            true
-        }, null)
+            child = User32.INSTANCE.GetWindow(child, WinUser.GW_HWNDNEXT)
+        }
     }
 
     private fun subclass(hwnd: HWND) {
