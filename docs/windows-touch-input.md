@@ -42,7 +42,8 @@ The current UI paths that must be covered by touch validation are:
 
 - Native pointer events are forwarded once at the HWND boundary; individual screens must not install competing global touch handlers.
 - Compose `LazyColumn`, `LazyVerticalGrid`, and `verticalScroll` own scrolling. Nested scroll containers must keep their existing nested-scroll hierarchy.
-- Seek/volume sliders keep a 48 dp interaction height and own horizontal drag gestures. Vertical movement must not alter their values.
+- The playback seek slider keeps a 56 dp interaction height; volume and other horizontal sliders retain at least a 48 dp interaction height. They own horizontal drag gestures, and vertical movement must not alter their values.
+- Equalizer band sliders expose a 48 dp-wide interaction target while keeping the rendered track and thumb visually narrow.
 - The custom fast-scroll thumb keeps its visual width but exposes a minimum 44 dp touch hit area.
 - Queue reordering remains a deliberate long-press/drag operation; a normal drag beginning on the list background must scroll instead.
 - Dialog content scrolls inside its own viewport and must not scroll the screen behind the modal.
