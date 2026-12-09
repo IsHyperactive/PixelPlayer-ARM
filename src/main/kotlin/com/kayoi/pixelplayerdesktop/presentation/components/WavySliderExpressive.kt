@@ -98,7 +98,7 @@ fun WavySliderExpressive(
         modifier = modifier
             .graphicsLayer { }
             .fillMaxWidth()
-            .height(28.dp)
+            .height(48.dp)
             .pointerInput(enabled) {
                 if (!enabled) return@pointerInput
                 detectTapGestures { offset ->
