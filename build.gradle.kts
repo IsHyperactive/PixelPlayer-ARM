@@ -134,10 +134,10 @@ kotlin {
 }
 
 val functionalTestLauncher = javaToolchains.launcherFor {
-    // Compile/package with JDK 25 for the FFM touch bridge, but execute tests on JDK 21.
-    // Microsoft OpenJDK 25.0.5 ARM64 currently crashes inside KERNELBASE while running
+    // Use the same supported ARM64 JDK for compilation, packaging, and tests.
+    // Microsoft OpenJDK 25.0.5 ARM64 crashed inside KERNELBASE while running
     // the existing native-backed test suite; tests do not need the FFM runtime.
-    languageVersion.set(JavaLanguageVersion.of(21))
+    languageVersion.set(JavaLanguageVersion.of(23))
 }
 
 tasks.test {

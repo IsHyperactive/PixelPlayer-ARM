@@ -5,7 +5,7 @@ PixelPlayer integrates `dev.nihildigit:compose-windows-touch:0.1.0` to forward n
 ## Runtime requirements
 
 - Windows 10 or later, x64 or ARM64.
-- JDK 25 (the Windows package bundles its runtime).
+- JDK 23 (the Windows package bundles its runtime).
 - Compose Multiplatform Desktop 1.12.x. The bridge reflects into Compose internals and must be revalidated whenever Compose changes.
 
 ## Integration
