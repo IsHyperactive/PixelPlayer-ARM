@@ -1,4 +1,6 @@
 import java.net.URI
+import java.nio.ByteBuffer
+import java.nio.ByteOrder
 
 plugins {
     kotlin("jvm") version "2.4.20"
@@ -258,14 +260,14 @@ tasks.register("setupMpvWindows") {
                 false
             } else {
                 val bytes = dll.readBytes()
-                val peOffset = java.nio.ByteBuffer.wrap(bytes)
-                    .order(java.nio.ByteOrder.LITTLE_ENDIAN)
+                val peOffset = ByteBuffer.wrap(bytes)
+                    .order(ByteOrder.LITTLE_ENDIAN)
                     .getInt(0x3c)
                 if (peOffset < 0 || peOffset + 6 > bytes.size) {
                     false
                 } else {
-                    val machine = java.nio.ByteBuffer.wrap(bytes)
-                        .order(java.nio.ByteOrder.LITTLE_ENDIAN)
+                    val machine = ByteBuffer.wrap(bytes)
+                        .order(ByteOrder.LITTLE_ENDIAN)
                         .getShort(peOffset + 4).toInt() and 0xffff
                     machine == expectedMachine
                 }
@@ -325,14 +327,14 @@ tasks.register("setupMpvWindows") {
         if (bytes.size < 0x40) {
             throw GradleException("The extracted libmpv-2.dll is too small to be a valid PE binary.")
         }
-        val peOffset = java.nio.ByteBuffer.wrap(bytes)
-            .order(java.nio.ByteOrder.LITTLE_ENDIAN)
+        val peOffset = ByteBuffer.wrap(bytes)
+            .order(ByteOrder.LITTLE_ENDIAN)
             .getInt(0x3c)
         if (peOffset < 0 || peOffset + 6 > bytes.size) {
             throw GradleException("The extracted libmpv-2.dll has an invalid PE header.")
         }
-        val machine = java.nio.ByteBuffer.wrap(bytes)
-            .order(java.nio.ByteOrder.LITTLE_ENDIAN)
+        val machine = ByteBuffer.wrap(bytes)
+            .order(ByteOrder.LITTLE_ENDIAN)
             .getShort(peOffset + 4).toInt() and 0xffff
         val expectedMachine = if (mpvArch == "aarch64") 0xAA64 else 0x8664
         if (machine != expectedMachine) {
