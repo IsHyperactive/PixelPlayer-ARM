@@ -36,11 +36,6 @@ jobs:
           distribution: temurin
           java-version: "23.0.2"
           architecture: aarch64
-        uses: actions/setup-java@v6
-        with:
-          distribution: temurin
-          java-version: "23.0.2"
-          architecture: aarch64
           cache: gradle
 
       - name: Verify native ARM64 runner
@@ -80,6 +75,14 @@ jobs:
           if ($osArch -ne "Arm64" -or $env:PROCESSOR_ARCHITECTURE -ne "ARM64") {
             throw "Expected native Windows ARM64. OSArchitecture=$osArch; PROCESSOR_ARCHITECTURE=$env:PROCESSOR_ARCHITECTURE; PROCESSOR_ARCHITEW6432=$env:PROCESSOR_ARCHITEW6432"
           }
+
+      - name: Set up JDK 23 ARM64
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: "23.0.2"
+          architecture: aarch64
+          cache: gradle
 
       - name: Validate Gradle Wrapper and configure Gradle
         uses: gradle/actions/setup-gradle@v4
