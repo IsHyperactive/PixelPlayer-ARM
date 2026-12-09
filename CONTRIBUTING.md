@@ -1,24 +1,101 @@
-# Contribuir a Studium
+# Contributing to PixelPlayer Desktop
 
-Gracias por contribuir.
+Thank you for your interest in contributing to PixelPlayer Desktop! Whether you are fixing bugs, proposing new features, improving documentation, or optimizing performance, your contributions are greatly appreciated.
 
-## Antes de empezar
-- Revisa [las incidencias abiertas](https://github.com/IsHyperactive/Studium/issues) para evitar duplicar trabajo.
-- Para cambios grandes, abre primero una incidencia y describe la propuesta.
-- No introduzcas dependencias, funciones o cambios de arquitectura sin justificar y revisar su impacto.
+---
 
-## Flujo de trabajo
-1. Crea una rama descriptiva desde `main`, por ejemplo `feat/import-material` o `fix/reader-layout`.
-2. Mantén cada commit enfocado y pequeño.
-3. Usa mensajes en español con prefijo: `feat:`, `fix:`, `docs:`, `ci:` o `chore:`.
-4. Abre un Pull Request contra `main` y completa la plantilla.
-5. Explica las pruebas realizadas y las plataformas afectadas.
+## Code of Conduct & Standards
 
-## Calidad
-- No declares que una compilación o prueba pasó si no se ejecutó.
-- No incluyas secretos, credenciales, archivos locales ni datos personales.
-- Conserva la estructura existente salvo que el cambio aprobado requiera modificarla.
-- Prioriza accesibilidad, controles táctiles cómodos y adaptación a distintos tamaños de pantalla.
+- Be respectful and constructive in all discussions, issues, and pull requests.
+- Ensure all code conforms to Kotlin coding standards and project formatting.
+- Respect user privacy: PixelPlayer Desktop is an offline-first application with zero telemetry.
 
-## Estado actual
-El repositorio aún no contiene el código de la aplicación. Hasta que se incorpore, las contribuciones deben limitarse a documentación y preparación del repositorio, salvo que se añada código de forma explícita.
+---
+
+## Development Prerequisites
+
+Before setting up the project, make sure you have the following installed:
+
+- **JDK 21** (Eclipse Temurin or OpenJDK recommended)
+- **Git**
+- **libmpv** runtime:
+  - **Linux (Ubuntu/Debian)**: `sudo apt install libmpv2 libmpv-dev mpv`
+  - **Linux (Fedora)**: `sudo dnf install mpv-libs mpv`
+  - **macOS**: `brew install mpv`
+  - **Windows**: Bundled automatically by the Gradle build scripts during execution.
+
+---
+
+## Getting Started
+
+1. **Fork the repository** on GitHub.
+2. **Clone your fork** locally:
+   ```bash
+   git clone https://github.com/adlifarizi/PixelPlayerDesktop.git
+   cd PixelPlayerDesktop
+   ```
+3. **Run the desktop app** in development mode:
+   ```bash
+   # Linux / macOS
+   ./gradlew run
+
+   # Windows
+   .\gradlew.bat run
+   ```
+
+---
+
+## Building & Verification
+
+Before submitting any code changes, ensure that your code compiles, builds distributable artifacts, and passes all checks:
+
+```bash
+# Run tests and checks
+./gradlew check
+
+# Package application locally for your OS
+./gradlew createDistributable
+```
+
+---
+
+## Commit Guidelines
+
+We follow [Conventional Commits](https://www.conventionalcommits.org/) to maintain a clean git history and power automated changelog generation:
+
+| Type | Purpose | Example |
+| --- | --- | --- |
+| `feat` | New user-facing feature or enhancement | `feat: add word-level synchronized lyrics support` |
+| `fix` | Bug fix | `fix: restore persisted volume on startup` |
+| `perf` | Performance optimization | `perf: optimize artwork decoding and memory caching` |
+| `refactor` | Code restructuring without behavioral change | `refactor: migrate audio engine from vlcj to libmpv` |
+| `build` | Build system, packaging, or dependency updates | `build: streamline desktop packaging and jvm options` |
+| `ci` | CI/CD workflow updates | `ci: create github releases as draft` |
+| `docs` | Documentation updates | `docs: polish and modernize README structure` |
+| `chore` | General maintenance tasks | `chore: update license headers` |
+
+---
+
+## Submitting Pull Requests
+
+1. **Create a branch** for your feature or fix from `main`:
+   ```bash
+   git checkout -b feat/my-awesome-feature
+   ```
+2. **Make your changes** and keep commits atomic and well-described.
+3. **Run verification** (`./gradlew check`) to make sure tests pass.
+4. **Push the branch** to your fork:
+   ```bash
+   git push origin feat/my-awesome-feature
+   ```
+5. **Open a Pull Request** against the `main` branch:
+   - Provide a concise summary of the changes and motivation.
+   - Attach screenshots or recordings if the changes affect the UI.
+   - Link any related issues (`Fixes #123`).
+
+---
+
+## Reporting Issues & Feature Requests
+
+- **Bug Reports**: Include your OS version, steps to reproduce, expected vs. actual behavior, and relevant logs if available.
+- **Feature Requests**: Describe the problem you're trying to solve, why the feature is needed, and any alternative solutions considered.
