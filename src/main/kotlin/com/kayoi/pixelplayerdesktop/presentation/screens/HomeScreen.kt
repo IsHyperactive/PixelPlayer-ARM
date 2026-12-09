@@ -39,6 +39,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -61,6 +62,8 @@ import com.kayoi.pixelplayerdesktop.presentation.components.DailyMixSection
 import com.kayoi.pixelplayerdesktop.presentation.components.RecentlyPlayedSection
 import com.kayoi.pixelplayerdesktop.presentation.components.StatsOverviewCard
 import com.kayoi.pixelplayerdesktop.utils.shapes.RoundedStarShape
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 
 @Composable
 fun HomeScreen(
@@ -103,14 +106,21 @@ fun HomeScreen(
         favoriteSongs.map { it.id }.toSet()
     }
 
-    val yourMixSongs = remember(songs, favoriteIds) {
-        val mix = dailyMixManager.generateYourMix(songs, favoriteIds)
-        if (mix.isNotEmpty()) mix else songs
+    val homeMixes by produceState(
+        initialValue = songs.take(60) to songs.take(30),
+        songs,
+        favoriteIds
+    ) {
+        value = withContext(Dispatchers.Default) {
+            val yourMix = dailyMixManager.generateYourMix(songs, favoriteIds)
+                .ifEmpty { songs.take(60) }
+            val dailyMix = dailyMixManager.generateDailyMix(songs, favoriteIds, limit = 30)
+                .ifEmpty { songs.take(30) }
+            yourMix to dailyMix
+        }
     }
-
-    val dailyMixSongs = remember(songs, favoriteIds) {
-        dailyMixManager.generateDailyMix(songs, favoriteIds, limit = 30)
-    }
+    val yourMixSongs = homeMixes.first
+    val dailyMixSongs = homeMixes.second
 
     if (songs.isEmpty()) {
         HomeEmptyState(
