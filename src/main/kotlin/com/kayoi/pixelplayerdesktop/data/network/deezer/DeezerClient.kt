@@ -220,19 +220,28 @@ object DeezerClient {
 
     private fun pruneDiskCacheLocked() {
         val files = cacheDir.listFiles()?.filter { it.isFile } ?: return
-        var totalBytes = files.sumOf { it.length() }
-        var remainingFiles = files.size
-        if (totalBytes <= MAX_DISK_CACHE_BYTES && remainingFiles <= MAX_DISK_CACHE_FILES) return
+        val validFiles = mutableListOf<File>()
+        var totalBytes = 0L
 
-        for (file in files.sortedBy { it.lastModified() }) {
+        files.forEach { file ->
             val size = file.length()
             val isInvalidCacheEntry = file.name.endsWith(".tmp") ||
                 size <= 0L ||
                 size > MAX_IMAGE_BYTES.toLong()
-            if (!isInvalidCacheEntry &&
-                totalBytes <= MAX_DISK_CACHE_BYTES &&
-                remainingFiles <= MAX_DISK_CACHE_FILES
-            ) break
+            if (isInvalidCacheEntry) {
+                file.delete()
+            } else {
+                validFiles += file
+                totalBytes += size
+            }
+        }
+
+        var remainingFiles = validFiles.size
+        if (totalBytes <= MAX_DISK_CACHE_BYTES && remainingFiles <= MAX_DISK_CACHE_FILES) return
+
+        for (file in validFiles.sortedBy { it.lastModified() }) {
+            if (totalBytes <= MAX_DISK_CACHE_BYTES && remainingFiles <= MAX_DISK_CACHE_FILES) break
+            val size = file.length()
             if (file.delete()) {
                 totalBytes -= size
                 remainingFiles--
