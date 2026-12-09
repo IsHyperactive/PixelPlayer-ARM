@@ -1,5 +1,16 @@
 package com.kayoi.pixelplayerdesktop.presentation.components
 
+import com.kayoi.pixelplayerdesktop.generated.resources.common_cover_image
+import com.kayoi.pixelplayerdesktop.generated.resources.common_cover_preview
+import com.kayoi.pixelplayerdesktop.generated.resources.common_playlist_name
+import com.kayoi.pixelplayerdesktop.generated.resources.common_playlist_name_hint
+import com.kayoi.pixelplayerdesktop.generated.resources.common_choose_image
+import com.kayoi.pixelplayerdesktop.generated.resources.common_change
+import com.kayoi.pixelplayerdesktop.generated.resources.common_remove
+import com.kayoi.pixelplayerdesktop.generated.resources.common_cancel
+
+import org.jetbrains.compose.resources.stringResource
+
 import java.io.File
 import java.util.UUID
 import javax.imageio.ImageIO
@@ -136,6 +147,7 @@ fun CreatePlaylistDialog(
 ) {
     TrackDialogInput()
     val colors = MaterialTheme.colorScheme
+    val coverImagePickerTitle = stringResource(Res.string.common_cover_image)
     val scope = rememberCoroutineScope()
     var playlistName by remember { mutableStateOf(initialName) }
     val focusRequester = remember { FocusRequester() }
@@ -194,7 +206,7 @@ fun CreatePlaylistDialog(
         scope.launch {
             val file = FileKit.openFilePicker(
                 type = FileKitType.Image,
-                dialogSettings = FileKitDialogSettings(title = "Select Playlist Cover Image")
+                dialogSettings = FileKitDialogSettings(title = coverImagePickerTitle)
             )
             if (file != null) {
                 selectedImagePath = file.file.absolutePath
@@ -281,7 +293,7 @@ fun CreatePlaylistDialog(
                                         ) {
                                             Image(
                                                 bitmap = bitmap,
-                                                contentDescription = "Cover preview",
+                                                contentDescription = stringResource(Res.string.common_cover_preview),
                                                 contentScale = ContentScale.Crop,
                                                 modifier = Modifier.fillMaxSize()
                                             )
@@ -347,8 +359,8 @@ fun CreatePlaylistDialog(
                 OutlinedTextField(
                     value = playlistName,
                     onValueChange = { playlistName = it },
-                    label = { Text("Playlist name") },
-                    placeholder = { Text("Enter a name for your playlist") },
+                    label = { Text(stringResource(Res.string.common_playlist_name)) },
+                    placeholder = { Text(stringResource(Res.string.common_playlist_name_hint)) },
                     singleLine = true,
                     shape = RoundedCornerShape(16.dp),
                     modifier = Modifier
@@ -417,7 +429,7 @@ fun CreatePlaylistDialog(
                                     shape = RoundedCornerShape(12.dp),
                                     modifier = Modifier.weight(1f)
                                 ) {
-                                    Text(if (previewBitmap == null) "Choose Image" else "Change Image")
+                                    Text(if (previewBitmap == null) stringResource(Res.string.common_choose_image) else stringResource(Res.string.common_change))
                                 }
 
                                 if (previewBitmap != null) {
@@ -433,7 +445,7 @@ fun CreatePlaylistDialog(
                                         ),
                                         modifier = Modifier.weight(1f)
                                     ) {
-                                        Text("Remove Image")
+                                        Text(stringResource(Res.string.common_remove))
                                     }
                                 }
                             }
@@ -569,7 +581,7 @@ fun CreatePlaylistDialog(
                         onClick = onDismiss,
                         shape = RoundedCornerShape(14.dp)
                     ) {
-                        Text("Cancel", fontWeight = FontWeight.SemiBold)
+                        Text(stringResource(Res.string.common_cancel), fontWeight = FontWeight.SemiBold)
                     }
 
                     Spacer(modifier = Modifier.width(8.dp))

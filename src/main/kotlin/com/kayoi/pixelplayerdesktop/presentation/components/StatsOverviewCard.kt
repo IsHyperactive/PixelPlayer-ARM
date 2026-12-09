@@ -1,5 +1,9 @@
 package com.kayoi.pixelplayerdesktop.presentation.components
 
+import com.kayoi.pixelplayerdesktop.generated.resources.stats_view
+
+import org.jetbrains.compose.resources.stringResource
+
 import com.kayoi.pixelplayerdesktop.generated.resources.Res
 import com.kayoi.pixelplayerdesktop.generated.resources.ic_automirrored_rounded_arrow_forward
 import org.jetbrains.compose.resources.painterResource
@@ -95,7 +99,7 @@ fun StatsOverviewCard(
                     ) {
                         Icon(
                             painter = painterResource(Res.drawable.ic_automirrored_rounded_arrow_forward),
-                            contentDescription = "View Listening Stats",
+                            contentDescription = stringResource(Res.string.stats_view),
                             tint = MaterialTheme.colorScheme.onPrimaryContainer,
                             modifier = Modifier.size(20.dp)
                         )

@@ -98,6 +98,25 @@ class SettingsRepositoryTest {
     }
 
     @Test
+    fun testAppLanguageIsValidatedAndPersisted() = runTest {
+        val tempFile = File.createTempFile("test_app_language", ".json")
+        tempFile.deleteOnExit()
+
+        val repository = SettingsRepositoryImpl(settingsFile = tempFile)
+        assertEquals("system", repository.getSettings().appLanguage)
+
+        repository.setAppLanguage("es-419")
+        assertEquals("es-419", repository.getSettings().appLanguage)
+
+        repository.setAppLanguage("not-a-supported-language")
+        assertEquals("system", repository.getSettings().appLanguage)
+
+        repository.setAppLanguage("en")
+        val reloaded = SettingsRepositoryImpl(settingsFile = tempFile)
+        assertEquals("en", reloaded.getSettings().appLanguage)
+    }
+
+    @Test
     fun testQuickAccessItems() = runTest {
         val tempFile = File.createTempFile("test_quick_access", ".json")
         tempFile.deleteOnExit()

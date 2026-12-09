@@ -1,4 +1,10 @@
 package com.kayoi.pixelplayerdesktop.presentation.components.subcomps
+import com.kayoi.pixelplayerdesktop.generated.resources.menu_play_next
+import com.kayoi.pixelplayerdesktop.generated.resources.menu_add_queue
+import com.kayoi.pixelplayerdesktop.generated.resources.menu_add_playlist
+import com.kayoi.pixelplayerdesktop.generated.resources.menu_edit_metadata
+
+import org.jetbrains.compose.resources.stringResource
 
 import com.kayoi.pixelplayerdesktop.generated.resources.Res
 import com.kayoi.pixelplayerdesktop.generated.resources.ic_automirrored_rounded_playlist_add
@@ -115,7 +121,7 @@ fun SongOptionsDropdownMenu(
 
             if (onPlayNext != null) {
                 DropdownMenuItem(
-                    text = { Text("Play Next", fontWeight = FontWeight.Medium) },
+                    text = { Text(stringResource(Res.string.menu_play_next), fontWeight = FontWeight.Medium) },
                     leadingIcon = {
                         Icon(
                             painter = painterResource(Res.drawable.ic_rounded_play_arrow),
@@ -136,7 +142,7 @@ fun SongOptionsDropdownMenu(
 
             if (onAddToQueue != null) {
                 DropdownMenuItem(
-                    text = { Text("Add to Queue", fontWeight = FontWeight.Medium) },
+                    text = { Text(stringResource(Res.string.menu_add_queue), fontWeight = FontWeight.Medium) },
                     leadingIcon = {
                         Icon(
                             painter = painterResource(Res.drawable.ic_automirrored_rounded_queue_music),
@@ -157,7 +163,7 @@ fun SongOptionsDropdownMenu(
 
             if (onAddToPlaylist != null) {
                 DropdownMenuItem(
-                    text = { Text("Add to Playlist", fontWeight = FontWeight.Medium) },
+                    text = { Text(stringResource(Res.string.menu_add_playlist), fontWeight = FontWeight.Medium) },
                     leadingIcon = {
                         Icon(
                             painter = painterResource(Res.drawable.ic_automirrored_rounded_playlist_add),
@@ -205,7 +211,7 @@ fun SongOptionsDropdownMenu(
 
             if (onEditMetadata != null) {
                 DropdownMenuItem(
-                    text = { Text("Edit Metadata", fontWeight = FontWeight.Medium) },
+                    text = { Text(stringResource(Res.string.menu_edit_metadata), fontWeight = FontWeight.Medium) },
                     leadingIcon = {
                         Icon(
                             painter = painterResource(Res.drawable.ic_rounded_edit),

@@ -1,5 +1,26 @@
 package com.kayoi.pixelplayerdesktop.presentation.components
 
+import com.kayoi.pixelplayerdesktop.generated.resources.common_search_online
+import com.kayoi.pixelplayerdesktop.generated.resources.common_close
+import com.kayoi.pixelplayerdesktop.generated.resources.common_artwork_preview
+import com.kayoi.pixelplayerdesktop.generated.resources.common_change
+import com.kayoi.pixelplayerdesktop.generated.resources.common_remove
+import com.kayoi.pixelplayerdesktop.generated.resources.common_edit_song_title
+import com.kayoi.pixelplayerdesktop.generated.resources.common_edit_song_artist
+import com.kayoi.pixelplayerdesktop.generated.resources.common_edit_song_album
+import com.kayoi.pixelplayerdesktop.generated.resources.common_album_artist
+import com.kayoi.pixelplayerdesktop.generated.resources.common_genre
+import com.kayoi.pixelplayerdesktop.generated.resources.common_year
+import com.kayoi.pixelplayerdesktop.generated.resources.common_track_number
+import com.kayoi.pixelplayerdesktop.generated.resources.common_disc_number
+import com.kayoi.pixelplayerdesktop.generated.resources.common_composer
+import com.kayoi.pixelplayerdesktop.generated.resources.common_embedded_lyrics
+import com.kayoi.pixelplayerdesktop.generated.resources.common_cancel
+import com.kayoi.pixelplayerdesktop.generated.resources.common_saving
+import com.kayoi.pixelplayerdesktop.generated.resources.common_save_metadata
+
+import org.jetbrains.compose.resources.stringResource
+
 import com.kayoi.pixelplayerdesktop.generated.resources.Res
 import com.kayoi.pixelplayerdesktop.generated.resources.ic_rounded_close
 import com.kayoi.pixelplayerdesktop.generated.resources.ic_rounded_cloud
@@ -209,12 +230,12 @@ fun EditSongMetadataDialog(
                             modifier = Modifier.size(18.dp)
                         )
                         Spacer(modifier = Modifier.width(6.dp))
-                        Text("Search Online", fontSize = 13.sp)
+                        Text(stringResource(Res.string.common_search_online), fontSize = 13.sp)
                     }
                     IconButton(onClick = onDismiss, enabled = !isSaving) {
                         Icon(
                             painter = painterResource(Res.drawable.ic_rounded_close),
-                            contentDescription = "Close",
+                            contentDescription = stringResource(Res.string.common_close),
                             tint = colors.onSurfaceVariant
                         )
                     }
@@ -251,7 +272,7 @@ fun EditSongMetadataDialog(
                                 previewBitmap != null -> {
                                     Image(
                                         bitmap = previewBitmap!!,
-                                        contentDescription = "Artwork Preview",
+                                        contentDescription = stringResource(Res.string.common_artwork_preview),
                                         modifier = Modifier.fillMaxSize(),
                                         contentScale = ContentScale.Crop
                                     )
@@ -306,7 +327,7 @@ fun EditSongMetadataDialog(
                                 modifier = Modifier.weight(1f),
                                 shape = RoundedCornerShape(12.dp)
                             ) {
-                                Text("Change", fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
+                                Text(stringResource(Res.string.common_change), fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
                             }
 
                             OutlinedButton(
@@ -318,7 +339,7 @@ fun EditSongMetadataDialog(
                                 modifier = Modifier.weight(1f),
                                 shape = RoundedCornerShape(12.dp)
                             ) {
-                                Text("Remove", fontSize = 12.sp, color = colors.error)
+                                Text(stringResource(Res.string.common_remove), fontSize = 12.sp, color = colors.error)
                             }
                         }
 
@@ -390,7 +411,7 @@ fun EditSongMetadataDialog(
                             OutlinedTextField(
                                 value = title,
                                 onValueChange = { title = it },
-                                label = { Text("Title") },
+                                label = { Text(stringResource(Res.string.common_edit_song_title)) },
                                 modifier = Modifier.fillMaxWidth(),
                                 singleLine = true,
                                 shape = RoundedCornerShape(12.dp),
@@ -403,7 +424,7 @@ fun EditSongMetadataDialog(
                             OutlinedTextField(
                                 value = artist,
                                 onValueChange = { artist = it },
-                                label = { Text("Artist") },
+                                label = { Text(stringResource(Res.string.common_edit_song_artist)) },
                                 modifier = Modifier.fillMaxWidth(),
                                 singleLine = true,
                                 shape = RoundedCornerShape(12.dp),
@@ -416,7 +437,7 @@ fun EditSongMetadataDialog(
                             OutlinedTextField(
                                 value = album,
                                 onValueChange = { album = it },
-                                label = { Text("Album") },
+                                label = { Text(stringResource(Res.string.common_edit_song_album)) },
                                 modifier = Modifier.fillMaxWidth(),
                                 singleLine = true,
                                 shape = RoundedCornerShape(12.dp),
@@ -429,7 +450,7 @@ fun EditSongMetadataDialog(
                             OutlinedTextField(
                                 value = albumArtist,
                                 onValueChange = { albumArtist = it },
-                                label = { Text("Album Artist") },
+                                label = { Text(stringResource(Res.string.common_album_artist)) },
                                 modifier = Modifier.fillMaxWidth(),
                                 singleLine = true,
                                 shape = RoundedCornerShape(12.dp),
@@ -446,7 +467,7 @@ fun EditSongMetadataDialog(
                                 OutlinedTextField(
                                     value = genre,
                                     onValueChange = { genre = it },
-                                    label = { Text("Genre") },
+                                    label = { Text(stringResource(Res.string.common_genre)) },
                                     modifier = Modifier.weight(1f),
                                     singleLine = true,
                                     shape = RoundedCornerShape(12.dp),
@@ -463,7 +484,7 @@ fun EditSongMetadataDialog(
                                             year = input
                                         }
                                     },
-                                    label = { Text("Year") },
+                                    label = { Text(stringResource(Res.string.common_year)) },
                                     modifier = Modifier.width(110.dp),
                                     singleLine = true,
                                     shape = RoundedCornerShape(12.dp),
@@ -481,7 +502,7 @@ fun EditSongMetadataDialog(
                                 OutlinedTextField(
                                     value = trackNumber,
                                     onValueChange = { input -> if (input.all { it.isDigit() }) trackNumber = input },
-                                    label = { Text("Track Number") },
+                                    label = { Text(stringResource(Res.string.common_track_number)) },
                                     modifier = Modifier.weight(1f),
                                     singleLine = true,
                                     shape = RoundedCornerShape(12.dp),
@@ -494,7 +515,7 @@ fun EditSongMetadataDialog(
                                 OutlinedTextField(
                                     value = discNumber,
                                     onValueChange = { input -> if (input.all { it.isDigit() }) discNumber = input },
-                                    label = { Text("Disc Number") },
+                                    label = { Text(stringResource(Res.string.common_disc_number)) },
                                     modifier = Modifier.weight(1f),
                                     singleLine = true,
                                     shape = RoundedCornerShape(12.dp),
@@ -508,7 +529,7 @@ fun EditSongMetadataDialog(
                             OutlinedTextField(
                                 value = composer,
                                 onValueChange = { composer = it },
-                                label = { Text("Composer") },
+                                label = { Text(stringResource(Res.string.common_composer)) },
                                 modifier = Modifier.fillMaxWidth(),
                                 singleLine = true,
                                 shape = RoundedCornerShape(12.dp),
@@ -521,7 +542,7 @@ fun EditSongMetadataDialog(
                             OutlinedTextField(
                                 value = lyrics,
                                 onValueChange = { lyrics = it },
-                                label = { Text("Embedded Lyrics") },
+                                label = { Text(stringResource(Res.string.common_embedded_lyrics)) },
                                 modifier = Modifier.fillMaxWidth(),
                                 minLines = 3,
                                 maxLines = 6,
@@ -584,7 +605,7 @@ fun EditSongMetadataDialog(
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     TextButton(onClick = onDismiss, enabled = !isSaving) {
-                        Text("Cancel")
+                        Text(stringResource(Res.string.common_cancel))
                     }
 
                     Spacer(modifier = Modifier.width(8.dp))
@@ -638,9 +659,9 @@ fun EditSongMetadataDialog(
                                 strokeWidth = 2.dp
                             )
                             Spacer(modifier = Modifier.width(8.dp))
-                            Text("Saving...")
+                            Text(stringResource(Res.string.common_saving))
                         } else {
-                            Text("Save Metadata", fontWeight = FontWeight.Bold)
+                            Text(stringResource(Res.string.common_save_metadata), fontWeight = FontWeight.Bold)
                         }
                     }
                 }

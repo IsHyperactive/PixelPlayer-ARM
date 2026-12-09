@@ -1,5 +1,12 @@
 package com.kayoi.pixelplayerdesktop.presentation.components
 
+import com.kayoi.pixelplayerdesktop.generated.resources.quick_reorder
+import com.kayoi.pixelplayerdesktop.generated.resources.quick_unpin
+import com.kayoi.pixelplayerdesktop.generated.resources.quick_reset_defaults
+import com.kayoi.pixelplayerdesktop.generated.resources.quick_done
+
+import org.jetbrains.compose.resources.stringResource
+
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
@@ -205,7 +212,7 @@ fun QuickAccessSettingsDialog(
                                     ) {
                                         Icon(
                                             painter = painterResource(Res.drawable.ic_rounded_drag_indicator),
-                                            contentDescription = "Reorder item",
+                                            contentDescription = stringResource(Res.string.quick_reorder),
                                             tint = if (isDragging) colors.primary else colors.onSurfaceVariant.copy(alpha = 0.5f),
                                             modifier = Modifier.size(20.dp)
                                         )
@@ -272,7 +279,7 @@ fun QuickAccessSettingsDialog(
                                         ) {
                                             Icon(
                                                 painter = painterResource(Res.drawable.ic_rounded_delete),
-                                                contentDescription = "Unpin",
+                                                contentDescription = stringResource(Res.string.quick_unpin),
                                                 modifier = Modifier.size(14.dp)
                                             )
                                         }
@@ -305,7 +312,7 @@ fun QuickAccessSettingsDialog(
                             workingList = QuickAccessItem.DEFAULT_ITEMS
                         }
                     ) {
-                        Text("Reset to Defaults", color = colors.primary)
+                        Text(stringResource(Res.string.quick_reset_defaults), color = colors.primary)
                     }
 
                     Button(
@@ -315,7 +322,7 @@ fun QuickAccessSettingsDialog(
                         },
                         shape = RoundedCornerShape(12.dp)
                     ) {
-                        Text("Done", fontWeight = FontWeight.Bold)
+                        Text(stringResource(Res.string.quick_done), fontWeight = FontWeight.Bold)
                     }
                 }
             }

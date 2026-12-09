@@ -1,5 +1,9 @@
 package com.kayoi.pixelplayerdesktop.presentation.components
 
+import com.kayoi.pixelplayerdesktop.generated.resources.queue_toggle
+
+import org.jetbrains.compose.resources.stringResource
+
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateColorAsState
@@ -140,7 +144,7 @@ fun QueueToggleButton(
             ) {
                 Icon(
                     painter = painterResource(Res.drawable.ic_automirrored_rounded_queue_music),
-                    contentDescription = "Toggle Queue Panel",
+                    contentDescription = stringResource(Res.string.queue_toggle),
                     tint = contentColorState,
                     modifier = Modifier.size(17.dp)
                 )

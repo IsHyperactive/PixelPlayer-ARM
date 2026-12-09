@@ -1,5 +1,17 @@
 package com.kayoi.pixelplayerdesktop.presentation.screens.settings
 
+import com.kayoi.pixelplayerdesktop.generated.resources.about_source_code
+import com.kayoi.pixelplayerdesktop.generated.resources.about_licenses
+import com.kayoi.pixelplayerdesktop.generated.resources.about_licenses_desc
+import com.kayoi.pixelplayerdesktop.generated.resources.about_updates
+import com.kayoi.pixelplayerdesktop.generated.resources.about_update
+import com.kayoi.pixelplayerdesktop.generated.resources.about_project
+import com.kayoi.pixelplayerdesktop.generated.resources.about_maintainers
+import com.kayoi.pixelplayerdesktop.generated.resources.about_github_profile
+import com.kayoi.pixelplayerdesktop.generated.resources.about_telegram_profile
+
+import org.jetbrains.compose.resources.stringResource
+
 import java.net.HttpURLConnection
 import java.net.URI
 
@@ -112,18 +124,19 @@ private val MaintainersList = listOf(
     )
 )
 
-private val ProjectLinks = listOf(
+@Composable
+private fun projectLinks(): List<ProjectLink> = listOf(
     ProjectLink(
         id = "source",
-        title = "Source code",
+        title = stringResource(Res.string.about_source_code),
         subtitle = "github.com/IsHyperactive/PixelPlayer-ARM",
         icon = Res.drawable.ic_github,
         url = "https://github.com/IsHyperactive/PixelPlayer-ARM"
     ),
     ProjectLink(
         id = "licenses",
-        title = "Licenses & attribution",
-        subtitle = "Open-source libraries, fonts and bundled data",
+        title = stringResource(Res.string.about_licenses),
+        subtitle = stringResource(Res.string.about_licenses_desc),
         icon = Res.drawable.ic_rounded_balance,
         url = ""
     )
@@ -157,6 +170,7 @@ fun AboutSectionContent(
     modifier: Modifier = Modifier
 ) {
     val colors = MaterialTheme.colorScheme
+    val projectLinks = projectLinks()
     val updateHolder = viewModel?.updateStateHolder
 
     val checkResult = updateHolder?.checkResult?.collectAsState()?.value ?: UpdateCheckResult.Idle
@@ -282,7 +296,7 @@ fun AboutSectionContent(
             }
         }
 
-        SettingsSubsection(title = "UPDATES") {
+        SettingsSubsection(title = stringResource(Res.string.about_updates)) {
             Column(
                 modifier = Modifier.fillMaxWidth(),
                 verticalArrangement = Arrangement.spacedBy(2.dp)
@@ -359,7 +373,7 @@ fun AboutSectionContent(
                                     onClick = { showManualDialog = true },
                                     shape = RoundedCornerShape(16.dp)
                                 ) {
-                                    Text("Update")
+                                    Text(stringResource(Res.string.about_update))
                                 }
                             }
                             is UpdateCheckResult.UpToDate -> {
@@ -439,14 +453,14 @@ fun AboutSectionContent(
             }
         }
 
-        SettingsSubsection(title = "PROJECT") {
+        SettingsSubsection(title = stringResource(Res.string.about_project)) {
             Column(
                 modifier = Modifier.fillMaxWidth(),
                 verticalArrangement = Arrangement.spacedBy(2.dp)
             ) {
-                ProjectLinks.forEachIndexed { index, link ->
+                projectLinks.forEachIndexed { index, link ->
                     Surface(
-                        shape = getGroupShape(index, ProjectLinks.size),
+                        shape = getGroupShape(index, projectLinks.size),
                         color = colors.surfaceContainer,
                         modifier = Modifier
                             .fillMaxWidth()
@@ -515,7 +529,7 @@ fun AboutSectionContent(
             }
         }
 
-        SettingsSubsection(title = "MAINTAINERS & AUTHORS") {
+        SettingsSubsection(title = stringResource(Res.string.about_maintainers)) {
             Column(
                 modifier = Modifier.fillMaxWidth(),
                 verticalArrangement = Arrangement.spacedBy(2.dp)
@@ -640,7 +654,7 @@ private fun ContributorCard(
                     ) {
                         Icon(
                             painter = painterResource(Res.drawable.ic_github),
-                            contentDescription = "GitHub profile",
+                            contentDescription = stringResource(Res.string.about_github_profile),
                             tint = colors.primary,
                             modifier = Modifier.size(20.dp)
                         )
@@ -653,7 +667,7 @@ private fun ContributorCard(
                     ) {
                         Icon(
                             painter = painterResource(Res.drawable.ic_telegram),
-                            contentDescription = "Telegram profile",
+                            contentDescription = stringResource(Res.string.about_telegram_profile),
                             tint = colors.primary,
                             modifier = Modifier.size(20.dp)
                         )

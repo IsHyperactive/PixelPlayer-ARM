@@ -1,5 +1,14 @@
 package com.kayoi.pixelplayerdesktop.presentation.components
 
+import com.kayoi.pixelplayerdesktop.generated.resources.common_minutes_short
+import com.kayoi.pixelplayerdesktop.generated.resources.common_close
+import com.kayoi.pixelplayerdesktop.generated.resources.common_apply
+import com.kayoi.pixelplayerdesktop.generated.resources.common_start
+import com.kayoi.pixelplayerdesktop.generated.resources.common_turn_off
+import com.kayoi.pixelplayerdesktop.generated.resources.common_done
+
+import org.jetbrains.compose.resources.stringResource
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -149,7 +158,7 @@ fun SleepTimerDialog(
                     IconButton(onClick = onDismiss) {
                         Icon(
                             painter = painterResource(Res.drawable.ic_rounded_close),
-                            contentDescription = "Close",
+                            contentDescription = stringResource(Res.string.common_close),
                             tint = colors.onSurfaceVariant
                         )
                     }
@@ -280,7 +289,7 @@ fun SleepTimerDialog(
                                             sliderMinutes = minutes.toFloat()
                                             viewModel.setSleepTimer(minutes)
                                         },
-                                        label = { Text("${minutes}m") },
+                                        label = { Text(stringResource(Res.string.common_minutes_short, minutes)) },
                                         leadingIcon = if (isSelected) {
                                             {
                                                 Icon(
@@ -319,7 +328,7 @@ fun SleepTimerDialog(
                                     onClick = { viewModel.setSleepTimer(sliderMinutes.roundToInt()) },
                                     shape = RoundedCornerShape(12.dp)
                                 ) {
-                                    Text("Apply")
+                                    Text(stringResource(Res.string.common_apply))
                                 }
                             }
 
@@ -391,7 +400,7 @@ fun SleepTimerDialog(
                                     onClick = { viewModel.playCounted(localPlayCount) },
                                     shape = RoundedCornerShape(12.dp)
                                 ) {
-                                    Text("Start")
+                                    Text(stringResource(Res.string.common_start))
                                 }
                             }
 
@@ -428,7 +437,7 @@ fun SleepTimerDialog(
                             },
                             colors = ButtonDefaults.textButtonColors(contentColor = colors.error)
                         ) {
-                            Text("Turn Off")
+                            Text(stringResource(Res.string.common_turn_off))
                         }
                         Spacer(modifier = Modifier.width(8.dp))
                     }
@@ -441,7 +450,7 @@ fun SleepTimerDialog(
                             contentColor = colors.onPrimary
                         )
                     ) {
-                        Text("Done")
+                        Text(stringResource(Res.string.common_done))
                     }
                 }
             }

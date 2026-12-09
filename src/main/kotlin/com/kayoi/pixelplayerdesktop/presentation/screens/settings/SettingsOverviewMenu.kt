@@ -1,6 +1,8 @@
 package com.kayoi.pixelplayerdesktop.presentation.screens.settings
 
 import com.kayoi.pixelplayerdesktop.generated.resources.Res
+import com.kayoi.pixelplayerdesktop.generated.resources.settings_title
+import org.jetbrains.compose.resources.stringResource
 import com.kayoi.pixelplayerdesktop.generated.resources.ic_rounded_chevron_right
 import org.jetbrains.compose.resources.painterResource
 import androidx.compose.foundation.background
@@ -48,7 +50,7 @@ fun SettingsOverviewMenu(
     ) {
         item {
             Text(
-                text = "Settings",
+                text = stringResource(Res.string.settings_title),
                 style = MaterialTheme.typography.headlineMedium,
                 fontWeight = FontWeight.Bold,
                 color = colors.onSurface,
@@ -100,7 +102,7 @@ fun SettingsOverviewMenu(
 
                             Column(modifier = Modifier.weight(1f)) {
                                 Text(
-                                    text = section.title,
+                                    text = section.localizedTitle(),
                                     overflow = TextOverflow.Ellipsis,
                                     style = MaterialTheme.typography.titleMedium,
                                     fontWeight = FontWeight.SemiBold,
@@ -108,7 +110,7 @@ fun SettingsOverviewMenu(
                                     maxLines = 1
                                 )
                                 Text(
-                                    text = section.subtitle,
+                                    text = section.localizedSubtitle(),
                                     overflow = TextOverflow.Ellipsis,
                                     style = MaterialTheme.typography.bodyMedium,
                                     color = colors.onSurface.copy(alpha = 0.65f),

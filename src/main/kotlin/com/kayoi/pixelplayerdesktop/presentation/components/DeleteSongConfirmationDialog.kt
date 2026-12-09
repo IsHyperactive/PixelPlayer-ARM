@@ -1,5 +1,11 @@
 package com.kayoi.pixelplayerdesktop.presentation.components
 
+import com.kayoi.pixelplayerdesktop.generated.resources.delete_song_confirmation
+import com.kayoi.pixelplayerdesktop.generated.resources.common_delete
+import com.kayoi.pixelplayerdesktop.generated.resources.common_cancel
+
+import org.jetbrains.compose.resources.stringResource
+
 import com.kayoi.pixelplayerdesktop.generated.resources.Res
 import com.kayoi.pixelplayerdesktop.generated.resources.ic_rounded_delete
 import org.jetbrains.compose.resources.painterResource
@@ -38,7 +44,7 @@ fun DeleteSongConfirmationDialog(
             )
         },
         text = {
-            Text("Are you sure you want to permanently delete \"${song.title}\"? This will delete the file from your computer.")
+            Text(stringResource(Res.string.delete_song_confirmation, song.title))
         },
         confirmButton = {
             TextButton(
@@ -48,12 +54,12 @@ fun DeleteSongConfirmationDialog(
                 },
                 colors = ButtonDefaults.textButtonColors(contentColor = colors.error)
             ) {
-                Text("Delete", fontWeight = FontWeight.Bold)
+                Text(stringResource(Res.string.common_delete), fontWeight = FontWeight.Bold)
             }
         },
         dismissButton = {
             TextButton(onClick = onDismiss) {
-                Text("Cancel")
+                Text(stringResource(Res.string.common_cancel))
             }
         }
     )

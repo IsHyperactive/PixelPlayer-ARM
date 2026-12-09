@@ -1,5 +1,22 @@
 package com.kayoi.pixelplayerdesktop.presentation.components
 
+import com.kayoi.pixelplayerdesktop.generated.resources.mini_no_artwork
+import com.kayoi.pixelplayerdesktop.generated.resources.mini_remove_favorite_title
+import com.kayoi.pixelplayerdesktop.generated.resources.mini_add_favorite_title
+import com.kayoi.pixelplayerdesktop.generated.resources.mini_favorite
+import com.kayoi.pixelplayerdesktop.generated.resources.mini_always_top_on
+import com.kayoi.pixelplayerdesktop.generated.resources.mini_always_top_off
+import com.kayoi.pixelplayerdesktop.generated.resources.mini_always_top
+import com.kayoi.pixelplayerdesktop.generated.resources.mini_restore_full
+import com.kayoi.pixelplayerdesktop.generated.resources.common_shuffle
+import com.kayoi.pixelplayerdesktop.generated.resources.mini_previous
+import com.kayoi.pixelplayerdesktop.generated.resources.mini_pause
+import com.kayoi.pixelplayerdesktop.generated.resources.mini_play
+import com.kayoi.pixelplayerdesktop.generated.resources.mini_next
+import com.kayoi.pixelplayerdesktop.generated.resources.mini_repeat
+
+import org.jetbrains.compose.resources.stringResource
+
 import kotlin.math.roundToLong
 
 import androidx.compose.animation.core.Spring
@@ -256,7 +273,7 @@ fun MiniPlayerWindowView(
                     placeholderIconSize = 22.dp,
                     containerColor = colors.onPrimaryContainer.copy(alpha = 0.12f),
                     contentColor = colors.onPrimaryContainer.copy(alpha = 0.75f),
-                    contentDescription = currentSong?.title ?: "No artwork"
+                    contentDescription = currentSong?.title ?: stringResource(Res.string.mini_no_artwork)
                 )
 
                 Spacer(modifier = Modifier.width(10.dp))
@@ -286,7 +303,7 @@ fun MiniPlayerWindowView(
 
                 Spacer(modifier = Modifier.width(4.dp))
 
-                AppTooltip(if (isFavorite) "Remove Favorite" else "Add Favorite") {
+                AppTooltip(if (isFavorite) stringResource(Res.string.mini_remove_favorite_title) else stringResource(Res.string.mini_add_favorite_title)) {
                     IconButton(
                         onClick = { viewModel.toggleFavoriteCurrentSong() },
                         modifier = Modifier.size(48.dp),
@@ -294,35 +311,35 @@ fun MiniPlayerWindowView(
                     ) {
                         Icon(
                             painter = painterResource(if (isFavorite) Res.drawable.ic_rounded_favorite else Res.drawable.ic_rounded_favorite_border),
-                            contentDescription = "Favorite",
+                            contentDescription = stringResource(Res.string.mini_favorite),
                             tint = if (isFavorite) colors.primary else colors.onPrimaryContainer.copy(alpha = 0.6f),
                             modifier = Modifier.size(18.dp)
                         )
                     }
                 }
 
-                AppTooltip(if (isAlwaysOnTop) "Always on Top: ON" else "Always on Top: OFF") {
+                AppTooltip(if (isAlwaysOnTop) stringResource(Res.string.mini_always_top_on) else stringResource(Res.string.mini_always_top_off)) {
                     IconButton(
                         onClick = onToggleAlwaysOnTop,
                         modifier = Modifier.size(48.dp)
                     ) {
                         Icon(
                             painter = painterResource(Res.drawable.ic_rounded_push_pin),
-                            contentDescription = "Always on Top",
+                            contentDescription = stringResource(Res.string.mini_always_top),
                             tint = if (isAlwaysOnTop) colors.primary else colors.onPrimaryContainer.copy(alpha = 0.5f),
                             modifier = Modifier.size(18.dp)
                         )
                     }
                 }
 
-                AppTooltip("Restore Full Player") {
+                AppTooltip(stringResource(Res.string.mini_restore_full)) {
                     IconButton(
                         onClick = onRestoreMainWindow,
                         modifier = Modifier.size(48.dp)
                     ) {
                         Icon(
                             painter = painterResource(Res.drawable.ic_automirrored_rounded_open_in_new),
-                            contentDescription = "Restore Full Player",
+                            contentDescription = stringResource(Res.string.mini_restore_full),
                             tint = colors.onPrimaryContainer.copy(alpha = 0.75f),
                             modifier = Modifier.size(18.dp)
                         )
@@ -371,14 +388,14 @@ fun MiniPlayerWindowView(
                 modifier = Modifier.fillMaxWidth(),
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                AppTooltip("Shuffle") {
+                AppTooltip(stringResource(Res.string.common_shuffle)) {
                     IconButton(
                         onClick = { viewModel.toggleShuffle() },
                         modifier = Modifier.size(48.dp)
                     ) {
                         Icon(
                             painter = painterResource(Res.drawable.ic_rounded_shuffle),
-                            contentDescription = "Shuffle",
+                            contentDescription = stringResource(Res.string.common_shuffle),
                             tint = if (playerInfo.isShuffleEnabled) colors.primary else colors.onPrimaryContainer.copy(alpha = 0.6f),
                             modifier = Modifier.size(18.dp)
                         )
@@ -392,7 +409,7 @@ fun MiniPlayerWindowView(
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(6.dp)
                 ) {
-                    AppTooltip("Previous", modifier = Modifier.weight(1f)) {
+                    AppTooltip(stringResource(Res.string.mini_previous), modifier = Modifier.weight(1f)) {
                         Surface(
                             onClick = { viewModel.playPrevious() },
                             shape = RoundedCornerShape(12.dp),
@@ -408,14 +425,14 @@ fun MiniPlayerWindowView(
                             ) {
                                 Icon(
                                     painter = painterResource(Res.drawable.ic_rounded_skip_previous),
-                                    contentDescription = "Previous",
+                                    contentDescription = stringResource(Res.string.mini_previous),
                                     modifier = Modifier.size(20.dp)
                                 )
                             }
                         }
                     }
 
-                    AppTooltip(if (playerInfo.isPlaying) "Pause" else "Play", modifier = Modifier.weight(1.3f)) {
+                    AppTooltip(if (playerInfo.isPlaying) stringResource(Res.string.mini_pause) else stringResource(Res.string.mini_play), modifier = Modifier.weight(1.3f)) {
                         Surface(
                             onClick = { viewModel.togglePlayPause() },
                             shape = RoundedCornerShape(playPauseCorner),
@@ -438,7 +455,7 @@ fun MiniPlayerWindowView(
                                 } else {
                                     Icon(
                                         painter = painterResource(if (playerInfo.isPlaying) Res.drawable.ic_rounded_pause else Res.drawable.ic_rounded_play_arrow),
-                                        contentDescription = if (playerInfo.isPlaying) "Pause" else "Play",
+                                        contentDescription = if (playerInfo.isPlaying) stringResource(Res.string.mini_pause) else stringResource(Res.string.mini_play),
                                         modifier = Modifier.size(22.dp)
                                     )
                                 }
@@ -446,7 +463,7 @@ fun MiniPlayerWindowView(
                         }
                     }
 
-                    AppTooltip("Next", modifier = Modifier.weight(1f)) {
+                    AppTooltip(stringResource(Res.string.mini_next), modifier = Modifier.weight(1f)) {
                         Surface(
                             onClick = { viewModel.playNext() },
                             shape = RoundedCornerShape(12.dp),
@@ -462,7 +479,7 @@ fun MiniPlayerWindowView(
                             ) {
                                 Icon(
                                     painter = painterResource(Res.drawable.ic_rounded_skip_next),
-                                    contentDescription = "Next",
+                                    contentDescription = stringResource(Res.string.mini_next),
                                     modifier = Modifier.size(20.dp)
                                 )
                             }
@@ -485,7 +502,7 @@ fun MiniPlayerWindowView(
                         val tint = if (playerInfo.repeatMode != 0) colors.primary else colors.onPrimaryContainer.copy(alpha = 0.6f)
                         Icon(
                             painter = painterResource(icon),
-                            contentDescription = "Repeat",
+                            contentDescription = stringResource(Res.string.mini_repeat),
                             tint = tint,
                             modifier = Modifier.size(18.dp)
                         )

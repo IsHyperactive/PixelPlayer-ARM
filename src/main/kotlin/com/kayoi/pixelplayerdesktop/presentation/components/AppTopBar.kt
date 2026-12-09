@@ -1,6 +1,11 @@
 package com.kayoi.pixelplayerdesktop.presentation.components
 
+import org.jetbrains.compose.resources.stringResource
 import com.kayoi.pixelplayerdesktop.generated.resources.Res
+import com.kayoi.pixelplayerdesktop.generated.resources.topbar_back
+import com.kayoi.pixelplayerdesktop.generated.resources.topbar_forward
+import com.kayoi.pixelplayerdesktop.generated.resources.topbar_search
+import com.kayoi.pixelplayerdesktop.generated.resources.topbar_clear_search
 import com.kayoi.pixelplayerdesktop.generated.resources.ic_automirrored_rounded_arrow_back
 import com.kayoi.pixelplayerdesktop.generated.resources.ic_automirrored_rounded_arrow_forward
 import com.kayoi.pixelplayerdesktop.generated.resources.ic_rounded_close
@@ -134,7 +139,7 @@ fun AppTopBar(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 AppTooltip(
-                    text = "Back (Alt+Left)",
+                    text = stringResource(Res.string.topbar_back),
                     alignment = Alignment.BottomCenter,
                     offset = DpOffset(0.dp, 6.dp)
                 ) {
@@ -145,7 +150,7 @@ fun AppTopBar(
                     ) {
                         Icon(
                             painter = painterResource(Res.drawable.ic_automirrored_rounded_arrow_back),
-                            contentDescription = "Back (Alt+Left)",
+                            contentDescription = stringResource(Res.string.topbar_back),
                             tint = if (canGoBack) colors.onSurface else colors.onSurface.copy(alpha = 0.25f),
                             modifier = Modifier.size(18.dp)
                         )
@@ -153,7 +158,7 @@ fun AppTopBar(
                 }
 
                 AppTooltip(
-                    text = "Forward (Alt+Right)",
+                    text = stringResource(Res.string.topbar_forward),
                     alignment = Alignment.BottomCenter,
                     offset = DpOffset(0.dp, 6.dp)
                 ) {
@@ -164,7 +169,7 @@ fun AppTopBar(
                     ) {
                         Icon(
                             painter = painterResource(Res.drawable.ic_automirrored_rounded_arrow_forward),
-                            contentDescription = "Forward (Alt+Right)",
+                            contentDescription = stringResource(Res.string.topbar_forward),
                             tint = if (canGoForward) colors.onSurface else colors.onSurface.copy(alpha = 0.25f),
                             modifier = Modifier.size(18.dp)
                         )
@@ -204,7 +209,7 @@ fun AppTopBar(
                 ) {
                     Icon(
                         painter = painterResource(Res.drawable.ic_rounded_search),
-                        contentDescription = "Search",
+                        contentDescription = stringResource(Res.string.topbar_search),
                         tint = if (isSearchFocused) colors.primary else colors.onSurfaceVariant,
                         modifier = Modifier.size(18.dp)
                     )
@@ -259,7 +264,7 @@ fun AppTopBar(
                         ) {
                             Icon(
                                 painter = painterResource(Res.drawable.ic_rounded_close),
-                                contentDescription = "Clear Search",
+                                contentDescription = stringResource(Res.string.topbar_clear_search),
                                 tint = colors.onSurfaceVariant,
                                 modifier = Modifier.size(16.dp)
                             )

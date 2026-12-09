@@ -1,5 +1,13 @@
 package com.kayoi.pixelplayerdesktop.presentation.screens
 
+import com.kayoi.pixelplayerdesktop.generated.resources.mini_cover_description
+import com.kayoi.pixelplayerdesktop.generated.resources.common_song_one
+import com.kayoi.pixelplayerdesktop.generated.resources.common_songs_count
+import com.kayoi.pixelplayerdesktop.generated.resources.common_album_metadata
+import com.kayoi.pixelplayerdesktop.generated.resources.common_shuffle
+
+import org.jetbrains.compose.resources.stringResource
+
 import com.kayoi.pixelplayerdesktop.generated.resources.Res
 import com.kayoi.pixelplayerdesktop.generated.resources.ic_rounded_album
 import com.kayoi.pixelplayerdesktop.generated.resources.ic_rounded_auto_fix_high
@@ -234,7 +242,7 @@ fun AlbumDetailScreen(
                             placeholderIconSize = 52.dp,
                             containerColor = colors.surfaceContainerHighest,
                             contentColor = colors.onSurfaceVariant,
-                            contentDescription = "${album.title} cover"
+                            contentDescription = stringResource(Res.string.mini_cover_description, album.title)
                         )
 
                         Spacer(modifier = Modifier.width(if (isWide) 22.dp else 16.dp))
@@ -266,7 +274,7 @@ fun AlbumDetailScreen(
 
                             Spacer(modifier = Modifier.height(if (isWide) 4.dp else 2.dp))
 
-                            val countText = if (albumSongs.size == 1) "1 song" else "${albumSongs.size} songs"
+                            val countText = if (albumSongs.size == 1) stringResource(Res.string.common_song_one) else stringResource(Res.string.common_songs_count, albumSongs.size)
                             val durationText = formatTotalDuration(albumSongs)
                             Text(
                                 text = if (durationText.isNotBlank()) "$countText • $durationText" else countText,
@@ -296,7 +304,7 @@ fun AlbumDetailScreen(
                                     ) {
                                         Icon(
                                             painter = painterResource(Res.drawable.ic_rounded_auto_fix_high),
-                                            contentDescription = "Edit Album Metadata",
+                                            contentDescription = stringResource(Res.string.common_album_metadata),
                                             modifier = Modifier.size(22.dp)
                                         )
                                     }
@@ -321,7 +329,7 @@ fun AlbumDetailScreen(
                                 ) {
                                     Icon(
                                         painter = painterResource(Res.drawable.ic_rounded_shuffle),
-                                        contentDescription = "Shuffle",
+                                        contentDescription = stringResource(Res.string.common_shuffle),
                                         modifier = Modifier.size(28.dp)
                                     )
                                 }
@@ -343,7 +351,7 @@ fun AlbumDetailScreen(
                                     ) {
                                         Icon(
                                             painter = painterResource(Res.drawable.ic_rounded_auto_fix_high),
-                                            contentDescription = "Edit Album Metadata",
+                                            contentDescription = stringResource(Res.string.common_album_metadata),
                                             modifier = Modifier.size(18.dp)
                                         )
                                     }
@@ -368,7 +376,7 @@ fun AlbumDetailScreen(
                                 ) {
                                     Icon(
                                         painter = painterResource(Res.drawable.ic_rounded_shuffle),
-                                        contentDescription = "Shuffle",
+                                        contentDescription = stringResource(Res.string.common_shuffle),
                                         modifier = Modifier.size(22.dp)
                                     )
                                 }

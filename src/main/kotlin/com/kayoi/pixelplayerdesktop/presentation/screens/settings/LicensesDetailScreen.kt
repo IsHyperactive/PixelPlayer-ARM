@@ -1,5 +1,15 @@
 package com.kayoi.pixelplayerdesktop.presentation.screens.settings
 
+import com.kayoi.pixelplayerdesktop.generated.resources.about_licenses
+import com.kayoi.pixelplayerdesktop.generated.resources.about_licenses_desc
+import com.kayoi.pixelplayerdesktop.generated.resources.common_clear
+import com.kayoi.pixelplayerdesktop.generated.resources.licenses_copy_notice
+import com.kayoi.pixelplayerdesktop.generated.resources.licenses_open_repo
+import com.kayoi.pixelplayerdesktop.generated.resources.licenses_copied
+import com.kayoi.pixelplayerdesktop.generated.resources.common_close
+
+import org.jetbrains.compose.resources.stringResource
+
 import java.awt.Toolkit
 import java.awt.datatransfer.StringSelection
 
@@ -270,8 +280,8 @@ fun LicensesDetailScreen(
 
         Column(modifier = Modifier.fillMaxSize()) {
             SettingsHeader(
-                title = "Licenses & attribution",
-                subtitle = "Open-source libraries, fonts and bundled data",
+                title = stringResource(Res.string.about_licenses),
+                subtitle = stringResource(Res.string.about_licenses_desc),
                 horizontalPadding = horizontalPadding
             )
 
@@ -304,7 +314,7 @@ fun LicensesDetailScreen(
                                 IconButton(onClick = { searchQuery = "" }) {
                                     Icon(
                                         painter = painterResource(Res.drawable.ic_rounded_clear),
-                                        contentDescription = "Clear search",
+                                        contentDescription = stringResource(Res.string.common_clear),
                                         tint = colors.onSurfaceVariant,
                                         modifier = Modifier.size(18.dp)
                                     )
@@ -420,7 +430,7 @@ fun LicensesDetailScreen(
                                         modifier = Modifier.size(16.dp)
                                     )
                                     Spacer(modifier = Modifier.width(6.dp))
-                                    Text("Copy Notice")
+                                    Text(stringResource(Res.string.licenses_copy_notice))
                                 }
                             }
                         } else {
@@ -476,7 +486,7 @@ fun LicensesDetailScreen(
                                         modifier = Modifier.size(16.dp)
                                     )
                                     Spacer(modifier = Modifier.width(6.dp))
-                                    Text("Copy Notice")
+                                    Text(stringResource(Res.string.licenses_copy_notice))
                                 }
                             }
                         }
@@ -1062,7 +1072,7 @@ private fun LicenseDetailDialog(
                                 modifier = Modifier.size(16.dp)
                             )
                             Spacer(modifier = Modifier.width(6.dp))
-                            Text("Open Repository")
+                            Text(stringResource(Res.string.licenses_open_repo))
                         }
                     }
                 }
@@ -1108,7 +1118,7 @@ private fun LicenseDetailDialog(
                     modifier = Modifier.size(16.dp)
                 )
                 Spacer(modifier = Modifier.width(8.dp))
-                Text(if (copied) "Copied!" else "Copy Notice")
+                Text(if (copied) stringResource(Res.string.licenses_copied) else stringResource(Res.string.licenses_copy_notice))
             }
         },
         dismissButton = {
@@ -1116,7 +1126,7 @@ private fun LicenseDetailDialog(
                 onClick = onDismiss,
                 shape = RoundedCornerShape(20.dp)
             ) {
-                Text("Close")
+                Text(stringResource(Res.string.common_close))
             }
         }
     )

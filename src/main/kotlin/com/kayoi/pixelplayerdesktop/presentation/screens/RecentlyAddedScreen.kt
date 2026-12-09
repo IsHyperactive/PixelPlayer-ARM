@@ -1,5 +1,10 @@
 package com.kayoi.pixelplayerdesktop.presentation.screens
 
+import com.kayoi.pixelplayerdesktop.generated.resources.common_song_one
+import com.kayoi.pixelplayerdesktop.generated.resources.common_songs_count
+
+import org.jetbrains.compose.resources.stringResource
+
 import java.time.Instant
 import java.time.LocalDate
 import java.time.ZoneId
@@ -99,7 +104,7 @@ fun RecentlyAddedScreen(
                         ),
                         color = colors.onSurface
                     )
-                    val subtitle = if (filteredSongs.size == 1) "1 song" else "${filteredSongs.size} songs"
+                    val subtitle = if (filteredSongs.size == 1) stringResource(Res.string.common_song_one) else stringResource(Res.string.common_songs_count, filteredSongs.size)
                     Text(
                         text = subtitle,
                         style = MaterialTheme.typography.bodyMedium,

@@ -1,6 +1,22 @@
 package com.kayoi.pixelplayerdesktop.presentation.screens.settings
 
 import com.kayoi.pixelplayerdesktop.generated.resources.Res
+import com.kayoi.pixelplayerdesktop.generated.resources.settings_section_library
+import com.kayoi.pixelplayerdesktop.generated.resources.settings_section_appearance
+import com.kayoi.pixelplayerdesktop.generated.resources.settings_section_playback
+import com.kayoi.pixelplayerdesktop.generated.resources.settings_section_equalizer
+import com.kayoi.pixelplayerdesktop.generated.resources.settings_section_accounts
+import com.kayoi.pixelplayerdesktop.generated.resources.settings_section_shortcuts
+import com.kayoi.pixelplayerdesktop.generated.resources.settings_section_backup
+import com.kayoi.pixelplayerdesktop.generated.resources.settings_section_about
+import com.kayoi.pixelplayerdesktop.generated.resources.settings_section_library_subtitle
+import com.kayoi.pixelplayerdesktop.generated.resources.settings_section_appearance_subtitle
+import com.kayoi.pixelplayerdesktop.generated.resources.settings_section_playback_subtitle
+import com.kayoi.pixelplayerdesktop.generated.resources.settings_section_equalizer_subtitle
+import com.kayoi.pixelplayerdesktop.generated.resources.settings_section_accounts_subtitle
+import com.kayoi.pixelplayerdesktop.generated.resources.settings_section_shortcuts_subtitle
+import com.kayoi.pixelplayerdesktop.generated.resources.settings_section_backup_subtitle
+import com.kayoi.pixelplayerdesktop.generated.resources.settings_section_about_subtitle
 import com.kayoi.pixelplayerdesktop.generated.resources.ic_rounded_account_circle
 import com.kayoi.pixelplayerdesktop.generated.resources.ic_rounded_graphic_eq
 import com.kayoi.pixelplayerdesktop.generated.resources.ic_rounded_info
@@ -10,6 +26,8 @@ import com.kayoi.pixelplayerdesktop.generated.resources.ic_rounded_music_note
 import com.kayoi.pixelplayerdesktop.generated.resources.ic_rounded_palette
 import com.kayoi.pixelplayerdesktop.generated.resources.ic_rounded_settings
 import com.kayoi.pixelplayerdesktop.generated.resources.ic_rounded_settings_backup_restore
+import androidx.compose.runtime.Composable
+import org.jetbrains.compose.resources.stringResource
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
@@ -70,6 +88,30 @@ enum class SettingsSection(
         subtitle = "App info, version, and credits",
         icon = Res.drawable.ic_rounded_info
     )
+}
+
+@Composable
+fun SettingsSection.localizedTitle(): String = when (this) {
+    SettingsSection.LIBRARY -> stringResource(Res.string.settings_section_library)
+    SettingsSection.APPEARANCE -> stringResource(Res.string.settings_section_appearance)
+    SettingsSection.PLAYBACK -> stringResource(Res.string.settings_section_playback)
+    SettingsSection.EQUALIZER -> stringResource(Res.string.settings_section_equalizer)
+    SettingsSection.ACCOUNTS -> stringResource(Res.string.settings_section_accounts)
+    SettingsSection.SHORTCUTS -> stringResource(Res.string.settings_section_shortcuts)
+    SettingsSection.BACKUP -> stringResource(Res.string.settings_section_backup)
+    SettingsSection.ABOUT -> stringResource(Res.string.settings_section_about)
+}
+
+@Composable
+fun SettingsSection.localizedSubtitle(): String = when (this) {
+    SettingsSection.LIBRARY -> stringResource(Res.string.settings_section_library_subtitle)
+    SettingsSection.APPEARANCE -> stringResource(Res.string.settings_section_appearance_subtitle)
+    SettingsSection.PLAYBACK -> stringResource(Res.string.settings_section_playback_subtitle)
+    SettingsSection.EQUALIZER -> stringResource(Res.string.settings_section_equalizer_subtitle)
+    SettingsSection.ACCOUNTS -> stringResource(Res.string.settings_section_accounts_subtitle)
+    SettingsSection.SHORTCUTS -> stringResource(Res.string.settings_section_shortcuts_subtitle)
+    SettingsSection.BACKUP -> stringResource(Res.string.settings_section_backup_subtitle)
+    SettingsSection.ABOUT -> stringResource(Res.string.settings_section_about_subtitle)
 }
 
 fun getCategoryColors(category: SettingsSection, isDark: Boolean): Pair<Color, Color> {

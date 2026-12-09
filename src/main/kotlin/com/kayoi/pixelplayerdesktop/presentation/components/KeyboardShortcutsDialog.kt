@@ -1,6 +1,11 @@
 package com.kayoi.pixelplayerdesktop.presentation.components
 
+import org.jetbrains.compose.resources.stringResource
 import com.kayoi.pixelplayerdesktop.generated.resources.Res
+import com.kayoi.pixelplayerdesktop.generated.resources.shortcuts_title
+import com.kayoi.pixelplayerdesktop.generated.resources.shortcuts_description
+import com.kayoi.pixelplayerdesktop.generated.resources.close
+import com.kayoi.pixelplayerdesktop.generated.resources.got_it
 import com.kayoi.pixelplayerdesktop.generated.resources.ic_rounded_close
 import com.kayoi.pixelplayerdesktop.generated.resources.ic_rounded_keyboard
 import org.jetbrains.compose.resources.painterResource
@@ -92,13 +97,13 @@ fun KeyboardShortcutsDialog(
                         }
                         Column {
                             Text(
-                                text = "Keyboard Shortcuts",
+                                text = stringResource(Res.string.shortcuts_title),
                                 style = MaterialTheme.typography.titleLarge,
                                 fontWeight = FontWeight.Bold,
                                 color = colors.onSurface
                             )
                             Text(
-                                text = "Quick hotkeys reference for PixelPlayer",
+                                text = stringResource(Res.string.shortcuts_description),
                                 style = MaterialTheme.typography.bodySmall,
                                 color = colors.onSurfaceVariant
                             )
@@ -114,7 +119,7 @@ fun KeyboardShortcutsDialog(
                     ) {
                         Icon(
                             painter = painterResource(Res.drawable.ic_rounded_close),
-                            contentDescription = "Close",
+                            contentDescription = stringResource(Res.string.close),
                             modifier = Modifier.size(18.dp)
                         )
                     }
@@ -150,7 +155,7 @@ fun KeyboardShortcutsDialog(
                         onClick = onDismiss,
                         shape = RoundedCornerShape(12.dp)
                     ) {
-                        Text("Got it")
+                        Text(stringResource(Res.string.got_it))
                     }
                 }
             }

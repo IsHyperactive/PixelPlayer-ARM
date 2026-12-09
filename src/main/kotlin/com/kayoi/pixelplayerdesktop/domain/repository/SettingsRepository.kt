@@ -26,6 +26,7 @@ interface SettingsRepository {
     suspend fun setMuted(muted: Boolean)
     suspend fun setShuffleEnabled(enabled: Boolean)
     suspend fun setRepeatMode(repeatMode: Int)
+    suspend fun setAppLanguage(language: String)
     suspend fun setInitialSetupDone(done: Boolean)
     suspend fun setFetchDeezerArtistImages(enabled: Boolean)
     suspend fun setFetchOnlineLyrics(enabled: Boolean)

@@ -6,6 +6,7 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
@@ -38,7 +39,17 @@ import androidx.navigationevent.compose.LocalNavigationEventDispatcherOwner
 import org.jetbrains.compose.resources.painterResource as composePainterResource
 
 import com.kayoi.pixelplayerdesktop.di.appModules
+import org.jetbrains.compose.resources.stringResource
 import com.kayoi.pixelplayerdesktop.generated.resources.Res
+import com.kayoi.pixelplayerdesktop.generated.resources.tray_open
+import com.kayoi.pixelplayerdesktop.generated.resources.tray_switch_full
+import com.kayoi.pixelplayerdesktop.generated.resources.tray_switch_mini
+import com.kayoi.pixelplayerdesktop.generated.resources.tray_pause
+import com.kayoi.pixelplayerdesktop.generated.resources.tray_play
+import com.kayoi.pixelplayerdesktop.generated.resources.tray_next
+import com.kayoi.pixelplayerdesktop.generated.resources.tray_previous
+import com.kayoi.pixelplayerdesktop.generated.resources.tray_quit
+import com.kayoi.pixelplayerdesktop.generated.resources.mini_player_title
 import com.kayoi.pixelplayerdesktop.generated.resources.ic_tray
 import com.kayoi.pixelplayerdesktop.presentation.components.InputFocusTracker
 import com.kayoi.pixelplayerdesktop.presentation.components.LocalInputFocusTracker
@@ -73,6 +84,7 @@ import javax.imageio.ImageIO
 import javax.swing.SwingUtilities
 import kotlin.math.roundToInt
 import kotlin.system.exitProcess
+import java.util.Locale
 import org.koin.core.context.GlobalContext
 import org.koin.core.context.startKoin
 import com.kayoi.pixelplayerdesktop.domain.player.AudioEngine
@@ -81,6 +93,8 @@ import com.kayoi.pixelplayerdesktop.platform.windows.WindowsTouchWindowHook
 import dev.nihildigit.windowstouch.ProvideTouchViewConfiguration
 
 // 600 x 400 keeps the window inside a half-screen snap zone on a 1280-dp-wide display.
+private val ORIGINAL_SYSTEM_LOCALE: Locale = Locale.getDefault()
+
 private const val MIN_CONTENT_WIDTH_DP = 600
 private const val MIN_CONTENT_HEIGHT_DP = 400
 
@@ -204,6 +218,19 @@ fun main(args: Array<String> = emptyArray()) {
     val playerViewModel = remember { koin.get<PlayerViewModel>() }
     val audioEngine = remember { koin.get<AudioEngine>() }
     val initialSetupDone by playerViewModel.initialSetupDone.collectAsState()
+    val appLanguage by playerViewModel.appLanguage.collectAsState()
+    var localeRevision by remember { mutableStateOf(0) }
+
+    LaunchedEffect(appLanguage) {
+        Locale.setDefault(
+            when (appLanguage) {
+                "en" -> Locale.ENGLISH
+                "es-419" -> Locale.forLanguageTag("es-419")
+                else -> ORIGINAL_SYSTEM_LOCALE
+            }
+        )
+        localeRevision += 1
+    }
     val isDarkTheme by playerViewModel.isDarkMode.collectAsState()
     val uiScale by playerViewModel.uiScale.collectAsState()
     val currentSong by playerViewModel.currentSong.collectAsState()
@@ -343,34 +370,34 @@ fun main(args: Array<String> = emptyArray()) {
             },
             menu = {
                 Item(
-                    text = "Open PixelPlayer",
+                    text = stringResource(Res.string.tray_open),
                     onClick = {
                         isWindowVisible = true
                         windowState.isMinimized = false
                     }
                 )
                 Item(
-                    text = if (isMiniPlayerMode) "Switch to Full Player" else "Switch to Mini Player",
+                    text = stringResource(if (isMiniPlayerMode) Res.string.tray_switch_full else Res.string.tray_switch_mini),
                     onClick = {
                         isWindowVisible = true
                         playerViewModel.toggleMiniPlayerMode()
                     }
                 )
                 Item(
-                    text = if (playerInfo.isPlaying) "Pause" else "Play",
+                    text = stringResource(if (playerInfo.isPlaying) Res.string.tray_pause else Res.string.tray_play),
                     onClick = { playerViewModel.togglePlayPause() }
                 )
                 Item(
-                    text = "Next",
+                    text = stringResource(Res.string.tray_next),
                     onClick = { playerViewModel.playNext() }
                 )
                 Item(
-                    text = "Previous",
+                    text = stringResource(Res.string.tray_previous),
                     onClick = { playerViewModel.playPrevious() }
                 )
                 Separator()
                 Item(
-                    text = "Quit",
+                    text = stringResource(Res.string.tray_quit),
                     onClick = exitApp
                 )
             }
@@ -645,6 +672,7 @@ fun main(args: Array<String> = emptyArray()) {
             LocalInputFocusTracker provides inputFocusTracker,
             LocalBackDispatcher provides backDispatcher
         ) {
+            key(localeRevision) {
             PixelPlayerTheme(
                 darkTheme = isDarkTheme,
                 colorSchemeOverride = systemColorScheme
@@ -674,6 +702,7 @@ fun main(args: Array<String> = emptyArray()) {
                     }
                 }
             }
+            }
         }
         }
     }
@@ -688,7 +717,7 @@ fun main(args: Array<String> = emptyArray()) {
             onCloseRequest = {
                 playerViewModel.setMiniPlayerMode(false)
             },
-            title = currentSong?.let { "${it.title} • ${it.artist}" } ?: "PixelPlayer Mini",
+            title = currentSong?.let { "${it.title} • ${it.artist}" } ?: stringResource(Res.string.mini_player_title),
             icon = painterResource("icons/icon.png"),
             state = miniWindowState,
             alwaysOnTop = isMiniPlayerAlwaysOnTop,

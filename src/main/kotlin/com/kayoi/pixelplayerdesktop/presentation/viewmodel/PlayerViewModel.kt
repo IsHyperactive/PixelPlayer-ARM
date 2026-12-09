@@ -221,6 +221,7 @@ class PlayerViewModel(
     val scanProgress = libraryStateHolder.scanProgress
     val searchQuery = libraryStateHolder.searchQuery
     val searchResults = libraryStateHolder.searchResults
+    val appLanguage = libraryStateHolder.appLanguage
     val initialSetupDone = libraryStateHolder.initialSetupDone
     val fetchDeezerArtistImages = libraryStateHolder.fetchDeezerArtistImages
     val fetchOnlineLyrics = libraryStateHolder.fetchOnlineLyrics
@@ -258,6 +259,7 @@ class PlayerViewModel(
     fun setAlbumsListView(isListView: Boolean) = libraryStateHolder.setAlbumsListView(isListView)
     fun setArtistsListView(isListView: Boolean) = libraryStateHolder.setArtistsListView(isListView)
     fun setFoldersPlaylistView(isPlaylistView: Boolean) = libraryStateHolder.setFoldersPlaylistView(isPlaylistView)
+    fun setAppLanguage(language: String) = libraryStateHolder.setAppLanguage(language)
     fun setInitialSetupDone(done: Boolean) = libraryStateHolder.setInitialSetupDone(done)
     fun setFetchDeezerArtistImages(enabled: Boolean) = libraryStateHolder.setFetchDeezerArtistImages(enabled)
     fun toggleFetchDeezerArtistImages() = libraryStateHolder.toggleFetchDeezerArtistImages()
@@ -265,6 +267,7 @@ class PlayerViewModel(
     fun toggleFetchOnlineLyrics() = libraryStateHolder.toggleFetchOnlineLyrics()
     fun scanLibrary(directories: List<String>? = null, forceRescan: Boolean = false) = libraryStateHolder.scanLibrary(directories, forceRescan)
     fun rescanLibrary() = libraryStateHolder.scanLibrary(forceRescan = true)
+    fun refreshLibraryMetadata() = libraryStateHolder.refreshLibraryMetadata()
     fun rebuildDatabase() = libraryStateHolder.rebuildDatabase()
     fun addMusicDirectory(path: String) = libraryStateHolder.addMusicDirectory(path)
     fun removeMusicDirectory(path: String) = libraryStateHolder.removeMusicDirectory(path)

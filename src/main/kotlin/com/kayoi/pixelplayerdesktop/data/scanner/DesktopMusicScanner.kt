@@ -180,7 +180,20 @@ class DesktopMusicScanner(
                     // Extract tags
                     val song = extractSongMetadata(file, existing?.id, artistDelimiters, wordDelimiters, extractArtistFromTitle)
                     if (song != null) {
-                        songsToUpsert.add(song)
+                        songsToUpsert.add(
+                            if (existing != null) {
+                                song.copy(
+                                    dateAdded = existing.dateAdded,
+                                    isFavorite = existing.isFavorite,
+                                    playCount = existing.playCount,
+                                    lastPlayedTimestamp = existing.lastPlayedTimestamp,
+                                    navidromeId = existing.navidromeId,
+                                    jellyfinId = existing.jellyfinId
+                                )
+                            } else {
+                                song
+                            }
+                        )
                         if (autoScanLrcFiles && lyricsDao != null) {
                             scanAndCacheLrcFile(file, song.id)
                         }

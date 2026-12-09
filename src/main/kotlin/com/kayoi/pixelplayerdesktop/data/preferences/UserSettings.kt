@@ -8,6 +8,8 @@ import com.kayoi.pixelplayerdesktop.data.model.QuickAccessItem
 @Serializable
 data class UserSettings(
     val initialSetupDone: Boolean = false,
+    /** system, en, or es-419 */
+    val appLanguage: String = "system",
     val musicDirectories: List<String> = emptyList(),
     val isDynamicColorEnabled: Boolean = true,
     val isDarkMode: Boolean = true,

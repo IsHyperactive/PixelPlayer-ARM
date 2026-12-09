@@ -1,4 +1,11 @@
 package com.kayoi.pixelplayerdesktop.presentation.components.subcomps
+import com.kayoi.pixelplayerdesktop.generated.resources.mini_artist_portrait_description
+import com.kayoi.pixelplayerdesktop.generated.resources.common_play
+import com.kayoi.pixelplayerdesktop.generated.resources.menu_play_next
+import com.kayoi.pixelplayerdesktop.generated.resources.menu_add_queue
+import com.kayoi.pixelplayerdesktop.generated.resources.menu_add_playlist
+
+import org.jetbrains.compose.resources.stringResource
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -92,7 +99,7 @@ fun ArtistOptionsDropdownMenu(
                             placeholderIconSize = 20.dp,
                             containerColor = colors.primaryContainer,
                             contentColor = colors.onPrimaryContainer,
-                            contentDescription = "${artist.name} portrait",
+                            contentDescription = stringResource(Res.string.mini_artist_portrait_description, artist.name),
                             modifier = Modifier.fillMaxSize()
                         )
                     } else {
@@ -138,7 +145,7 @@ fun ArtistOptionsDropdownMenu(
 
             if (onPlay != null) {
                 DropdownMenuItem(
-                    text = { Text("Play", fontWeight = FontWeight.Medium) },
+                    text = { Text(stringResource(Res.string.common_play), fontWeight = FontWeight.Medium) },
                     leadingIcon = {
                         Icon(
                             painter = painterResource(Res.drawable.ic_rounded_play_arrow),
@@ -160,7 +167,7 @@ fun ArtistOptionsDropdownMenu(
 
             if (onPlayNext != null) {
                 DropdownMenuItem(
-                    text = { Text("Play Next", fontWeight = FontWeight.Medium) },
+                    text = { Text(stringResource(Res.string.menu_play_next), fontWeight = FontWeight.Medium) },
                     leadingIcon = {
                         Icon(
                             painter = painterResource(Res.drawable.ic_automirrored_rounded_queue_music),
@@ -182,7 +189,7 @@ fun ArtistOptionsDropdownMenu(
 
             if (onAddToQueue != null) {
                 DropdownMenuItem(
-                    text = { Text("Add to Queue", fontWeight = FontWeight.Medium) },
+                    text = { Text(stringResource(Res.string.menu_add_queue), fontWeight = FontWeight.Medium) },
                     leadingIcon = {
                         Icon(
                             painter = painterResource(Res.drawable.ic_automirrored_rounded_queue_music),
@@ -204,7 +211,7 @@ fun ArtistOptionsDropdownMenu(
 
             if (onAddToPlaylist != null) {
                 DropdownMenuItem(
-                    text = { Text("Add to Playlist", fontWeight = FontWeight.Medium) },
+                    text = { Text(stringResource(Res.string.menu_add_playlist), fontWeight = FontWeight.Medium) },
                     leadingIcon = {
                         Icon(
                             painter = painterResource(Res.drawable.ic_automirrored_rounded_playlist_add),

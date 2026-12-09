@@ -1,5 +1,28 @@
 package com.kayoi.pixelplayerdesktop.presentation.screens
 
+import com.kayoi.pixelplayerdesktop.generated.resources.stats_refresh
+import com.kayoi.pixelplayerdesktop.generated.resources.stats_listening
+import com.kayoi.pixelplayerdesktop.generated.resources.stats_plays
+import com.kayoi.pixelplayerdesktop.generated.resources.stats_rhythm
+import com.kayoi.pixelplayerdesktop.generated.resources.common_close
+import com.kayoi.pixelplayerdesktop.generated.resources.stats_play_one
+import com.kayoi.pixelplayerdesktop.generated.resources.stats_plays_count
+import com.kayoi.pixelplayerdesktop.generated.resources.stats_session_one
+import com.kayoi.pixelplayerdesktop.generated.resources.stats_sessions_count
+import com.kayoi.pixelplayerdesktop.generated.resources.stats_avg_session
+import com.kayoi.pixelplayerdesktop.generated.resources.stats_day_one
+import com.kayoi.pixelplayerdesktop.generated.resources.stats_days_count
+import com.kayoi.pixelplayerdesktop.generated.resources.stats_longest_streak
+import com.kayoi.pixelplayerdesktop.generated.resources.stats_active_day
+import com.kayoi.pixelplayerdesktop.generated.resources.stats_longest_session
+import com.kayoi.pixelplayerdesktop.generated.resources.stats_active_day_one
+import com.kayoi.pixelplayerdesktop.generated.resources.stats_active_days_count
+import com.kayoi.pixelplayerdesktop.generated.resources.stats_sessions_day
+import com.kayoi.pixelplayerdesktop.generated.resources.stats_top3_share
+import com.kayoi.pixelplayerdesktop.generated.resources.stats_avg_plays_track
+
+import org.jetbrains.compose.resources.stringResource
+
 
 import java.text.NumberFormat
 import java.util.Locale
@@ -200,7 +223,7 @@ fun StatsScreen(
                         ) {
                             Icon(
                                 painter = painterResource(Res.drawable.ic_rounded_refresh),
-                                contentDescription = "Refresh Stats",
+                                contentDescription = stringResource(Res.string.stats_refresh),
                                 modifier = Modifier
                                     .size(20.dp)
                                     .graphicsLayer { rotationZ = refreshRotation }
@@ -338,7 +361,7 @@ private fun StatsHeroSection(
         horizontalArrangement = Arrangement.spacedBy(12.dp)
     ) {
         HeroVitalCard(
-            label = "Listening",
+            label = stringResource(Res.string.stats_listening),
             value = formatListeningDurationCompact(summary.totalDurationMs),
             footer = listeningFooter,
             icon = Res.drawable.ic_rounded_headphones,
@@ -351,7 +374,7 @@ private fun StatsHeroSection(
         )
 
         HeroVitalCard(
-            label = "Plays",
+            label = stringResource(Res.string.stats_plays),
             value = playsValue,
             footer = tracksFooter,
             icon = Res.drawable.ic_rounded_music_note,
@@ -526,7 +549,7 @@ private fun ListeningTimelineSection(
             ) {
                 Icon(
                     painter = painterResource(Res.drawable.ic_rounded_info),
-                    contentDescription = "Rhythm Info",
+                    contentDescription = stringResource(Res.string.stats_rhythm),
                     tint = colors.onSurfaceVariant,
                     modifier = Modifier.size(22.dp)
                 )
@@ -560,7 +583,7 @@ private fun ListeningTimelineSection(
                 ) {
                     Icon(
                         painter = painterResource(Res.drawable.ic_rounded_close),
-                        contentDescription = "Close",
+                        contentDescription = stringResource(Res.string.common_close),
                         tint = colors.onSurfaceVariant,
                         modifier = Modifier.size(18.dp)
                     )
@@ -1108,7 +1131,7 @@ private fun RotationSpotlightCard(
                     text = formatListeningDurationCompact(entry.durationMs),
                     contentColor = content
                 )
-                val playText = if (entry.playCount == 1) "1 play" else "${entry.playCount} plays"
+                val playText = if (entry.playCount == 1) stringResource(Res.string.stats_play_one) else stringResource(Res.string.stats_plays_count, entry.playCount)
                 SpotlightStatChip(
                     text = playText,
                     contentColor = content
@@ -1218,7 +1241,7 @@ private fun RotationRankRow(
                 color = MaterialTheme.colorScheme.onSurface,
                 maxLines = 1
             )
-            val playsText = if (entry.playCount == 1) "1 play" else "${entry.playCount} plays"
+            val playsText = if (entry.playCount == 1) stringResource(Res.string.stats_play_one) else stringResource(Res.string.stats_plays_count, entry.playCount)
             Text(
                 text = playsText,
                 style = MaterialTheme.typography.labelSmall,
@@ -1324,27 +1347,27 @@ private fun ListeningHabitsGrid(
                 modifier = Modifier.fillMaxWidth().height(IntrinsicSize.Min),
                 horizontalArrangement = Arrangement.spacedBy(6.dp)
             ) {
-                val sessionsText = if (summary.totalSessions == 1) "1 session" else "${summary.totalSessions} sessions"
+                val sessionsText = if (summary.totalSessions == 1) stringResource(Res.string.stats_session_one) else stringResource(Res.string.stats_sessions_count, summary.totalSessions)
                 HabitTile(
                     icon = Res.drawable.ic_outlined_hearing,
                     iconShape = CircleShape,
                     iconContainer = MaterialTheme.colorScheme.primaryContainer,
                     onIconContainer = MaterialTheme.colorScheme.onPrimaryContainer,
                     value = formatListeningDurationCompact(summary.averageSessionDurationMs),
-                    label = "Avg session",
+                    label = stringResource(Res.string.stats_avg_session),
                     supporting = sessionsText,
                     shape = bentoShape(0),
                     modifier = Modifier.weight(1f).fillMaxHeight()
                 )
                 if (timelineShowsPeakDay) {
-                    val daysText = if (summary.longestStreakDays == 1) "1 day" else "${summary.longestStreakDays} days"
+                    val daysText = if (summary.longestStreakDays == 1) stringResource(Res.string.stats_day_one) else stringResource(Res.string.stats_days_count, summary.longestStreakDays)
                     HabitTile(
                         icon = Res.drawable.ic_outlined_calendar_month,
                         iconShape = ShapeCache.ExpressiveAvatar,
                         iconContainer = MaterialTheme.colorScheme.secondaryContainer,
                         onIconContainer = MaterialTheme.colorScheme.onSecondaryContainer,
                         value = daysText,
-                        label = "Longest streak",
+                        label = stringResource(Res.string.stats_longest_streak),
                         supporting = null,
                         shape = bentoShape(1),
                         modifier = Modifier.weight(1f).fillMaxHeight()
@@ -1362,7 +1385,7 @@ private fun ListeningHabitsGrid(
                         iconContainer = MaterialTheme.colorScheme.secondaryContainer,
                         onIconContainer = MaterialTheme.colorScheme.onSecondaryContainer,
                         value = activeDayValue,
-                        label = "Most active day",
+                        label = stringResource(Res.string.stats_active_day),
                         supporting = activeDaySupporting,
                         shape = bentoShape(1),
                         modifier = Modifier.weight(1f).fillMaxHeight()
@@ -1384,12 +1407,12 @@ private fun ListeningHabitsGrid(
                     iconContainer = MaterialTheme.colorScheme.tertiaryContainer,
                     onIconContainer = MaterialTheme.colorScheme.onTertiaryContainer,
                     value = longestSessionValue,
-                    label = "Longest session",
+                    label = stringResource(Res.string.stats_longest_session),
                     supporting = null,
                     shape = bentoShape(2),
                     modifier = Modifier.weight(1f).fillMaxHeight()
                 )
-                val activeDaysText = if (summary.activeDays == 1) "1 active day" else "${summary.activeDays} active days"
+                val activeDaysText = if (summary.activeDays == 1) stringResource(Res.string.stats_active_day_one) else stringResource(Res.string.stats_active_days_count, summary.activeDays)
                 val avgSessionsPerDay = if (summary.activeDays > 0) summary.totalSessions.toDouble() / summary.activeDays.toDouble() else 0.0
                 HabitTile(
                     icon = Res.drawable.ic_outlined_auto_graph,
@@ -1397,7 +1420,7 @@ private fun ListeningHabitsGrid(
                     iconContainer = MaterialTheme.colorScheme.primaryContainer,
                     onIconContainer = MaterialTheme.colorScheme.onPrimaryContainer,
                     value = String.format(Locale.getDefault(), "%.1f", avgSessionsPerDay),
-                    label = "Sessions/day",
+                    label = stringResource(Res.string.stats_sessions_day),
                     supporting = activeDaysText,
                     shape = bentoShape(3),
                     modifier = Modifier.weight(1f).fillMaxHeight()
@@ -1622,7 +1645,7 @@ private fun ListeningVarietyCard(
             ) {
                 VarietyMetricPill(
                     value = "${(topThreeShare * 100f).roundToInt()}%",
-                    label = "Top 3 share",
+                    label = stringResource(Res.string.stats_top3_share),
                     containerColor = MaterialTheme.colorScheme.primaryContainer,
                     contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
                     modifier = Modifier
@@ -1631,7 +1654,7 @@ private fun ListeningVarietyCard(
                 )
                 VarietyMetricPill(
                     value = String.format(Locale.getDefault(), "%.1f", averagePlaysPerTrack),
-                    label = "Avg plays/track",
+                    label = stringResource(Res.string.stats_avg_plays_track),
                     containerColor = MaterialTheme.colorScheme.tertiaryContainer,
                     contentColor = MaterialTheme.colorScheme.onTertiaryContainer,
                     modifier = Modifier

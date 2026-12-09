@@ -1,5 +1,14 @@
 package com.kayoi.pixelplayerdesktop.presentation.components
 
+import com.kayoi.pixelplayerdesktop.generated.resources.common_close
+import com.kayoi.pixelplayerdesktop.generated.resources.common_search_songs_hint
+import com.kayoi.pixelplayerdesktop.generated.resources.common_clear
+import com.kayoi.pixelplayerdesktop.generated.resources.common_cancel
+import com.kayoi.pixelplayerdesktop.generated.resources.common_add_song_count
+import com.kayoi.pixelplayerdesktop.generated.resources.common_add_songs_count
+
+import org.jetbrains.compose.resources.stringResource
+
 import com.kayoi.pixelplayerdesktop.generated.resources.Res
 import com.kayoi.pixelplayerdesktop.generated.resources.ic_rounded_close
 import com.kayoi.pixelplayerdesktop.generated.resources.ic_rounded_search
@@ -125,7 +134,7 @@ fun AddSongsToPlaylistDialog(
                             contentColor = colors.onSurfaceVariant
                         )
                     ) {
-                        Icon(painterResource(Res.drawable.ic_rounded_close), contentDescription = "Close")
+                        Icon(painterResource(Res.drawable.ic_rounded_close), contentDescription = stringResource(Res.string.common_close))
                     }
                 }
 
@@ -134,7 +143,7 @@ fun AddSongsToPlaylistDialog(
                 OutlinedTextField(
                     value = searchQuery,
                     onValueChange = { searchQuery = it },
-                    placeholder = { Text("Search songs, artists, or albums...") },
+                    placeholder = { Text(stringResource(Res.string.common_search_songs_hint)) },
                     leadingIcon = {
                         Icon(painterResource(Res.drawable.ic_rounded_search), contentDescription = null, tint = colors.onSurfaceVariant)
                     },
@@ -149,7 +158,7 @@ fun AddSongsToPlaylistDialog(
                                     contentColor = colors.onSurfaceVariant
                                 )
                             ) {
-                                Icon(painterResource(Res.drawable.ic_rounded_close), contentDescription = "Clear", modifier = Modifier.size(16.dp))
+                                Icon(painterResource(Res.drawable.ic_rounded_close), contentDescription = stringResource(Res.string.common_clear), modifier = Modifier.size(16.dp))
                             }
                         }
                     } else null,
@@ -274,7 +283,7 @@ fun AddSongsToPlaylistDialog(
                         onClick = onDismiss,
                         shape = RoundedCornerShape(12.dp)
                     ) {
-                        Text("Cancel", fontWeight = FontWeight.SemiBold)
+                        Text(stringResource(Res.string.common_cancel), fontWeight = FontWeight.SemiBold)
                     }
 
                     Spacer(modifier = Modifier.width(8.dp))
@@ -290,7 +299,7 @@ fun AddSongsToPlaylistDialog(
                             contentColor = colors.onPrimary
                         )
                     ) {
-                        Text("Add ${selectedSongIds.size} ${if (selectedSongIds.size == 1) "song" else "songs"}", fontWeight = FontWeight.Bold)
+                        Text(stringResource(if (selectedSongIds.size == 1) Res.string.common_add_song_count else Res.string.common_add_songs_count, selectedSongIds.size), fontWeight = FontWeight.Bold)
                     }
                 }
             }

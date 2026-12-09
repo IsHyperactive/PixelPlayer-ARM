@@ -1,5 +1,11 @@
 package com.kayoi.pixelplayerdesktop.presentation.screens.settings
 
+import com.kayoi.pixelplayerdesktop.generated.resources.duplicates_title
+import com.kayoi.pixelplayerdesktop.generated.resources.duplicates_play
+import com.kayoi.pixelplayerdesktop.generated.resources.duplicates_delete
+
+import org.jetbrains.compose.resources.stringResource
+
 import com.kayoi.pixelplayerdesktop.generated.resources.Res
 import com.kayoi.pixelplayerdesktop.generated.resources.ic_outlined_check_circle
 import com.kayoi.pixelplayerdesktop.generated.resources.ic_outlined_delete
@@ -81,7 +87,7 @@ fun DuplicatesDetailScreen(
 
         Column(modifier = Modifier.fillMaxSize()) {
             SettingsHeader(
-                title = "Duplicate Songs",
+                title = stringResource(Res.string.duplicates_title),
                 subtitle = subtitle,
                 horizontalPadding = horizontalPadding
             )
@@ -281,7 +287,7 @@ private fun DuplicateSongRow(
                 colors = IconButtonDefaults.iconButtonColors(contentColor = colors.primary),
                 modifier = Modifier.sizeIn(minWidth = 48.dp, minHeight = 48.dp)
             ) {
-                Icon(painterResource(Res.drawable.ic_outlined_play_arrow), contentDescription = "Play song", modifier = Modifier.size(20.dp))
+                Icon(painterResource(Res.drawable.ic_outlined_play_arrow), contentDescription = stringResource(Res.string.duplicates_play), modifier = Modifier.size(20.dp))
             }
 
             IconButton(
@@ -289,7 +295,7 @@ private fun DuplicateSongRow(
                 colors = IconButtonDefaults.iconButtonColors(contentColor = colors.error),
                 modifier = Modifier.sizeIn(minWidth = 48.dp, minHeight = 48.dp)
             ) {
-                Icon(painterResource(Res.drawable.ic_outlined_delete), contentDescription = "Delete song", modifier = Modifier.size(20.dp))
+                Icon(painterResource(Res.drawable.ic_outlined_delete), contentDescription = stringResource(Res.string.duplicates_delete), modifier = Modifier.size(20.dp))
             }
         }
     }

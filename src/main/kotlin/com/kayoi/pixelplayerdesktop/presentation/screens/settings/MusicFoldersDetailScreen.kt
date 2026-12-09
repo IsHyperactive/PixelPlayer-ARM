@@ -8,7 +8,38 @@ import com.kayoi.pixelplayerdesktop.generated.resources.ic_rounded_delete
 import com.kayoi.pixelplayerdesktop.generated.resources.ic_rounded_folder
 import com.kayoi.pixelplayerdesktop.generated.resources.ic_rounded_folder_off
 import com.kayoi.pixelplayerdesktop.generated.resources.ic_rounded_home
+import com.kayoi.pixelplayerdesktop.generated.resources.ic_outlined_sync
+import com.kayoi.pixelplayerdesktop.generated.resources.folders_title
+import com.kayoi.pixelplayerdesktop.generated.resources.folders_no_configured
+import com.kayoi.pixelplayerdesktop.generated.resources.folders_configured_one
+import com.kayoi.pixelplayerdesktop.generated.resources.folders_configured_many
+import com.kayoi.pixelplayerdesktop.generated.resources.folders_excluded_summary
+import com.kayoi.pixelplayerdesktop.generated.resources.folders_root_directories
+import com.kayoi.pixelplayerdesktop.generated.resources.folders_add_directory_section
+import com.kayoi.pixelplayerdesktop.generated.resources.folders_add_music_folder
+import com.kayoi.pixelplayerdesktop.generated.resources.folders_add_music_folder_description
+import com.kayoi.pixelplayerdesktop.generated.resources.folders_add_folder
+import com.kayoi.pixelplayerdesktop.generated.resources.folders_configured_directories
+import com.kayoi.pixelplayerdesktop.generated.resources.folders_no_directories_hint
+import com.kayoi.pixelplayerdesktop.generated.resources.folders_current_directory
+import com.kayoi.pixelplayerdesktop.generated.resources.folders_subfolders
+import com.kayoi.pixelplayerdesktop.generated.resources.folders_no_subfolders
+import com.kayoi.pixelplayerdesktop.generated.resources.folders_no_songs
+import com.kayoi.pixelplayerdesktop.generated.resources.folders_one_song
+import com.kayoi.pixelplayerdesktop.generated.resources.folders_song_count
+import com.kayoi.pixelplayerdesktop.generated.resources.folders_song_count_many
+import com.kayoi.pixelplayerdesktop.generated.resources.folders_excluded
+import com.kayoi.pixelplayerdesktop.generated.resources.folders_remove_directory
+import com.kayoi.pixelplayerdesktop.generated.resources.folders_open
+import com.kayoi.pixelplayerdesktop.generated.resources.folders_refresh_section
+import com.kayoi.pixelplayerdesktop.generated.resources.folders_refresh_description
+import com.kayoi.pixelplayerdesktop.generated.resources.folders_refresh_action
+import com.kayoi.pixelplayerdesktop.generated.resources.folders_refresh_running
+import com.kayoi.pixelplayerdesktop.generated.resources.folders_refresh_progress
+import com.kayoi.pixelplayerdesktop.generated.resources.folders_refresh_completed
+import com.kayoi.pixelplayerdesktop.generated.resources.folders_refresh_error
 import org.jetbrains.compose.resources.painterResource
+import org.jetbrains.compose.resources.stringResource
 import com.kayoi.pixelplayerdesktop.presentation.navigation.DesktopBackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -34,6 +65,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -55,6 +87,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.kayoi.pixelplayerdesktop.data.model.Song
+import com.kayoi.pixelplayerdesktop.data.scanner.ScanProgress
 import com.kayoi.pixelplayerdesktop.presentation.viewmodel.PlayerViewModel
 import com.kayoi.pixelplayerdesktop.utils.DirectoryPicker
 import com.kayoi.pixelplayerdesktop.utils.isDirectoryOrParentExcluded
@@ -146,11 +179,15 @@ fun MusicFoldersDetailScreen(
     val excludedDirectories by viewModel.excludedDirectories.collectAsState()
     val allSongs by viewModel.songs.collectAsState()
     var currentDirectory by remember { mutableStateOf<File?>(null) }
+    var directoryRefreshVersion by remember { mutableStateOf(0) }
+    var refreshRequested by remember { mutableStateOf(false) }
+    val scanProgress by viewModel.scanProgress.collectAsState()
+    val isRefreshing = scanProgress is ScanProgress.Scanning
 
     val isAtRoot = currentDirectory == null
-    val rootFiles = remember(musicDirectories) { musicDirectories.map { File(it) }.filter { it.exists() && it.isDirectory } }
+    val rootFiles = remember(musicDirectories, directoryRefreshVersion) { musicDirectories.map { File(it) }.filter { it.exists() && it.isDirectory } }
 
-    val currentSubFolders = remember(currentDirectory, excludedDirectories) {
+    val currentSubFolders = remember(currentDirectory, excludedDirectories, directoryRefreshVersion) {
         currentDirectory?.let { dir ->
             try {
                 dir.listFiles { file -> file.isDirectory && !file.isHidden && !file.name.startsWith(".") }
@@ -189,9 +226,9 @@ fun MusicFoldersDetailScreen(
     }
 
     val folderSubtitle = if (isAtRoot) {
-        if (musicDirectories.isEmpty()) "No folders configured"
-        else if (excludedDirectories.isEmpty()) "${musicDirectories.size} configured ${if (musicDirectories.size == 1) "folder" else "folders"}"
-        else "${musicDirectories.size} configured • ${excludedDirectories.size} excluded"
+        if (musicDirectories.isEmpty()) stringResource(Res.string.folders_no_configured)
+        else if (excludedDirectories.isEmpty()) stringResource(if (musicDirectories.size == 1) Res.string.folders_configured_one else Res.string.folders_configured_many, musicDirectories.size)
+        else stringResource(Res.string.folders_excluded_summary, musicDirectories.size, excludedDirectories.size)
     } else {
         currentDirectory?.name.orEmpty()
     }
@@ -215,7 +252,7 @@ fun MusicFoldersDetailScreen(
 
         Column(modifier = Modifier.fillMaxSize()) {
             SettingsHeader(
-                title = "Music Folders",
+                title = stringResource(Res.string.folders_title),
                 subtitle = folderSubtitle,
                 horizontalPadding = horizontalPadding
             )
@@ -226,6 +263,85 @@ fun MusicFoldersDetailScreen(
                 contentPadding = PaddingValues(start = horizontalPadding, end = horizontalPadding, top = 8.dp, bottom = 24.dp),
                 verticalArrangement = Arrangement.spacedBy(16.dp)
             ) {
+        item {
+            SettingsSubsection(title = stringResource(Res.string.folders_refresh_section)) {
+                Surface(
+                    shape = RoundedCornerShape(16.dp),
+                    color = colors.surfaceContainer,
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    Column(
+                        modifier = Modifier.fillMaxWidth().padding(16.dp),
+                        verticalArrangement = Arrangement.spacedBy(10.dp)
+                    ) {
+                        Text(
+                            text = stringResource(Res.string.folders_refresh_description),
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = colors.onSurfaceVariant
+                        )
+                        FilledTonalButton(
+                            onClick = {
+                                refreshRequested = true
+                                directoryRefreshVersion++
+                                viewModel.refreshLibraryMetadata()
+                            },
+                            enabled = !isRefreshing && musicDirectories.isNotEmpty(),
+                            modifier = Modifier.fillMaxWidth().height(46.dp),
+                            shape = RoundedCornerShape(14.dp)
+                        ) {
+                            Icon(
+                                painter = painterResource(Res.drawable.ic_outlined_sync),
+                                contentDescription = null,
+                                modifier = Modifier.size(18.dp)
+                            )
+                            Spacer(modifier = Modifier.width(8.dp))
+                            Text(
+                                text = stringResource(
+                                    if (isRefreshing) Res.string.folders_refresh_running
+                                    else Res.string.folders_refresh_action
+                                ),
+                                fontWeight = FontWeight.SemiBold
+                            )
+                        }
+                        if (refreshRequested) {
+                            when (val progress = scanProgress) {
+                                is ScanProgress.Scanning -> {
+                                    LinearProgressIndicator(modifier = Modifier.fillMaxWidth())
+                                    Text(
+                                        text = stringResource(
+                                            Res.string.folders_refresh_progress,
+                                            progress.scannedCount,
+                                            progress.totalDiscovered
+                                        ),
+                                        style = MaterialTheme.typography.bodySmall,
+                                        color = colors.onSurfaceVariant
+                                    )
+                                }
+                                is ScanProgress.Completed -> {
+                                    Text(
+                                        text = stringResource(
+                                            Res.string.folders_refresh_completed,
+                                            progress.addedOrUpdated,
+                                            progress.totalScanned
+                                        ),
+                                        style = MaterialTheme.typography.bodySmall,
+                                        color = colors.onSurfaceVariant
+                                    )
+                                }
+                                is ScanProgress.Error -> {
+                                    Text(
+                                        text = stringResource(Res.string.folders_refresh_error),
+                                        style = MaterialTheme.typography.bodySmall,
+                                        color = colors.error
+                                    )
+                                }
+                                ScanProgress.Idle -> Unit
+                            }
+                        }
+                    }
+                }
+            }
+        }
 
         if (!isAtRoot && breadcrumbs.isNotEmpty()) {
             item {
@@ -247,7 +363,7 @@ fun MusicFoldersDetailScreen(
                         ) {
                             Icon(
                                 painter = painterResource(Res.drawable.ic_rounded_home),
-                                contentDescription = "Root directories",
+                                contentDescription = stringResource(Res.string.folders_root_directories),
                                 tint = colors.primary,
                                 modifier = Modifier.size(18.dp)
                             )
@@ -298,7 +414,7 @@ fun MusicFoldersDetailScreen(
 
         if (isAtRoot) {
             item {
-                SettingsSubsection(title = "ADD DIRECTORY") {
+                SettingsSubsection(title = stringResource(Res.string.folders_add_directory_section)) {
                     Surface(
                         shape = getGroupShape(0, 1),
                         color = colors.surfaceContainer,
@@ -336,13 +452,13 @@ fun MusicFoldersDetailScreen(
 
                                         Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
                                             Text(
-                                                text = "Add Music Folder",
+                                                text = stringResource(Res.string.folders_add_music_folder),
                                                 style = MaterialTheme.typography.titleMedium,
                                                 fontWeight = FontWeight.SemiBold,
                                                 color = colors.onSurface
                                             )
                                             Text(
-                                                text = "Choose a local folder to scan songs and folder tree",
+                                                text = stringResource(Res.string.folders_add_music_folder_description),
                                                 style = MaterialTheme.typography.bodyMedium,
                                                 color = colors.onSurfaceVariant
                                             )
@@ -363,7 +479,7 @@ fun MusicFoldersDetailScreen(
                                     ) {
                                         Icon(painterResource(Res.drawable.ic_rounded_add), contentDescription = null, modifier = Modifier.size(18.dp))
                                         Spacer(modifier = Modifier.width(6.dp))
-                                        Text("Add Folder", fontWeight = FontWeight.SemiBold)
+                                        Text(stringResource(Res.string.folders_add_folder), fontWeight = FontWeight.SemiBold)
                                     }
                                 }
                             } else {
@@ -396,13 +512,13 @@ fun MusicFoldersDetailScreen(
 
                                         Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
                                             Text(
-                                                text = "Add Music Folder",
+                                                text = stringResource(Res.string.folders_add_music_folder),
                                                 style = MaterialTheme.typography.titleMedium,
                                                 fontWeight = FontWeight.SemiBold,
                                                 color = colors.onSurface
                                             )
                                             Text(
-                                                text = "Choose a local folder to scan songs and folder tree",
+                                                text = stringResource(Res.string.folders_add_music_folder_description),
                                                 style = MaterialTheme.typography.bodyMedium,
                                                 color = colors.onSurfaceVariant
                                             )
@@ -421,7 +537,7 @@ fun MusicFoldersDetailScreen(
                                     ) {
                                         Icon(painterResource(Res.drawable.ic_rounded_add), contentDescription = null, modifier = Modifier.size(18.dp))
                                         Spacer(modifier = Modifier.width(6.dp))
-                                        Text("Add Folder", fontWeight = FontWeight.SemiBold)
+                                        Text(stringResource(Res.string.folders_add_folder), fontWeight = FontWeight.SemiBold)
                                     }
                                 }
                             }
@@ -431,7 +547,7 @@ fun MusicFoldersDetailScreen(
             }
 
             item {
-                SettingsSubsection(title = "CONFIGURED DIRECTORIES") {
+                SettingsSubsection(title = stringResource(Res.string.folders_configured_directories)) {
                     if (rootFiles.isEmpty()) {
                         Surface(
                             shape = getGroupShape(0, 1),
@@ -439,7 +555,7 @@ fun MusicFoldersDetailScreen(
                             modifier = Modifier.fillMaxWidth()
                         ) {
                             Text(
-                                text = "No directories configured. Click 'Add Folder' to add folders to your library.",
+                                text = stringResource(Res.string.folders_no_directories_hint),
                                 style = MaterialTheme.typography.bodyMedium,
                                 color = colors.onSurfaceVariant,
                                 modifier = Modifier.padding(18.dp)
@@ -477,7 +593,7 @@ fun MusicFoldersDetailScreen(
                 val isCurrentBlocked = isDirectoryOrParentExcluded(currentDir.absolutePath, excludedDirectories)
                 val audioCount = rememberAudioCount(currentDir, allSongs, excludedDirectories)
 
-                SettingsSubsection(title = "CURRENT DIRECTORY") {
+                SettingsSubsection(title = stringResource(Res.string.folders_current_directory)) {
                     FileExplorerDirectoryItem(
                         file = currentDir,
                         audioCount = audioCount,
@@ -499,7 +615,7 @@ fun MusicFoldersDetailScreen(
             }
 
             item {
-                SettingsSubsection(title = "SUBFOLDERS") {
+                SettingsSubsection(title = stringResource(Res.string.folders_subfolders)) {
                     if (currentSubFolders.isEmpty()) {
                         Surface(
                             shape = getGroupShape(0, 1),
@@ -507,7 +623,7 @@ fun MusicFoldersDetailScreen(
                             modifier = Modifier.fillMaxWidth()
                         ) {
                             Text(
-                                text = "No subfolders found in this directory.",
+                                text = stringResource(Res.string.folders_no_subfolders),
                                 style = MaterialTheme.typography.bodyMedium,
                                 color = colors.onSurfaceVariant,
                                 modifier = Modifier.padding(18.dp)
@@ -634,10 +750,10 @@ fun FileExplorerDirectoryItem(
                     ) {
                         Text(
                             text = when {
-                                audioCount == 0 -> "No songs"
-                                audioCount == 1 -> "1 song"
-                                audioCount > 99 -> "99+ songs"
-                                else -> "$audioCount songs"
+                                audioCount == 0 -> stringResource(Res.string.folders_no_songs)
+                                audioCount == 1 -> stringResource(Res.string.folders_one_song)
+                                audioCount > 99 -> stringResource(Res.string.folders_song_count_many)
+                                else -> stringResource(Res.string.folders_song_count, audioCount)
                             },
                             style = MaterialTheme.typography.labelSmall,
                             fontWeight = FontWeight.Medium,
@@ -652,7 +768,7 @@ fun FileExplorerDirectoryItem(
                             color = colors.errorContainer.copy(alpha = 0.5f)
                         ) {
                             Text(
-                                text = "Excluded",
+                                text = stringResource(Res.string.folders_excluded),
                                 style = MaterialTheme.typography.labelSmall,
                                 fontWeight = FontWeight.SemiBold,
                                 color = colors.onErrorContainer,
@@ -683,7 +799,7 @@ fun FileExplorerDirectoryItem(
                     ) {
                         Icon(
                             painter = painterResource(Res.drawable.ic_rounded_delete),
-                            contentDescription = "Remove directory",
+                            contentDescription = stringResource(Res.string.folders_remove_directory),
                             modifier = Modifier.size(19.dp)
                         )
                     }
@@ -692,7 +808,7 @@ fun FileExplorerDirectoryItem(
                 if (canNavigate) {
                     Icon(
                         painter = painterResource(Res.drawable.ic_rounded_chevron_right),
-                        contentDescription = "Open folder",
+                        contentDescription = stringResource(Res.string.folders_open),
                         tint = colors.onSurfaceVariant.copy(alpha = 0.45f),
                         modifier = Modifier.size(20.dp)
                     )

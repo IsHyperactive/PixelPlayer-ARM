@@ -1,5 +1,12 @@
 package com.kayoi.pixelplayerdesktop.presentation.components
 
+import com.kayoi.pixelplayerdesktop.generated.resources.common_close
+import com.kayoi.pixelplayerdesktop.generated.resources.common_reset
+import com.kayoi.pixelplayerdesktop.generated.resources.common_save_speed_only
+import com.kayoi.pixelplayerdesktop.generated.resources.common_save_speed_desc
+
+import org.jetbrains.compose.resources.stringResource
+
 import java.util.Locale
 import kotlin.math.roundToInt
 
@@ -129,7 +136,7 @@ fun PlaybackSpeedDialog(
                     IconButton(onClick = onDismiss) {
                         Icon(
                             painter = painterResource(Res.drawable.ic_rounded_close),
-                            contentDescription = "Close",
+                            contentDescription = stringResource(Res.string.common_close),
                             tint = colors.onSurfaceVariant
                         )
                     }
@@ -186,7 +193,7 @@ fun PlaybackSpeedDialog(
                                             modifier = Modifier.size(16.dp)
                                         )
                                         Spacer(modifier = Modifier.width(6.dp))
-                                        Text("Reset")
+                                        Text(stringResource(Res.string.common_reset))
                                     }
                                 }
                             }
@@ -264,8 +271,8 @@ fun PlaybackSpeedDialog(
                     }
 
                     ExpressiveSwitchRow(
-                        title = "Save for this song only",
-                        subtitle = "Remember this speed whenever this track plays",
+                        title = stringResource(Res.string.common_save_speed_only),
+                        subtitle = stringResource(Res.string.common_save_speed_desc),
                         checked = isSpeedSavedForThisSong,
                         onCheckedChange = onRememberSpeedToggle,
                         leadingIcon = {
