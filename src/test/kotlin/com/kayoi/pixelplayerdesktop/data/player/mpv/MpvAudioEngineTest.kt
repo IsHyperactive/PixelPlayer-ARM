@@ -70,11 +70,19 @@ class MpvAudioEngineTest {
         val tempWav = createTinyWavFile()
         try {
             engine.play(tempWav.absolutePath)
-            Thread.sleep(600)
+            var attempts = 0
+            while (
+                engine.playbackState.value != PlaybackState.PLAYING &&
+                engine.playbackState.value != PlaybackState.ENDED &&
+                attempts < 60
+            ) {
+                Thread.sleep(50)
+                attempts++
+            }
             assertTrue(
                 engine.playbackState.value == PlaybackState.PLAYING ||
-                engine.playbackState.value == PlaybackState.ENDED ||
-                engine.playbackState.value == PlaybackState.IDLE
+                    engine.playbackState.value == PlaybackState.ENDED,
+                "Audio file did not enter a playing or ended state: ${engine.playbackState.value}"
             )
         } finally {
             tempWav.delete()
