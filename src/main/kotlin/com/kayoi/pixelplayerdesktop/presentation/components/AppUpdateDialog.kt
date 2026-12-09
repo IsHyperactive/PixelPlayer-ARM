@@ -93,7 +93,7 @@ fun AppUpdateDialog(
                     color = colors.onSurface
                 )
                 Text(
-                    text = stringResource(Res.string.update_available_version, release.versionName, BuildConfig.APP_VERSION_NAME)",
+                    text = stringResource(Res.string.update_available_version, release.versionName, BuildConfig.APP_VERSION_NAME),
                     style = MaterialTheme.typography.bodyLarge,
                     color = colors.onSurfaceVariant
                 )
