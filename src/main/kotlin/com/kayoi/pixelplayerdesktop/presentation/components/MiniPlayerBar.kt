@@ -286,7 +286,7 @@ fun MiniPlayerBar(
                             AppTooltip("Mini Player (Ctrl+Shift+M)") {
                                 IconButton(
                                     onClick = onMiniPlayerClick,
-                                    modifier = Modifier.size(44.dp)
+                                    modifier = Modifier.size(48.dp)
                                 ) {
                                     Icon(
                                         painter = painterResource(Res.drawable.ic_rounded_tab),
@@ -321,7 +321,7 @@ fun MiniPlayerBar(
                 ) {
                     val artworkSize = if (isMedium) 50.dp else 60.dp
                     val artworkSpacing = if (isMedium) 10.dp else 14.dp
-                    val actionButtonSize = if (isMedium) 34.dp else 38.dp
+                    val actionButtonSize = 48.dp
                     val actionIconSize = if (isMedium) 19.dp else 22.dp
 
                     val infoInteractionSource = remember { MutableInteractionSource() }
@@ -430,7 +430,7 @@ fun MiniPlayerBar(
                             AppTooltip(if (isShuffle) "Shuffle: On" else "Shuffle: Off") {
                                 FilledIconButton(
                                     onClick = onToggleShuffle,
-                                    modifier = Modifier.size(if (isMedium) 32.dp else 36.dp),
+                                    modifier = Modifier.size(48.dp),
                                     shape = CircleShape,
                                     colors = IconButtonDefaults.filledIconButtonColors(
                                         containerColor = if (isShuffle) colors.primary else Color.Transparent,
@@ -448,7 +448,7 @@ fun MiniPlayerBar(
                             AppTooltip("Previous") {
                                 FilledIconButton(
                                     onClick = onPreviousClick,
-                                    modifier = Modifier.size(if (isMedium) 36.dp else 40.dp),
+                                    modifier = Modifier.size(48.dp),
                                     shape = CircleShape,
                                     colors = IconButtonDefaults.filledIconButtonColors(
                                         containerColor = colors.onPrimary,
