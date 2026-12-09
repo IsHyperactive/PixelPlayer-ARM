@@ -1,4 +1,5 @@
 name: Build PixelPlayer Windows ARM64
+# Functional tests run separately from the native ARM64 package job.
 
 on:
   workflow_dispatch:
