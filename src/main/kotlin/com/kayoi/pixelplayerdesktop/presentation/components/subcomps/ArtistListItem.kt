@@ -171,7 +171,7 @@ fun ArtistListItem(
                         containerColor = Color.Transparent,
                         contentColor = colors.onSurfaceVariant
                     ),
-                    modifier = Modifier.size(36.dp)
+                    modifier = Modifier.size(48.dp)
                 ) {
                     Icon(
                         painter = painterResource(Res.drawable.ic_rounded_more_vert),
