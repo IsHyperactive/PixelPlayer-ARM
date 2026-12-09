@@ -90,14 +90,11 @@ object DeezerClient {
                 }
             }
         }
-
-        try {
-            pending.await()
-        } finally {
-            if (pending.isCompleted) {
-                inFlight.remove(normalized, pending)
-            }
+        pending.invokeOnCompletion {
+            inFlight.remove(normalized, pending)
         }
+
+        pending.await()
     }
 
     private suspend fun fetchAndCacheArtistImage(
@@ -227,10 +224,8 @@ object DeezerClient {
         var remainingFiles = files.size
         if (totalBytes <= MAX_DISK_CACHE_BYTES && remainingFiles <= MAX_DISK_CACHE_FILES) return
 
-        files.sortedBy { it.lastModified() }.forEach { file ->
-            if (totalBytes <= MAX_DISK_CACHE_BYTES && remainingFiles <= MAX_DISK_CACHE_FILES) {
-                return@forEach
-            }
+        for (file in files.sortedBy { it.lastModified() }) {
+            if (totalBytes <= MAX_DISK_CACHE_BYTES && remainingFiles <= MAX_DISK_CACHE_FILES) break
             val size = file.length()
             if (file.delete()) {
                 totalBytes -= size
