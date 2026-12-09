@@ -38,8 +38,8 @@ jobs:
           architecture: x64
           cache: gradle
 
-      - name: Run functional tests
-        run: ./gradlew ciTest --no-daemon --stacktrace
+      - name: Run complete test suite
+        run: .\gradlew test --no-daemon --stacktrace
 
   build-windows-arm64:
     name: Native Windows ARM64 package
