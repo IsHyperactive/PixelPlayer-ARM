@@ -63,6 +63,7 @@ import com.kayoi.pixelplayerdesktop.presentation.components.RecentlyPlayedSectio
 import com.kayoi.pixelplayerdesktop.presentation.components.StatsOverviewCard
 import com.kayoi.pixelplayerdesktop.utils.shapes.RoundedStarShape
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.withContext
 
 @Composable
@@ -111,6 +112,7 @@ fun HomeScreen(
         songs,
         favoriteIds
     ) {
+        delay(100)
         value = withContext(Dispatchers.Default) {
             val yourMix = dailyMixManager.generateYourMix(songs, favoriteIds)
                 .ifEmpty { songs.take(60) }
