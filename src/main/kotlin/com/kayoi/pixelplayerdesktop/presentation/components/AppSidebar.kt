@@ -89,6 +89,8 @@ import com.kayoi.pixelplayerdesktop.presentation.components.subcomps.AppTooltip
 import com.kayoi.pixelplayerdesktop.presentation.navigation.DesktopNavDestination
 import com.kayoi.pixelplayerdesktop.presentation.navigation.DesktopNavTarget
 import com.kayoi.pixelplayerdesktop.presentation.navigation.NavSection
+import com.kayoi.pixelplayerdesktop.presentation.navigation.localizedTitle
+import com.kayoi.pixelplayerdesktop.presentation.navigation.localizedLabel
 
 @Composable
 fun AppSidebar(
@@ -280,7 +282,7 @@ fun AppSidebar(
                             exit = fadeOut(tween(60)) + shrinkVertically(tween(140))
                         ) {
                             Text(
-                                text = section.label.uppercase(),
+                                text = section.localizedLabel().uppercase(),
                                 style = MaterialTheme.typography.labelSmall,
                                 fontWeight = FontWeight.Bold,
                                 color = colors.onSurfaceVariant.copy(alpha = 0.65f),
@@ -529,7 +531,7 @@ private fun SidebarNavItem(
     }
 
     AppTooltip(
-        text = if (isCompact) destination.title else "",
+        text = if (isCompact) destination.localizedTitle() else "",
         alignment = Alignment.CenterEnd,
         offset = DpOffset(12.dp, 0.dp)
     ) {
@@ -551,7 +553,7 @@ private fun SidebarNavItem(
             ) {
                 Icon(
                     painter = painterResource(destination.icon),
-                    contentDescription = destination.title,
+                    contentDescription = destination.localizedTitle(),
                     tint = iconColor,
                     modifier = Modifier.size(22.dp)
                 )
@@ -564,7 +566,7 @@ private fun SidebarNavItem(
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Spacer(modifier = Modifier.width(14.dp))
                         Text(
-                            text = destination.title,
+                            text = destination.localizedTitle(),
                             style = MaterialTheme.typography.bodyMedium.copy(fontSize = 15.sp),
                             fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium,
                             color = textColor,
