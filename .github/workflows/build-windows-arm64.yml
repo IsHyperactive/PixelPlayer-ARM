@@ -22,7 +22,9 @@ on:
       - "build.gradle.kts"
       - "gradle/**"
       - "gradlew*"
+      - "gradle.properties"
       - ".github/workflows/build-windows-arm64.yml"
+      - ".github/workflows/release.yml"
 
 permissions:
   contents: read
