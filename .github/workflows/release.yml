@@ -1,9 +1,8 @@
 name: Windows ARM64 Release
 
 on:
-  push:
-    tags:
-      - "v*"
+  # Stable releases are published by build-windows-arm64.yml after ARM64 tests.
+  # Keep this workflow manual-only to prevent a second publisher on tag creation.
   workflow_dispatch:
     inputs:
       release_type:
