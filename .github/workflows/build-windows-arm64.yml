@@ -1,11 +1,10 @@
-name: Build Windows ARM64
+name: Build PixelPlayer Windows ARM64
 
 on:
   workflow_dispatch:
   push:
     branches:
       - migration/pixelplayer-arm64
-      - main
     paths:
       - "src/**"
       - "build.gradle.kts"
