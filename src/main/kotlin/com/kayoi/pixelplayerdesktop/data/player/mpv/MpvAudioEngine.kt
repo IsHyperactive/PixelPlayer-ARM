@@ -144,10 +144,16 @@ class MpvAudioEngine(
         val speedStr = String.format(java.util.Locale.US, "%.2f", _playbackSpeed.value)
         api.mpv_set_property_string(handle, "speed", speedStr)
 
-        val aoDriver = when {
-            Platform.isWindows() -> "wasapi"
-            Platform.isMac() -> "coreaudio,avfoundation"
-            else -> "pipewire,pulse,alsa"
+        // CI has no guaranteed physical audio device. Keep production on the
+        // platform's real output while allowing deterministic headless tests.
+        val aoDriver = if (System.getenv("PIXELPLAYER_MPV_AUDIO_OUTPUT") == "null") {
+            "null"
+        } else {
+            when {
+                Platform.isWindows() -> "wasapi"
+                Platform.isMac() -> "coreaudio,avfoundation"
+                else -> "pipewire,pulse,alsa"
+            }
         }
         api.mpv_set_property_string(handle, "ao", aoDriver)
         if (currentAudioDevice != "auto") {
