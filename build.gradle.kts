@@ -135,6 +135,9 @@ kotlin {
 
 tasks.test {
     useJUnitPlatform()
+    // SQLite/JNA load native libraries in test workers on Windows ARM64.
+    jvmArgs("--enable-native-access=ALL-UNNAMED")
+    maxParallelForks = 1
 }
 
 // CI runs functional tests; timing-sensitive benchmarks remain available via the full "test" task.
@@ -145,6 +148,8 @@ tasks.register<Test>("ciTest") {
     testClassesDirs = sourceSets["test"].output.classesDirs
     classpath = sourceSets["test"].runtimeClasspath
     useJUnitPlatform()
+    jvmArgs("--enable-native-access=ALL-UNNAMED")
+    maxParallelForks = 1
     exclude("**/*Benchmark*")
 }
 
