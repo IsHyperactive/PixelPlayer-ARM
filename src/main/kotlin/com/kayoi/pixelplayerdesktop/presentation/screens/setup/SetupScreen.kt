@@ -553,7 +553,7 @@ private fun FeatureHighlightCard(
             Surface(
                 shape = CircleShape,
                 color = colors.primaryContainer.copy(alpha = 0.7f),
-                modifier = Modifier.size(48.dp)
+                modifier = Modifier.size(36.dp)
             ) {
                 Box(contentAlignment = Alignment.Center) {
                     Icon(
@@ -847,7 +847,7 @@ private fun PreferencesStepContent(
                 Surface(
                     shape = RoundedCornerShape(12.dp),
                     color = colors.secondaryContainer,
-                    modifier = Modifier.size(48.dp)
+                    modifier = Modifier.size(38.dp)
                 ) {
                     Box(contentAlignment = Alignment.Center) {
                         Icon(
