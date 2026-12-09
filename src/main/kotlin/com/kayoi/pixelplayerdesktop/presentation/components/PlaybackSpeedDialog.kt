@@ -1,4 +1,9 @@
 package com.kayoi.pixelplayerdesktop.presentation.components
+import com.kayoi.pixelplayerdesktop.generated.resources.playback_speed_title
+import com.kayoi.pixelplayerdesktop.generated.resources.playback_speed_active_saved
+import com.kayoi.pixelplayerdesktop.generated.resources.playback_speed_active
+import com.kayoi.pixelplayerdesktop.generated.resources.playback_speed_normal
+import com.kayoi.pixelplayerdesktop.generated.resources.playback_speed_tempo
 
 import com.kayoi.pixelplayerdesktop.generated.resources.common_close
 import com.kayoi.pixelplayerdesktop.generated.resources.common_reset
@@ -115,15 +120,15 @@ fun PlaybackSpeedDialog(
                         }
                         Column {
                             Text(
-                                text = "Playback Speed",
+                                text = stringResource(Res.string.playback_speed_title),
                                 style = MaterialTheme.typography.titleLarge,
                                 fontWeight = FontWeight.Bold,
                                 color = colors.onSurface
                             )
                             val statusText = when {
-                                isSpeedSavedForThisSong -> "Saved for this song: ${String.format(Locale.US, "%.2f", currentSpeed)}x"
-                                currentSpeed != 1.0f -> "Active: ${String.format(Locale.US, "%.2f", currentSpeed)}x"
-                                else -> "Normal (1.00x)"
+                                isSpeedSavedForThisSong -> stringResource(Res.string.playback_speed_active_saved, String.format(Locale.US, "%.2f", currentSpeed))
+                                currentSpeed != 1.0f -> stringResource(Res.string.playback_speed_active, String.format(Locale.US, "%.2f", currentSpeed))
+                                else -> stringResource(Res.string.playback_speed_normal)
                             }
                             Text(
                                 text = statusText,
@@ -168,7 +173,7 @@ fun PlaybackSpeedDialog(
                             ) {
                                 Column(modifier = Modifier.weight(1f)) {
                                     Text(
-                                        text = "Tempo",
+                                        text = stringResource(Res.string.playback_speed_tempo),
                                         style = MaterialTheme.typography.titleMedium,
                                         fontWeight = FontWeight.SemiBold,
                                         color = colors.onSurface
