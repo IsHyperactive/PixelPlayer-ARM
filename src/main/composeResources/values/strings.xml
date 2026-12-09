@@ -590,4 +590,15 @@
     <string name="settings_search_result_other">%1$d results for "%2$s"</string>
     <string name="settings_search_no_match">No settings found matching "%1$s"</string>
     <string name="settings_search_hint">Try searching for audio, theme, folders, or equalizer</string>
+    <string name="stats_heavy_rotation">Heavy rotation</string>
+    <string name="stats_heavy_rotation_desc">What you kept coming back to in this range.</string>
+    <string name="stats_top_pick">Top pick</string>
+    <string name="stats_listening_habits">Listening habits</string>
+    <string name="stats_listening_variety">Listening variety</string>
+    <string name="stats_listening_variety_desc">How your listening time is distributed across your top tracks.</string>
+    <string name="stats_no_concentration_data">No concentration data yet</string>
+    <string name="stats_concentration_hint">Play more tracks to see how focused your listening is.</string>
+    <string name="stats_no_activity">No activity for %1$s</string>
+    <string name="stats_no_activity_hint">Play songs in PixelPlayer to track your listening statistics and habits.</string>
+    <string name="stats_no_playback_yet">No playback yet</string>
 </resources>
