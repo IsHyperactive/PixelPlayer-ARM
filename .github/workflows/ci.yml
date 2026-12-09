@@ -1,14 +1,6 @@
 name: CI
 
 on:
-  push:
-    branches:
-      - main
-    paths-ignore:
-      - "**.md"
-      - "docs/**"
-      - "LICENSE"
-      - ".gitignore"
   pull_request:
     branches:
       - main
@@ -48,6 +40,16 @@ jobs:
         uses: gradle/actions/setup-gradle@v4
         with:
           validate-wrappers: true
+
+      - name: Install 7-Zip
+        shell: pwsh
+        run: |
+          if (-not (Get-Command 7z -ErrorAction SilentlyContinue) -and -not (Test-Path "C:\\Program Files\\7-Zip\\7z.exe")) {
+            choco install 7zip -y --no-progress
+          }
+          if (-not (Get-Command 7z -ErrorAction SilentlyContinue) -and -not (Test-Path "C:\\Program Files\\7-Zip\\7z.exe")) {
+            throw "7-Zip installation failed."
+          }
 
       - name: Verify native ARM64 runner
         shell: pwsh
