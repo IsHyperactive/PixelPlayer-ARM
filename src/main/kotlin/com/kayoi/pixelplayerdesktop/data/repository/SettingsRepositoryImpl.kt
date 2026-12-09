@@ -466,16 +466,28 @@ class SettingsRepositoryImpl(
             if (settingsFile.exists()) {
                 val content = settingsFile.readText(Charsets.UTF_8)
                 val loaded = json.decodeFromString(UserSettings.serializer(), content)
-                loaded.copy(uiScale = loaded.uiScale.coerceIn(0.70f, 2.00f))
+                val migrated = if (!loaded.artistImagesPreferenceInitialized) {
+                    loaded.copy(
+                        fetchDeezerArtistImages = true,
+                        artistImagesPreferenceInitialized = true
+                    ).also(::saveSettingsToDiskSync)
+                } else {
+                    loaded
+                }
+                migrated.copy(uiScale = migrated.uiScale.coerceIn(0.70f, 2.00f))
             } else {
                 val defaultSettings = UserSettings(
-                    musicDirectories = DesktopPathProvider.defaultMusicDirectories
+                    musicDirectories = DesktopPathProvider.defaultMusicDirectories,
+                    artistImagesPreferenceInitialized = true
                 )
                 saveSettingsToDiskSync(defaultSettings)
                 defaultSettings
             }
         } catch (e: Exception) {
-            UserSettings(musicDirectories = DesktopPathProvider.defaultMusicDirectories)
+            UserSettings(
+                musicDirectories = DesktopPathProvider.defaultMusicDirectories,
+                artistImagesPreferenceInitialized = true
+            )
         }
     }
 
