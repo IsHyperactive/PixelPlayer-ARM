@@ -25,6 +25,7 @@ jobs:
           rsync -a --delete \
             --exclude='.git/' \
             --exclude='.github/workflows/migrate-pixelplayer.yml' \
+            --exclude='.github/workflows/build-windows-arm64.yml' \
             upstream/ ./
           python3 - <<'PY'
           from pathlib import Path
@@ -34,10 +35,12 @@ jobs:
               'description = "Downloads and bundles libmpv for Windows x64"',
               'description = "Downloads and bundles the native libmpv build for Windows"'
           )
-          s = s.replace(
+          old = (
               '    val mpvUrl = "https://github.com/shinchiro/mpv-winbuild-cmake/releases/download/20261021/mpv-dev-x86_64-20261021-git-e471496c56.7z"\n'
               '    val downloadDir = layout.buildDirectory.dir("downloads").get().asFile\n'
-              '    val archiveFile = downloadDir.resolve("mpv-dev-x86_64.7z")',
+              '    val archiveFile = downloadDir.resolve("mpv-dev-x86_64.7z")'
+          )
+          new = (
               '    val mpvArch = when (System.getProperty("os.arch").lowercase()) {\n'
               '        "aarch64", "arm64" -> "aarch64"\n'
               '        else -> "x86_64"\n'
@@ -46,12 +49,14 @@ jobs:
               '    val downloadDir = layout.buildDirectory.dir("downloads").get().asFile\n'
               '    val archiveFile = downloadDir.resolve("mpv-dev-$mpvArch.7z")'
           )
+          if old not in s:
+              raise SystemExit("Could not find the expected upstream libmpv block; refusing an unsafe migration.")
+          s = s.replace(old, new, 1)
           s = s.replace(
               '            val tempFile = downloadDir.resolve("mpv-dev-x86_64.7z.part")',
-              '            val tempFile = downloadDir.resolve("mpv-dev-$mpvArch.7z.part")'
+              '            val tempFile = downloadDir.resolve("mpv-dev-$mpvArch.7z.part")',
+              1
           )
-          if "val mpvArch = when" not in s:
-              raise SystemExit("Could not safely patch the Windows libmpv architecture selection")
           p.write_text(s, encoding="utf-8")
           PY
 
