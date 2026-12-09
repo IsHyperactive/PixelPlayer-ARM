@@ -23,20 +23,6 @@ val windowsVersion: String = run {
     "$major.$minor.$patch"
 }
 
-// Debian: Pre-releases use tilde notation (e.g. 0.1.0~alpha.1) per Debian Policy Manual §5.6.12
-val debianPackageVersion: String = appVersionName.replace("-", "~")
-
-// RPM: Base version is strictly numeric; pre-release tags are placed in the Release field
-val rpmVersion: String = windowsVersion
-val rpmRelease: String = run {
-    if (appVersionName.contains("-")) {
-        val suffix = appVersionName.substringAfter("-").replace("-", ".")
-        "0.$appVersionCode.$suffix"
-    } else {
-        "1"
-    }
-}
-
 group = "com.kayoi.pixelplayerdesktop"
 version = appVersionName
 
@@ -240,7 +226,7 @@ tasks.register("setupMpvWindows") {
     outputs.dir(targetDir)
     onlyIf {
         val dll = targetDir.resolve("libmpv-2.dll")
-        val expectedMachine = if (mpvArch == "aarch64") 0xAA64 else 0x8664
+        val expectedMachine = 0xAA64
         val isCorrectArchitecture = runCatching {
             if (!dll.isFile || dll.length() < 0x40) {
                 false
