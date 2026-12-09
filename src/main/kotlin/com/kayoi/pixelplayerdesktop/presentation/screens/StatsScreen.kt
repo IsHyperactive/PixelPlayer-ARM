@@ -35,6 +35,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.sizeIn
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
@@ -195,7 +196,7 @@ fun StatsScreen(
                                 containerColor = colors.surfaceContainerLow,
                                 contentColor = colors.onSurface
                             ),
-                            modifier = Modifier.size(40.dp)
+                            modifier = Modifier.sizeIn(minWidth = 48.dp, minHeight = 48.dp)
                         ) {
                             Icon(
                                 painter = painterResource(Res.drawable.ic_rounded_refresh),
@@ -521,7 +522,7 @@ private fun ListeningTimelineSection(
 
             IconButton(
                 onClick = { showInfoBanner = !showInfoBanner },
-                modifier = Modifier.size(36.dp)
+                modifier = Modifier.sizeIn(minWidth = 48.dp, minHeight = 48.dp)
             ) {
                 Icon(
                     painter = painterResource(Res.drawable.ic_rounded_info),
@@ -555,7 +556,7 @@ private fun ListeningTimelineSection(
 
                 IconButton(
                     onClick = { showInfoBanner = false },
-                    modifier = Modifier.size(32.dp)
+                    modifier = Modifier.sizeIn(minWidth = 48.dp, minHeight = 48.dp)
                 ) {
                     Icon(
                         painter = painterResource(Res.drawable.ic_rounded_close),
@@ -1741,7 +1742,7 @@ private fun StatsEmptyState(
                         painter = painterResource(Res.drawable.ic_outlined_play_circle_outline),
                         contentDescription = null,
                         tint = colors.primary,
-                        modifier = Modifier.size(36.dp)
+                        modifier = Modifier.sizeIn(minWidth = 48.dp, minHeight = 48.dp)
                     )
                 }
 
