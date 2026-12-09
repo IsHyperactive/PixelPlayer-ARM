@@ -522,4 +522,11 @@
     <string name="settings_clear_saved_speeds_title">Clear All Saved Speeds?</string>
     <string name="settings_clear_saved_speeds_message">This will remove custom playback speeds for all %1$d saved songs and revert them to default.</string>
     <string name="common_unknown">Unknown</string>
+
+    <string name="update_available_title">Update Available</string>
+    <string name="update_available_version">%1$s is now available (Current: v%2$s)</string>
+    <string name="update_release_notes">Release notes</string>
+    <string name="update_skip_notification">Disable notifications for this version</string>
+    <string name="update_view_release">View Release</string>
+    <string name="update_later">Later</string>
 </resources>
