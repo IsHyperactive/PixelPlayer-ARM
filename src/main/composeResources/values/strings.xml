@@ -622,4 +622,15 @@
     <string name="batch_renamed">Renamed:  </string>
     <string name="batch_saving_progress">Saving tag %1$d of %2$d...</string>
     <string name="batch_save_result">Saved %1$d of %2$d. %3$d failed: %4$s</string>
+    <string name="expanded_now_playing">Now Playing</string>
+    <string name="expanded_speed_active">Speed: %1$sx</string>
+    <string name="expanded_sleep_timer_active">Sleep Timer: Active</string>
+    <string name="expanded_lyrics_title">Lyrics</string>
+    <string name="expanded_lyrics_saved">Saved %1$s</string>
+    <string name="expanded_lyrics_save_failed">Failed to save lyrics</string>
+    <string name="expanded_lyrics_exported">Exported %1$s</string>
+    <string name="expanded_lyrics_export_failed">Failed to export lyrics</string>
+    <string name="expanded_lyrics_embedded">Embedded lyrics into audio file</string>
+    <string name="expanded_lyrics_embed_failed">Failed to embed lyrics</string>
+    <string name="expanded_lyrics_reset">Lyrics reset to default</string>
 </resources>
