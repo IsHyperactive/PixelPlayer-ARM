@@ -127,7 +127,7 @@ PixelPlayer Desktop includes full keyboard navigation for seamless playback and 
 | --- | --- |
 | **Operating System** | macOS 12+ (Apple Silicon & Intel), Linux (Ubuntu, Fedora, Arch, etc.), or Windows 10/11 (x64 and native ARM64) |
 | **macOS Runtime** | `libmpv` is bundled into release packages or resolved via Homebrew (`brew install mpv`) |
-| **Windows Runtime** | `libmpv` is automatically bundled in release installers and portable archives. No separate installation required. |
+| **Windows Runtime** | `libmpv` is automatically bundled in release installers and portable archives. Native ARM64 builds include the ARM64 `libmpv` binary. No separate installation required. |
 | **Linux Runtime** | `libmpv` runtime libraries (`sudo apt install libmpv2 mpv` on Debian/Ubuntu, `sudo dnf install mpv-libs` on Fedora, or distro equivalent) |
 | **Build Toolchain** | JDK 21 (for building from source) |
 
