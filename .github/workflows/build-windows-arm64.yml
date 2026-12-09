@@ -1,0 +1,72 @@
+name: Build Windows ARM64
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - migration/pixelplayer-arm64
+    paths:
+      - "src/**"
+      - "build.gradle.kts"
+      - "gradle/**"
+      - "gradlew*"
+      - ".github/workflows/build-windows-arm64.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  build-windows-arm64:
+    name: Native Windows ARM64 package
+    runs-on: windows-11-arm
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Verify native ARM64 runner
+        shell: pwsh
+        run: |
+          Write-Host "OS architecture: $env:PROCESSOR_ARCHITECTURE"
+          if ($env:PROCESSOR_ARCHITECTURE -ne "ARM64") {
+            throw "This workflow must run on a native Windows ARM64 runner."
+          }
+
+      - name: Set up JDK 21 ARM64
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "21"
+          architecture: aarch64
+
+      - name: Set up 7-Zip
+        shell: pwsh
+        run: |
+          if (-not (Get-Command 7z -ErrorAction SilentlyContinue)) {
+            choco install 7zip -y --no-progress
+          }
+
+      - name: Build native ARM64 EXE
+        shell: pwsh
+        run: .\gradlew.bat packageExe createDistributable "-PAPP_VERSION_NAME=0.1.0-arm64" --no-daemon --stacktrace
+
+      - name: Verify bundled libmpv architecture
+        shell: pwsh
+        run: |
+          $dll = Get-ChildItem "src/main/resources-packaged/windows/mpv/libmpv-2.dll" -ErrorAction Stop
+          $bytes = [System.IO.File]::ReadAllBytes($dll.FullName)
+          $peOffset = [BitConverter]::ToInt32($bytes, 0x3c)
+          $machine = [BitConverter]::ToUInt16($bytes, $peOffset + 4)
+          if ($machine -ne 0xAA64) {
+            throw ("libmpv is not ARM64. PE machine: 0x{0:X4}" -f $machine)
+          }
+          Write-Host "libmpv verified as ARM64 (PE 0xAA64)."
+
+      - name: Upload ARM64 packages
+        uses: actions/upload-artifact@v4
+        with:
+          name: PixelPlayer-Windows-ARM64
+          path: |
+            build/compose/binaries/main/**/*.exe
+            build/compose/binaries/main/**/*.msi
+          if-no-files-found: error
+          retention-days: 14
