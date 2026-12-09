@@ -18,7 +18,8 @@ permissions:
 
 concurrency:
   group: pixelplayer-windows-arm64-${{ github.ref }}
-  cancel-in-progress: true
+  # Never cancel a native package build just because a newer commit was pushed.
+  cancel-in-progress: false
 
 jobs:
   functional-tests:
@@ -37,8 +38,8 @@ jobs:
           architecture: x64
           cache: gradle
 
-      - name: Run functional tests
-        run: ./gradlew ciTest --no-daemon --stacktrace
+      - name: Run complete test suite
+        run: ./gradlew test --no-daemon --stacktrace
 
   build-windows-arm64:
     name: Native Windows ARM64 package
@@ -52,8 +53,9 @@ jobs:
       - name: Verify native ARM64 runner
         shell: pwsh
         run: |
-          if ($env:PROCESSOR_ARCHITECTURE -ne "ARM64") {
-            throw "Expected a native Windows ARM64 runner; got $env:PROCESSOR_ARCHITECTURE."
+          $osArch = [System.Runtime.InteropServices.RuntimeInformation]::OSArchitecture.ToString()
+          if ($osArch -ne "Arm64" -or $env:PROCESSOR_ARCHITECTURE -ne "ARM64") {
+            throw "Expected native Windows ARM64. OSArchitecture=$osArch; PROCESSOR_ARCHITECTURE=$env:PROCESSOR_ARCHITECTURE; PROCESSOR_ARCHITEW6432=$env:PROCESSOR_ARCHITEW6432"
           }
 
       - name: Set up JDK 21 ARM64
@@ -63,6 +65,11 @@ jobs:
           java-version: "21"
           architecture: aarch64
           cache: gradle
+
+      - name: Validate Gradle Wrapper and configure Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          validate-wrappers: true
 
       - name: Verify Java architecture
         shell: pwsh
@@ -106,6 +113,10 @@ jobs:
             if ($bytes.Length -lt 0x40) { throw "Invalid PE file: $Path" }
             $offset = [BitConverter]::ToInt32($bytes, 0x3c)
             if ($offset -lt 0 -or $offset + 6 -gt $bytes.Length) { throw "Invalid PE header: $Path" }
+            if ($bytes[$offset] -ne 0x50 -or $bytes[$offset + 1] -ne 0x45 -or
+                $bytes[$offset + 2] -ne 0 -or $bytes[$offset + 3] -ne 0) {
+              throw "Missing PE signature: $Path"
+            }
             return [BitConverter]::ToUInt16($bytes, $offset + 4)
           }
 
@@ -118,23 +129,39 @@ jobs:
           }
 
           $appRoot = "build/compose/binaries/main/app"
-          $runtimeJava = Get-ChildItem $appRoot -Filter "java.exe" -Recurse -File | Select-Object -First 1
-          if (-not $runtimeJava) { throw "Bundled Java runtime was not found in the application image." }
-          $javaMachine = Get-PeMachine $runtimeJava.FullName
-          if ($javaMachine -ne $expected) {
-            throw ("Bundled java.exe is not ARM64. PE machine: 0x{0:X4}" -f $javaMachine)
+          if (-not (Test-Path $appRoot)) { throw "Application image was not found: $appRoot" }
+
+          # Compose Desktop may package the JVM without a java.exe launcher.
+          # jvm.dll is the actual HotSpot runtime binary and must be ARM64.
+          $jvm = Get-ChildItem $appRoot -Filter "jvm.dll" -Recurse -File | Select-Object -First 1
+          if (-not $jvm) { throw "Bundled Java VM (jvm.dll) was not found in the application image." }
+          $jvmMachine = Get-PeMachine $jvm.FullName
+          if ($jvmMachine -ne $expected) {
+            throw ("Bundled JVM is not ARM64: {0} (PE 0x{1:X4})" -f $jvm.FullName, $jvmMachine)
           }
 
-          $appExecutables = Get-ChildItem $appRoot -Filter "*.exe" -Recurse -File
-          if (-not $appExecutables) { throw "No application executables were found in the app image." }
-          foreach ($exe in $appExecutables) {
-            $machine = Get-PeMachine $exe.FullName
+          # Validate every packaged native binary, not just the primary player executable.
+          # This catches accidentally bundled x64/ARM64EC DLLs and launchers.
+          $nativeFiles = Get-ChildItem $appRoot -Recurse -File | Where-Object { $_.Extension -in @(".dll", ".exe") }
+          if (-not $nativeFiles) { throw "No native PE binaries were found in $appRoot." }
+          foreach ($native in $nativeFiles) {
+            $machine = Get-PeMachine $native.FullName
             if ($machine -ne $expected) {
-              throw ("Application executable is not ARM64: {0} (PE 0x{1:X4})" -f $exe.FullName, $machine)
+              throw ("Non-ARM64 native binary found: {0} (PE 0x{1:X4})" -f $native.FullName, $machine)
             }
           }
 
-          Write-Host "Verified ARM64 libmpv, Java runtime, and application executables."
+          $outputRoot = "build/compose/binaries/main"
+          $packageExecutables = Get-ChildItem $outputRoot -Filter "*.exe" -Recurse -File
+          if (-not $packageExecutables) { throw "No application executables were found in $outputRoot." }
+          foreach ($exe in $packageExecutables) {
+            $machine = Get-PeMachine $exe.FullName
+            if ($machine -ne $expected) {
+              throw ("Application package contains a non-ARM64 executable: {0} (PE 0x{1:X4})" -f $exe.FullName, $machine)
+            }
+          }
+
+          Write-Host ("Verified ARM64 libmpv, JVM, {0} native binaries, and {1} packaged executables." -f $nativeFiles.Count, $packageExecutables.Count)
 
       - name: Upload Windows ARM64 build
         uses: actions/upload-artifact@v4

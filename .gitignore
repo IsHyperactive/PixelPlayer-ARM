@@ -1,21 +1,24 @@
-# Sistema operativo y editores
+# Gradle build & cache
+.gradle/
+build/
+
+# Kotlin / IDE
+.kotlin/
+.idea/
+*.iml
+*.ipr
+*.iws
+out/
+
+# Log & OS files
+*.log
 .DS_Store
 Thumbs.db
-.idea/
-.vscode/
-*.swp
-*.swo
+hs_err_pid*
 
-# Secretos y variables locales
-.env
-.env.*
-!.env.example
+# Bundled native binaries
+src/main/resources-packaged/
+/mpv/
 
-# Salidas de compilación (Rust / frontend / Tauri)
-target/
-dist/
-node_modules/
-.npm/
-.pnpm-store/
-.tauri/
-src-tauri/target/
+# Local agent config
+AGENTS.md
