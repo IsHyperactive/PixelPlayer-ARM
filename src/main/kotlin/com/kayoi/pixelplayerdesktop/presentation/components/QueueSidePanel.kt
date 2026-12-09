@@ -310,7 +310,7 @@ fun QueueSidePanel(
                                     containerColor = colors.surfaceContainerHighest.copy(alpha = 0.6f),
                                     contentColor = colors.primary
                                 ),
-                                modifier = Modifier.size(36.dp)
+                                modifier = Modifier.size(48.dp)
                             ) {
                                 Icon(
                                     painter = painterResource(Res.drawable.ic_rounded_my_location),
@@ -339,7 +339,7 @@ fun QueueSidePanel(
                                 containerColor = shuffleContainerColor,
                                 contentColor = shuffleContentColor
                             ),
-                            modifier = Modifier.size(36.dp)
+                            modifier = Modifier.size(48.dp)
                         ) {
                             Icon(
                                 painter = painterResource(Res.drawable.ic_rounded_shuffle),
@@ -373,7 +373,7 @@ fun QueueSidePanel(
                                 containerColor = repeatContainerColor,
                                 contentColor = repeatContentColor
                             ),
-                            modifier = Modifier.size(36.dp)
+                            modifier = Modifier.size(48.dp)
                         ) {
                             Icon(
                                 painter = painterResource(repeatIcon),
@@ -401,7 +401,7 @@ fun QueueSidePanel(
                                 disabledContainerColor = colors.surfaceContainerHighest.copy(alpha = 0.25f),
                                 disabledContentColor = colors.onSurfaceVariant.copy(alpha = 0.38f)
                             ),
-                            modifier = Modifier.size(36.dp)
+                            modifier = Modifier.size(48.dp)
                         ) {
                             Icon(
                                 painter = painterResource(Res.drawable.ic_rounded_delete_sweep),
@@ -430,7 +430,7 @@ fun QueueSidePanel(
                             painter = painterResource(Res.drawable.ic_automirrored_rounded_queue_music),
                             contentDescription = null,
                             tint = colors.onSurfaceVariant.copy(alpha = 0.35f),
-                            modifier = Modifier.size(44.dp)
+                            modifier = Modifier.size(48.dp)
                         )
                         Text(
                             text = "No songs in queue",
