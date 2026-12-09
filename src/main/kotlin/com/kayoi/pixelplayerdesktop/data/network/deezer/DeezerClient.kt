@@ -35,7 +35,7 @@ object DeezerClient {
     private const val MAX_API_RESPONSE_BYTES = 1024 * 1024
     private const val MAX_DISK_CACHE_BYTES = 64L * 1024L * 1024L
     private const val MAX_DISK_CACHE_FILES = 500
-    private const val NEGATIVE_CACHE_TTL_MS = 24L * 60L * 60L * 1000L
+    private const val NEGATIVE_CACHE_TTL_MS = 15L * 60L * 1000L
 
     private val json = Json { ignoreUnknownKeys = true }
     private val memoryCache = Collections.synchronizedMap(
@@ -225,8 +225,14 @@ object DeezerClient {
         if (totalBytes <= MAX_DISK_CACHE_BYTES && remainingFiles <= MAX_DISK_CACHE_FILES) return
 
         for (file in files.sortedBy { it.lastModified() }) {
-            if (totalBytes <= MAX_DISK_CACHE_BYTES && remainingFiles <= MAX_DISK_CACHE_FILES) break
             val size = file.length()
+            val isInvalidCacheEntry = file.name.endsWith(".tmp") ||
+                size <= 0L ||
+                size > MAX_IMAGE_BYTES.toLong()
+            if (!isInvalidCacheEntry &&
+                totalBytes <= MAX_DISK_CACHE_BYTES &&
+                remainingFiles <= MAX_DISK_CACHE_FILES
+            ) break
             if (file.delete()) {
                 totalBytes -= size
                 remainingFiles--
