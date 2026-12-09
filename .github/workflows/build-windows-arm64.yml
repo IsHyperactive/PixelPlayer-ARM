@@ -14,7 +14,7 @@ on:
       - ".github/workflows/build-windows-arm64.yml"
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: pixelplayer-windows-arm64-${{ github.ref }}
@@ -187,70 +187,4 @@ jobs:
           if-no-files-found: error
           retention-days: 14
 
-      - name: Prepare stable release assets
-        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-        id: release_assets
-        shell: pwsh
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          $versionLine = Get-Content gradle.properties | Where-Object { $_ -match '^APP_VERSION_NAME=' } | Select-Object -First 1
-          $version = $versionLine.Split('=', 2)[1].Trim()
-          $tag = "v$version"
-          $headers = @{ Authorization = "Bearer $env:GITHUB_TOKEN"; Accept = "application/vnd.github+json"; "X-GitHub-Api-Version" = "2022-11-28" }
-          $tagExists = $false
-          try {
-            Invoke-RestMethod -Uri "https://api.github.com/repos/$env:GITHUB_REPOSITORY/git/ref/tags/$tag" -Headers $headers -Method Get | Out-Null
-            $tagExists = $true
-          } catch {
-            $statusCode = [int]$_.Exception.Response.StatusCode
-            if ($statusCode -ne 404) { throw }
-          }
-          if ($tagExists) {
-            "publish=false" >> $env:GITHUB_OUTPUT
-            Write-Host "Tag $tag already exists; refusing to overwrite or republish it."
-            exit 0
-          }
-          "publish=true" >> $env:GITHUB_OUTPUT
-          "version=$version" >> $env:GITHUB_OUTPUT
-
-          $appRoot = "build/compose/binaries/main/app"
-          $appDir = Get-ChildItem -Directory $appRoot | Select-Object -First 1
-          if (-not $appDir) { throw "Packaged application directory is missing." }
-          $installer = Get-ChildItem -File "build/compose/binaries/main/exe/*.exe" | Select-Object -First 1
-          if (-not $installer) { throw "Windows ARM64 installer is missing." }
-
-          New-Item -ItemType Directory -Force -Path release-assets | Out-Null
-          Copy-Item $installer.FullName "release-assets/PixelPlayer-v$version-windows-arm64-setup.exe"
-          Compress-Archive -Path "$($appDir.FullName)/*" -DestinationPath "release-assets/PixelPlayer-v$version-windows-arm64-portable.zip"
-          Get-ChildItem release-assets -File | Get-FileHash -Algorithm SHA256 | ForEach-Object {
-            "$($_.Hash.ToLower())  $($_.Path | Split-Path -Leaf)" | Add-Content "release-assets/SHA256SUMS.txt"
-          }
-
-          @(
-            "## PixelPlayer for Windows ARM64",
-            "",
-            "Native ARM64 build for Windows on ARM devices, including Microsoft Surface Pro X.",
-            "",
-            "### Improvements",
-            "- Larger touch targets across the top bar, queue controls, seek slider, and mini player.",
-            "- Functional tests and native ARM64 binary verification completed before publication.",
-            "",
-            "### Downloads",
-            "- PixelPlayer-v$version-windows-arm64-setup.exe: Windows ARM64 installer.",
-            "- PixelPlayer-v$version-windows-arm64-portable.zip: portable application package.",
-            "- SHA256SUMS.txt: SHA-256 checksums."
-          ) | Set-Content release-notes.md
-
-      - name: Publish stable GitHub Release
-        if: steps.release_assets.outputs.publish == 'true'
-        uses: softprops/action-gh-release@v2
-        with:
-          tag_name: v${{ steps.release_assets.outputs.version }}
-          name: "PixelPlayer v${{ steps.release_assets.outputs.version }} — Windows ARM64"
-          body_path: release-notes.md
-          prerelease: false
-          draft: false
-          generate_release_notes: false
-          files: release-assets/*
 
