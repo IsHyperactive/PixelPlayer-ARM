@@ -551,4 +551,10 @@
     <string name="search_placeholder_full">Search %1$s... (%2$s)</string>
     <string name="search_placeholder">Search %1$s...</string>
     <string name="search_placeholder_short">Search...</string>
+    <string name="eq_presets">PRESETS</string>
+    <string name="eq_preamp_gain">Preamp Gain</string>
+    <string name="eq_frequency_bands">FREQUENCY BANDS (10-BAND)</string>
+    <string name="eq_sliders">Sliders</string>
+    <string name="eq_graph">Graph</string>
+    <string name="eq_hybrid">Hybrid</string>
 </resources>
