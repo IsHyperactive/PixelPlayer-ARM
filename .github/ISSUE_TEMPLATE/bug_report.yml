@@ -1,68 +1,46 @@
-name: Bug Report
-description: Create a report to help us improve PixelPlayer Desktop
+name: Windows ARM64 bug report
+description: Report a problem on a supported Windows ARM64 device
 title: "[Bug]: "
 labels: ["bug"]
 body:
   - type: markdown
     attributes:
       value: |
-        Thanks for taking the time to fill out this bug report!
+        PixelPlayer targets native Windows ARM64. Include your device model and Windows version.
+  - type: input
+    id: device
+    attributes:
+      label: Device model
+      placeholder: Microsoft Surface Pro X SQ2
+    validations:
+      required: true
+  - type: input
+    id: windows
+    attributes:
+      label: Windows version and build
+    validations:
+      required: true
+  - type: input
+    id: app_version
+    attributes:
+      label: PixelPlayer version
+    validations:
+      required: true
   - type: textarea
     id: description
     attributes:
       label: Description
-      description: A clear and concise description of what the bug is.
-      placeholder: Tell us what you were trying to do and what happened instead.
     validations:
       required: true
   - type: textarea
     id: reproduction
     attributes:
-      label: Steps to Reproduce
-      description: How can we trigger the issue?
-      placeholder: |
-        1. Launch the app
-        2. Click on '...'
-        3. See error
-    validations:
-      required: true
-  - type: dropdown
-    id: os
-    attributes:
-      label: Operating System
-      description: What OS are you running?
-      options:
-        - macOS (Apple Silicon - M1/M2/M3/M4)
-        - macOS (Intel)
-        - Windows 11
-        - Windows 10
-        - Linux (Ubuntu / Debian based)
-        - Linux (Arch / Manjaro based)
-        - Linux (Fedora / RHEL based)
-        - Other Linux Distro
-        - Other
-    validations:
-      required: true
-  - type: input
-    id: desktop_env
-    attributes:
-      label: Desktop Environment / Window Manager (Linux only)
-      placeholder: e.g. GNOME 46, KDE Plasma 6, Hyprland, Sway (leave blank if Windows / macOS)
-    validations:
-      required: false
-  - type: input
-    id: app_version
-    attributes:
-      label: PixelPlayer Desktop Version
-      placeholder: e.g. 1.0.0
+      label: Steps to reproduce
     validations:
       required: true
   - type: textarea
     id: logs
     attributes:
-      label: Logs / Error Output / Screenshots
-      description: Provide terminal logs (run `pixelplayer` via terminal) or screenshots.
-      placeholder: |
-        Paste logs or screenshots here.
+      label: Logs and screenshots
     validations:
       required: false
