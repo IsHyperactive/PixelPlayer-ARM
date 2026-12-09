@@ -289,7 +289,7 @@ fun MiniPlayerWindowView(
                 AppTooltip(if (isFavorite) "Remove Favorite" else "Add Favorite") {
                     IconButton(
                         onClick = { viewModel.toggleFavoriteCurrentSong() },
-                        modifier = Modifier.size(30.dp),
+                        modifier = Modifier.size(48.dp),
                         enabled = currentSong != null
                     ) {
                         Icon(
@@ -304,7 +304,7 @@ fun MiniPlayerWindowView(
                 AppTooltip(if (isAlwaysOnTop) "Always on Top: ON" else "Always on Top: OFF") {
                     IconButton(
                         onClick = onToggleAlwaysOnTop,
-                        modifier = Modifier.size(30.dp)
+                        modifier = Modifier.size(48.dp)
                     ) {
                         Icon(
                             painter = painterResource(Res.drawable.ic_rounded_push_pin),
@@ -318,7 +318,7 @@ fun MiniPlayerWindowView(
                 AppTooltip("Restore Full Player") {
                     IconButton(
                         onClick = onRestoreMainWindow,
-                        modifier = Modifier.size(30.dp)
+                        modifier = Modifier.size(48.dp)
                     ) {
                         Icon(
                             painter = painterResource(Res.drawable.ic_automirrored_rounded_open_in_new),
@@ -374,7 +374,7 @@ fun MiniPlayerWindowView(
                 AppTooltip("Shuffle") {
                     IconButton(
                         onClick = { viewModel.toggleShuffle() },
-                        modifier = Modifier.size(34.dp)
+                        modifier = Modifier.size(48.dp)
                     ) {
                         Icon(
                             painter = painterResource(Res.drawable.ic_rounded_shuffle),
@@ -479,7 +479,7 @@ fun MiniPlayerWindowView(
                 ) {
                     IconButton(
                         onClick = { viewModel.cycleRepeatMode() },
-                        modifier = Modifier.size(34.dp)
+                        modifier = Modifier.size(48.dp)
                     ) {
                         val icon = if (playerInfo.repeatMode == 2) Res.drawable.ic_rounded_repeat_one else Res.drawable.ic_rounded_repeat
                         val tint = if (playerInfo.repeatMode != 0) colors.primary else colors.onPrimaryContainer.copy(alpha = 0.6f)
