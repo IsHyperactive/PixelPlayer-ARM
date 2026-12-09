@@ -459,7 +459,7 @@ fun SettingsCategoryDetail(
                     SettingsSubsection(title = "ONLINE SERVICES") {
                         ExpressiveSwitchRow(
                             title = "Fetch Artist Portraits from Deezer",
-                            subtitle = "Automatically download and cache missing artist portraits",
+                            subtitle = "Download missing portraits; reuse the local cache (64 MB limit) and evict older images automatically",
                             checked = fetchDeezerImages,
                             onCheckedChange = { viewModel.setFetchDeezerArtistImages(it) },
                             leadingIcon = {
