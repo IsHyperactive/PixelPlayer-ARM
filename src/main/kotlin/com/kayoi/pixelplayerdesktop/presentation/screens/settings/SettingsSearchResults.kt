@@ -4,6 +4,7 @@ import com.kayoi.pixelplayerdesktop.generated.resources.settings_search_result_o
 import com.kayoi.pixelplayerdesktop.generated.resources.settings_search_result_other
 import com.kayoi.pixelplayerdesktop.generated.resources.settings_search_no_match
 import com.kayoi.pixelplayerdesktop.generated.resources.settings_search_hint
+import org.jetbrains.compose.resources.stringResource
 
 import com.kayoi.pixelplayerdesktop.generated.resources.Res
 import com.kayoi.pixelplayerdesktop.generated.resources.ic_rounded_chevron_right
