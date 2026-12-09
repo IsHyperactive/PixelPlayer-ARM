@@ -106,7 +106,7 @@ import com.kayoi.pixelplayerdesktop.utils.MultiLangRomanizer
 private val outerCorner = 26.dp
 private val innerCorner = 4.dp
 private val buttonGap = 4.dp
-private val buttonSize = 42.dp
+private val buttonSize = 48.dp
 
 enum class ExpandedTab {
     LYRICS,
