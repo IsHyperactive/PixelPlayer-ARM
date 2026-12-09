@@ -251,14 +251,27 @@ tasks.register("setupMpvWindows") {
 
     outputs.dir(targetDir)
     onlyIf {
-        !targetDir.resolve("libmpv-2.dll").exists()
+        val dll = targetDir.resolve("libmpv-2.dll")
+        if (!dll.exists()) {
+            true
+        } else {
+            val bytes = dll.readBytes()
+            val peOffset = java.nio.ByteBuffer.wrap(bytes)
+                .order(java.nio.ByteOrder.LITTLE_ENDIAN)
+                .getInt(0x3c)
+            val machine = java.nio.ByteBuffer.wrap(bytes)
+                .order(java.nio.ByteOrder.LITTLE_ENDIAN)
+                .getShort(peOffset + 4).toInt() and 0xffff
+            val expectedMachine = if (mpvArch == "aarch64") 0xAA64 else 0x8664
+            machine != expectedMachine
+        }
     }
 
     doLast {
         downloadDir.mkdirs()
         targetDir.mkdirs()
         if (!archiveFile.exists()) {
-            println("Downloading libmpv Windows x64 from $mpvUrl...")
+            println("Downloading libmpv Windows $mpvArch from $mpvUrl...")
             val tempFile = downloadDir.resolve("mpv-dev-$mpvArch.7z.part")
             tempFile.delete()
             URI(mpvUrl).toURL().openStream().use { input ->
@@ -294,7 +307,31 @@ tasks.register("setupMpvWindows") {
             throw GradleException("Failed to extract libmpv archive with 7z (exit code $exitCode):\n$output")
         }
 
-        println("libmpv Windows bundled successfully.")
+        val dll = targetDir.resolve("libmpv-2.dll")
+        if (!dll.exists()) {
+            throw GradleException("libmpv-2.dll was not extracted from the Windows $mpvArch archive.")
+        }
+        val bytes = dll.readBytes()
+        if (bytes.size < 0x40) {
+            throw GradleException("The extracted libmpv-2.dll is too small to be a valid PE binary.")
+        }
+        val peOffset = java.nio.ByteBuffer.wrap(bytes)
+            .order(java.nio.ByteOrder.LITTLE_ENDIAN)
+            .getInt(0x3c)
+        if (peOffset < 0 || peOffset + 6 > bytes.size) {
+            throw GradleException("The extracted libmpv-2.dll has an invalid PE header.")
+        }
+        val machine = java.nio.ByteBuffer.wrap(bytes)
+            .order(java.nio.ByteOrder.LITTLE_ENDIAN)
+            .getShort(peOffset + 4).toInt() and 0xffff
+        val expectedMachine = if (mpvArch == "aarch64") 0xAA64 else 0x8664
+        if (machine != expectedMachine) {
+            throw GradleException(
+                "Wrong libmpv architecture: expected $mpvArch (PE 0x${expectedMachine.toString(16)}), " +
+                    "got PE 0x${machine.toString(16)}."
+            )
+        }
+        println("Verified libmpv Windows $mpvArch (PE 0x${machine.toString(16)}).")
     }
 }
 
