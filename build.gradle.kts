@@ -1,6 +1,7 @@
 import java.net.URI
 import java.nio.ByteBuffer
 import java.nio.ByteOrder
+import org.gradle.api.tasks.testing.Test
 
 plugins {
     kotlin("jvm") version "2.4.20"
@@ -148,6 +149,17 @@ kotlin {
 
 tasks.test {
     useJUnitPlatform()
+}
+
+// CI runs functional tests; timing-sensitive benchmarks remain available via the full "test" task.
+tasks.register<Test>("ciTest") {
+    group = "verification"
+    description = "Runs functional tests without timing-sensitive benchmarks."
+    dependsOn("testClasses")
+    testClassesDirs = sourceSets["test"].output.classesDirs
+    classpath = sourceSets["test"].runtimeClasspath
+    useJUnitPlatform()
+    exclude("**/*Benchmark*")
 }
 
 tasks.register<JavaExec>("runCli") {
