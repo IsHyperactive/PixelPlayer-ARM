@@ -2,6 +2,14 @@ package com.kayoi.pixelplayerdesktop.presentation.screens.settings
 
 import com.kayoi.pixelplayerdesktop.generated.resources.Res
 import com.kayoi.pixelplayerdesktop.generated.resources.eq_title
+import com.kayoi.pixelplayerdesktop.generated.resources.eq_presets
+import com.kayoi.pixelplayerdesktop.generated.resources.eq_preamp_gain
+import com.kayoi.pixelplayerdesktop.generated.resources.eq_frequency_bands
+import com.kayoi.pixelplayerdesktop.generated.resources.eq_sliders
+import com.kayoi.pixelplayerdesktop.generated.resources.eq_graph
+import com.kayoi.pixelplayerdesktop.generated.resources.eq_hybrid
+import com.kayoi.pixelplayerdesktop.generated.resources.common_done
+import com.kayoi.pixelplayerdesktop.generated.resources.common_delete
 import com.kayoi.pixelplayerdesktop.generated.resources.eq_active
 import com.kayoi.pixelplayerdesktop.generated.resources.eq_bypassed
 import com.kayoi.pixelplayerdesktop.generated.resources.eq_save_preset
@@ -304,7 +312,7 @@ fun EqualizerContent(
                         ) {
                             Row(verticalAlignment = Alignment.CenterVertically) {
                                 Text(
-                                    text = "Preamp Gain",
+                                    text = stringResource(Res.string.eq_preamp_gain),
                                     style = MaterialTheme.typography.titleMedium,
                                     fontWeight = FontWeight.SemiBold,
                                     color = colors.onSurface
@@ -325,7 +333,7 @@ fun EqualizerContent(
                                 ) {
                                     Icon(painterResource(Res.drawable.ic_rounded_restart_alt), null, modifier = Modifier.size(16.dp))
                                     Spacer(modifier = Modifier.width(4.dp))
-                                    Text("Reset 0 dB", style = MaterialTheme.typography.labelSmall)
+                                    Text(stringResource(Res.string.eq_reset_db), style = MaterialTheme.typography.labelSmall)
                                 }
                             }
                         }
@@ -362,7 +370,7 @@ fun EqualizerContent(
                             verticalAlignment = Alignment.CenterVertically
                         ) {
                             Text(
-                                text = "FREQUENCY BANDS (10-BAND)",
+                                text = stringResource(Res.string.eq_frequency_bands),
                                 style = MaterialTheme.typography.labelMedium,
                                 fontWeight = FontWeight.Bold,
                                 color = colors.primary
@@ -375,7 +383,7 @@ fun EqualizerContent(
                                 ) {
                                     Icon(painterResource(Res.drawable.ic_rounded_restart_alt), null, modifier = Modifier.size(16.dp))
                                     Spacer(modifier = Modifier.width(4.dp))
-                                    Text("Flat Reset", style = MaterialTheme.typography.labelSmall)
+                                    Text(stringResource(Res.string.eq_flat_reset), style = MaterialTheme.typography.labelSmall)
                                 }
                             }
                         }
@@ -430,9 +438,9 @@ private fun ViewModeSelector(
 ) {
     val colors = MaterialTheme.colorScheme
     val modes = listOf(
-        Triple("SLIDERS", Res.drawable.ic_rounded_graphic_eq, "Sliders"),
-        Triple("GRAPH", Res.drawable.ic_automirrored_rounded_show_chart, "Graph"),
-        Triple("HYBRID", Res.drawable.ic_automirrored_rounded_view_quilt, "Hybrid")
+        Triple("SLIDERS", Res.drawable.ic_rounded_graphic_eq, stringResource(Res.string.eq_sliders)),
+        Triple("GRAPH", Res.drawable.ic_automirrored_rounded_show_chart, stringResource(Res.string.eq_graph)),
+        Triple("HYBRID", Res.drawable.ic_automirrored_rounded_view_quilt, stringResource(Res.string.eq_hybrid))
     )
 
     Row(
@@ -837,7 +845,7 @@ private fun ManagePresetsDialog(
                 }
             },
             dismissButton = {
-                TextButton(onClick = { renamingTarget = null }) { Text("Cancel") }
+                TextButton(onClick = { renamingTarget = null }) { Text(stringResource(Res.string.eq_cancel)) }
             }
         )
     }
@@ -891,10 +899,10 @@ private fun ManagePresetsDialog(
                                         renamingTarget = preset
                                         newName = preset.displayName
                                     }) {
-                                        Icon(painterResource(Res.drawable.ic_rounded_edit), contentDescription = "Rename", tint = colors.onSurfaceVariant)
+                                        Icon(painterResource(Res.drawable.ic_rounded_edit), contentDescription = stringResource(Res.string.eq_rename), tint = colors.onSurfaceVariant)
                                     }
                                     IconButton(onClick = { onDelete(preset.name) }) {
-                                        Icon(painterResource(Res.drawable.ic_rounded_delete), contentDescription = "Delete", tint = colors.error)
+                                        Icon(painterResource(Res.drawable.ic_rounded_delete), contentDescription = stringResource(Res.string.common_delete), tint = colors.error)
                                     }
                                 }
                             }
@@ -905,7 +913,7 @@ private fun ManagePresetsDialog(
         },
         confirmButton = {
             TextButton(onClick = onDismiss) {
-                Text("Done")
+                Text(stringResource(Res.string.common_done))
             }
         }
     )
