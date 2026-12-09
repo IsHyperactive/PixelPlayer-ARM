@@ -129,7 +129,7 @@ val generateBuildConfig = tasks.register("generateBuildConfig") {
             package com.kayoi.pixelplayerdesktop
 
             object BuildConfig {
-                const val APP_NAME: String = "PixelPlayerDesktop"
+                const val APP_NAME: String = "PixelPlayer"
                 const val APP_VERSION_NAME: String = "$vName"
                 const val APP_VERSION_CODE: Int = $vCode
                 const val APPLICATION_ID: String = "com.kayoi.pixelplayerdesktop"
