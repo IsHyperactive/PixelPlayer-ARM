@@ -583,7 +583,7 @@
     <string name="stats_avg_per_day">Promedio diario</string>
     <string name="stats_top_track">Canción principal</string>
     <string name="lyrics_loading">Cargando letras...</string>
-    <string name="lyrics_not_found">No se encontraron letras para esta canción</string>
+    <string name="lyrics_not_found_song">No se encontraron letras para esta canción</string>
     <string name="lyrics_search_action">Buscar letras</string>
     <string name="settings_search_title">Buscar en ajustes</string>
     <string name="settings_search_result_one">%1$d resultado para «%2$s»</string>
