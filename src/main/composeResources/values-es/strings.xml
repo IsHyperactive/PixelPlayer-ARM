@@ -601,4 +601,25 @@
     <string name="stats_no_activity">No hay actividad para %1$s</string>
     <string name="stats_no_activity_hint">Reproduce canciones en PixelPlayer para registrar tus estadísticas y hábitos de escucha.</string>
     <string name="stats_no_playback_yet">Todavía no hay reproducciones</string>
+    <string name="batch_edit_title">Editar metadatos en lote</string>
+    <string name="batch_artwork_removed">Se eliminará la carátula</string>
+    <string name="batch_artwork_remove_all">Carátula: eliminar de todos</string>
+    <string name="batch_artwork_new_image">Carátula: nueva imagen seleccionada</string>
+    <string name="batch_artwork_keep_existing">Carátula: conservar la actual</string>
+    <string name="batch_selection_summary">Resumen de la selección</string>
+    <string name="batch_total_tracks">Total: %1$d canciones</string>
+    <string name="batch_artists_count">Artistas: %1$d</string>
+    <string name="batch_albums_count">Álbumes: %1$d</string>
+    <string name="batch_select_fields">Selecciona los campos que se aplicarán a todas las canciones:</string>
+    <string name="batch_auto_renumber">Renumerar pistas automáticamente</string>
+    <string name="batch_renumber_desc">Numerar las pistas consecutivamente del 1 al %1$d</string>
+    <string name="batch_order_by">Ordenar por:</string>
+    <string name="batch_numbered_preview">Vista previa de la lista numerada:</string>
+    <string name="batch_rename_files">Cambiar nombre a los archivos de audio</string>
+    <string name="batch_standardize_names">Estandarizar los nombres de archivo en el disco mediante un patrón</string>
+    <string name="batch_filename_preview">Vista previa de nombres (primeras 2 canciones):</string>
+    <string name="batch_original">Original: </string>
+    <string name="batch_renamed">Nuevo nombre: </string>
+    <string name="batch_saving_progress">Guardando etiqueta %1$d de %2$d...</string>
+    <string name="batch_save_result">Guardadas %1$d de %2$d. Fallaron %3$d: %4$s</string>
 </resources>
