@@ -162,6 +162,7 @@ compose.desktop {
 
         jvmArgs(
             "-Dfile.encoding=UTF-8",
+            "--enable-native-access=ALL-UNNAMED",
             "-Dsun.jnu.encoding=UTF-8",
             "-Djna.encoding=UTF-8",
             "-Xms48m",
