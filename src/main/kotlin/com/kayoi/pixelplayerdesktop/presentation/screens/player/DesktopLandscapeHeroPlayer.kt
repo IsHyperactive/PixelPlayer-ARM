@@ -36,6 +36,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.requiredWidth
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.sizeIn
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.shape.CircleShape
@@ -271,7 +272,7 @@ fun DesktopLandscapeHeroPlayer(
                                 AppTooltip(if (isMuted) "Unmute" else "Mute") {
                                     IconButton(
                                         onClick = onToggleMute,
-                                        modifier = Modifier.size(32.dp)
+                                        modifier = Modifier.sizeIn(minWidth = 48.dp, minHeight = 48.dp)
                                     ) {
                                         val volIcon = when {
                                             isMuted || volume == 0f -> Res.drawable.ic_automirrored_rounded_volume_off
@@ -553,7 +554,7 @@ fun VerticalVolumeBar(
         AppTooltip(if (isMuted) "Unmute" else "Mute") {
             IconButton(
                 onClick = onToggleMute,
-                modifier = Modifier.size(36.dp)
+                modifier = Modifier.sizeIn(minWidth = 48.dp, minHeight = 48.dp)
             ) {
                 val volIcon = when {
                     isMuted || displayVolume == 0f -> Res.drawable.ic_automirrored_rounded_volume_off
