@@ -5,6 +5,11 @@ on:
   # Keep this workflow manual-only to prevent a second publisher on tag creation.
   workflow_dispatch:
     inputs:
+      confirm_publish:
+        description: "I explicitly authorize creating a new GitHub Release and tag."
+        required: true
+        default: false
+        type: boolean
       release_type:
         description: "Release type"
         required: true
@@ -24,6 +29,7 @@ concurrency:
 jobs:
   build-and-publish:
     name: Build and publish Windows ARM64
+    if: inputs.confirm_publish == true
     runs-on: windows-11-arm
     timeout-minutes: 120
     steps:
