@@ -4,6 +4,7 @@ import com.sun.jna.CallbackReference
 import com.sun.jna.Native
 import com.sun.jna.Pointer
 import com.sun.jna.platform.win32.User32
+import com.sun.jna.platform.win32.WinDef.DWORD
 import com.sun.jna.platform.win32.WinDef.HWND
 import com.sun.jna.platform.win32.WinDef.LRESULT
 import com.sun.jna.platform.win32.WinUser
@@ -69,10 +70,10 @@ internal class WindowsTouchWindowHook private constructor(
         // WM_POINTER is delivered to the Skiko canvas child. Walk only direct children,
         // matching Compose Desktop's HWND layout; EnumChildWindows recursively hooks unrelated
         // descendants too, multiplying callbacks for every ordinary Windows message.
-        var child = User32.INSTANCE.GetWindow(root, WinUser.GW_CHILD)
+        var child = User32.INSTANCE.GetWindow(root, DWORD(WinUser.GW_CHILD.toLong()))
         while (child != null && Pointer.nativeValue(child.pointer) != 0L) {
             subclass(child)
-            child = User32.INSTANCE.GetWindow(child, WinUser.GW_HWNDNEXT)
+            child = User32.INSTANCE.GetWindow(child, DWORD(WinUser.GW_HWNDNEXT.toLong()))
         }
     }
 
