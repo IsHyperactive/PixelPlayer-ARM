@@ -1,4 +1,8 @@
 package com.kayoi.pixelplayerdesktop.presentation.components
+import com.kayoi.pixelplayerdesktop.generated.resources.stats_listening_title
+import com.kayoi.pixelplayerdesktop.generated.resources.stats_total_plays
+import com.kayoi.pixelplayerdesktop.generated.resources.stats_avg_per_day
+import com.kayoi.pixelplayerdesktop.generated.resources.stats_top_track
 
 import com.kayoi.pixelplayerdesktop.generated.resources.stats_view
 
@@ -77,7 +81,7 @@ fun StatsOverviewCard(
                         modifier = Modifier.padding(start = 24.dp, top = 20.dp, bottom = 20.dp)
                     ) {
                         Text(
-                            text = "Listening Stats",
+                            text = stringResource(Res.string.stats_listening_title),
                             style = MaterialTheme.typography.titleMedium,
                             fontWeight = FontWeight.SemiBold,
                             color = MaterialTheme.colorScheme.onSurface
@@ -137,7 +141,7 @@ private fun OverviewContent(summary: PlaybackStatsSummary) {
         ) {
             Column(modifier = Modifier.weight(1f)) {
                 Text(
-                    text = "Total Plays",
+                    text = stringResource(Res.string.stats_total_plays),
                     style = MaterialTheme.typography.labelLarge,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
@@ -150,7 +154,7 @@ private fun OverviewContent(summary: PlaybackStatsSummary) {
             }
             Column(modifier = Modifier.weight(1f)) {
                 Text(
-                    text = "Avg per Day",
+                    text = stringResource(Res.string.stats_avg_per_day),
                     style = MaterialTheme.typography.labelLarge,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
@@ -167,7 +171,7 @@ private fun OverviewContent(summary: PlaybackStatsSummary) {
         if (topTrack != null) {
             Column(verticalArrangement = Arrangement.spacedBy(3.dp)) {
                 Text(
-                    text = "Top Track",
+                    text = stringResource(Res.string.stats_top_track),
                     style = MaterialTheme.typography.labelLarge,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )

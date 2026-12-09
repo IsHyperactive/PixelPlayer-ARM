@@ -10,6 +10,18 @@ import com.kayoi.pixelplayerdesktop.generated.resources.ic_rounded_folder
 import com.kayoi.pixelplayerdesktop.generated.resources.ic_rounded_home
 import com.kayoi.pixelplayerdesktop.generated.resources.ic_rounded_music_note
 import com.kayoi.pixelplayerdesktop.generated.resources.ic_rounded_settings
+import com.kayoi.pixelplayerdesktop.generated.resources.nav_home
+import com.kayoi.pixelplayerdesktop.generated.resources.nav_songs
+import com.kayoi.pixelplayerdesktop.generated.resources.nav_albums
+import com.kayoi.pixelplayerdesktop.generated.resources.nav_artists
+import com.kayoi.pixelplayerdesktop.generated.resources.nav_playlists
+import com.kayoi.pixelplayerdesktop.generated.resources.nav_folders
+import com.kayoi.pixelplayerdesktop.generated.resources.nav_liked
+import com.kayoi.pixelplayerdesktop.generated.resources.nav_settings
+import com.kayoi.pixelplayerdesktop.generated.resources.nav_menu
+import com.kayoi.pixelplayerdesktop.generated.resources.nav_library
+import androidx.compose.runtime.Composable
+import org.jetbrains.compose.resources.stringResource
 enum class NavSection(val label: String) {
     MENU("Menu"),
     LIBRARY("Library"),
@@ -32,3 +44,27 @@ enum class DesktopNavDestination(
 
     SETTINGS("Settings", Res.drawable.ic_rounded_settings, NavSection.SYSTEM)
 }
+
+
+@Composable
+fun DesktopNavDestination.localizedTitle(): String = stringResource(
+    when (this) {
+        DesktopNavDestination.HOME -> Res.string.nav_home
+        DesktopNavDestination.SONGS -> Res.string.nav_songs
+        DesktopNavDestination.ALBUMS -> Res.string.nav_albums
+        DesktopNavDestination.ARTISTS -> Res.string.nav_artists
+        DesktopNavDestination.PLAYLISTS -> Res.string.nav_playlists
+        DesktopNavDestination.FOLDERS -> Res.string.nav_folders
+        DesktopNavDestination.LIKED -> Res.string.nav_liked
+        DesktopNavDestination.SETTINGS -> Res.string.nav_settings
+    }
+)
+
+@Composable
+fun NavSection.localizedLabel(): String = stringResource(
+    when (this) {
+        NavSection.MENU -> Res.string.nav_menu
+        NavSection.LIBRARY -> Res.string.nav_library
+        NavSection.SYSTEM -> Res.string.nav_settings
+    }
+)

@@ -1,5 +1,17 @@
 package com.kayoi.pixelplayerdesktop.presentation.screens
 
+import com.kayoi.pixelplayerdesktop.generated.resources.expanded_now_playing
+import com.kayoi.pixelplayerdesktop.generated.resources.expanded_speed_active
+import com.kayoi.pixelplayerdesktop.generated.resources.expanded_sleep_timer_active
+import com.kayoi.pixelplayerdesktop.generated.resources.expanded_lyrics_title
+import com.kayoi.pixelplayerdesktop.generated.resources.expanded_lyrics_saved
+import com.kayoi.pixelplayerdesktop.generated.resources.expanded_lyrics_save_failed
+import com.kayoi.pixelplayerdesktop.generated.resources.expanded_lyrics_exported
+import com.kayoi.pixelplayerdesktop.generated.resources.expanded_lyrics_export_failed
+import com.kayoi.pixelplayerdesktop.generated.resources.expanded_lyrics_embedded
+import com.kayoi.pixelplayerdesktop.generated.resources.expanded_lyrics_embed_failed
+import com.kayoi.pixelplayerdesktop.generated.resources.expanded_lyrics_reset
+
 import com.kayoi.pixelplayerdesktop.generated.resources.common_player_collapse
 import com.kayoi.pixelplayerdesktop.generated.resources.common_equalizer
 import com.kayoi.pixelplayerdesktop.generated.resources.common_audio_output
@@ -144,6 +156,13 @@ fun ExpandedPlayerScreen(
     val playerInfo by viewModel.playerInfo.collectAsState()
     val currentSong by viewModel.currentSong.collectAsState()
     val unknownAlbumLabel = stringResource(Res.string.common_unknown_album)
+    val lyricsSavedFormat = stringResource(Res.string.expanded_lyrics_saved)
+    val lyricsSaveFailedMessage = stringResource(Res.string.expanded_lyrics_save_failed)
+    val lyricsExportedFormat = stringResource(Res.string.expanded_lyrics_exported)
+    val lyricsExportFailedMessage = stringResource(Res.string.expanded_lyrics_export_failed)
+    val lyricsEmbeddedMessage = stringResource(Res.string.expanded_lyrics_embedded)
+    val lyricsEmbedFailedMessage = stringResource(Res.string.expanded_lyrics_embed_failed)
+    val lyricsResetMessage = stringResource(Res.string.expanded_lyrics_reset)
     val queue by viewModel.queue.collectAsState()
     val currentQueueIndex by viewModel.currentQueueIndex.collectAsState()
     val allArtists by viewModel.artists.collectAsState()
@@ -293,7 +312,7 @@ fun ExpandedPlayerScreen(
                     Spacer(modifier = Modifier.width(14.dp))
 
                     Text(
-                        text = "Now Playing",
+                        text = stringResource(Res.string.expanded_now_playing),
                         style = MaterialTheme.typography.titleMedium,
                         fontWeight = FontWeight.Bold,
                         color = colors.onSurface
@@ -367,7 +386,7 @@ fun ExpandedPlayerScreen(
                         val speedContentColor = if (playbackSpeed != 1.0f) colors.onPrimary else colors.onSurface
 
                         AppTooltip(
-                            text = if (playbackSpeed != 1.0f) "Speed: ${playbackSpeed}x" else stringResource(Res.string.common_playback_speed),
+                            text = if (playbackSpeed != 1.0f) stringResource(Res.string.expanded_speed_active, playbackSpeed) else stringResource(Res.string.common_playback_speed),
                             alignment = Alignment.BottomCenter,
                             offset = DpOffset(0.dp, 6.dp)
                         ) {
@@ -399,7 +418,7 @@ fun ExpandedPlayerScreen(
                         val sleepTimerContentColor = if (isSleepTimerActive) colors.onPrimary else colors.onSurface
 
                         AppTooltip(
-                            text = if (isSleepTimerActive) "Sleep Timer: Active" else stringResource(Res.string.common_sleep_timer),
+                            text = if (isSleepTimerActive) stringResource(Res.string.expanded_sleep_timer_active) else stringResource(Res.string.common_sleep_timer),
                             alignment = Alignment.BottomCenter,
                             offset = DpOffset(0.dp, 6.dp)
                         ) {
@@ -569,7 +588,7 @@ fun ExpandedPlayerScreen(
                                                 modifier = Modifier.size(22.dp)
                                             )
                                             Text(
-                                                text = "Lyrics",
+                                                text = stringResource(Res.string.expanded_lyrics_title),
                                                 style = MaterialTheme.typography.titleMedium.copy(
                                                     fontSize = 17.sp,
                                                     fontWeight = FontWeight.Bold
@@ -846,7 +865,7 @@ fun ExpandedPlayerScreen(
                 onSaveToSongFolder = {
                     showSaveLyricsDialog = false
                     val saved = viewModel.saveLyricsBesideCurrentSong()
-                    lyricsStatusMessage = if (saved != null) "Saved ${saved.name}" else "Failed to save lyrics"
+                    lyricsStatusMessage = if (saved != null) lyricsSavedFormat.format(saved.name) else lyricsSaveFailedMessage
                 },
                 onExportFile = {
                     showSaveLyricsDialog = false
@@ -858,14 +877,14 @@ fun ExpandedPlayerScreen(
                         initialDir = initialDir
                     ) { file ->
                         val ok = viewModel.exportLyricsToFile(file)
-                        lyricsStatusMessage = if (ok) "Exported ${file.name}" else "Failed to export lyrics"
+                        lyricsStatusMessage = if (ok) lyricsExportedFormat.format(file.name) else lyricsExportFailedMessage
                     }
                 },
                 onEmbedToAudioFile = {
                     showSaveLyricsDialog = false
                     coroutineScope.launch {
                         val ok = viewModel.saveLyricsToEmbeddedMetadata()
-                        lyricsStatusMessage = if (ok) "Embedded lyrics into audio file" else "Failed to embed lyrics"
+                        lyricsStatusMessage = if (ok) lyricsEmbeddedMessage else lyricsEmbedFailedMessage
                     }
                 },
                 onDismiss = {
@@ -885,7 +904,7 @@ fun ExpandedPlayerScreen(
                         onClick = {
                             showResetConfirmDialog = false
                             viewModel.resetCurrentSongLyrics()
-                            lyricsStatusMessage = "Lyrics reset to default"
+                            lyricsStatusMessage = lyricsResetMessage
                         }
                     ) {
                         Text(stringResource(Res.string.common_reset), color = colors.error)

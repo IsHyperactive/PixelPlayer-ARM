@@ -1,4 +1,8 @@
 package com.kayoi.pixelplayerdesktop.presentation.screens.player
+import com.kayoi.pixelplayerdesktop.generated.resources.lyrics_loading
+import com.kayoi.pixelplayerdesktop.generated.resources.lyrics_not_found_song
+import com.kayoi.pixelplayerdesktop.generated.resources.lyrics_search_action
+import org.jetbrains.compose.resources.stringResource
 
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animateFloatAsState
@@ -107,7 +111,7 @@ fun LyricsView(
                 )
                 Spacer(modifier = Modifier.height(14.dp))
                 Text(
-                    text = "Loading lyrics...",
+                    text = stringResource(Res.string.lyrics_loading),
                     style = MaterialTheme.typography.bodyMedium,
                     color = colors.onSurfaceVariant.copy(alpha = 0.6f)
                 )
@@ -130,7 +134,7 @@ fun LyricsView(
                 )
                 Spacer(modifier = Modifier.height(12.dp))
                 Text(
-                    text = "No lyrics found for this song",
+                    text = stringResource(Res.string.lyrics_not_found_song),
                     style = MaterialTheme.typography.bodyMedium,
                     color = colors.onSurfaceVariant.copy(alpha = 0.6f)
                 )
@@ -147,7 +151,7 @@ fun LyricsView(
                             modifier = Modifier.size(18.dp)
                         )
                         Spacer(modifier = Modifier.width(8.dp))
-                        Text("Search Lyrics")
+                        Text(stringResource(Res.string.lyrics_search_action))
                     }
                 }
             }

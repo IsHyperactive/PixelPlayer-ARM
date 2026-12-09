@@ -1,4 +1,18 @@
 package com.kayoi.pixelplayerdesktop.presentation.components
+import com.kayoi.pixelplayerdesktop.generated.resources.sleep_timer_title
+import com.kayoi.pixelplayerdesktop.generated.resources.sleep_timer_active_remaining
+import com.kayoi.pixelplayerdesktop.generated.resources.sleep_timer_active_end_track
+import com.kayoi.pixelplayerdesktop.generated.resources.sleep_timer_active_times
+import com.kayoi.pixelplayerdesktop.generated.resources.sleep_timer_off
+import com.kayoi.pixelplayerdesktop.generated.resources.sleep_timer_end_track
+import com.kayoi.pixelplayerdesktop.generated.resources.sleep_timer_end_track_desc
+import com.kayoi.pixelplayerdesktop.generated.resources.sleep_timer_duration
+import com.kayoi.pixelplayerdesktop.generated.resources.sleep_timer_active_preset
+import com.kayoi.pixelplayerdesktop.generated.resources.sleep_timer_stop_after_duration
+import com.kayoi.pixelplayerdesktop.generated.resources.sleep_timer_custom_minutes
+import com.kayoi.pixelplayerdesktop.generated.resources.sleep_timer_play_current_song
+import com.kayoi.pixelplayerdesktop.generated.resources.sleep_timer_times_one
+import com.kayoi.pixelplayerdesktop.generated.resources.sleep_timer_times_other
 
 import com.kayoi.pixelplayerdesktop.generated.resources.common_minutes_short
 import com.kayoi.pixelplayerdesktop.generated.resources.common_close
@@ -132,7 +146,7 @@ fun SleepTimerDialog(
                         }
                         Column {
                             Text(
-                                text = "Sleep Timer",
+                                text = stringResource(Res.string.sleep_timer_title),
                                 style = MaterialTheme.typography.titleLarge,
                                 fontWeight = FontWeight.Bold,
                                 color = colors.onSurface
@@ -141,11 +155,11 @@ fun SleepTimerDialog(
                                 remainingSeconds != null && remainingSeconds!! > 0 -> {
                                     val mins = remainingSeconds!! / 60
                                     val secs = remainingSeconds!! % 60
-                                    "Active: %02d:%02d remaining".format(mins, secs)
+                                    stringResource(Res.string.sleep_timer_active_remaining, "%02d:%02d".format(mins, secs))
                                 }
-                                isEndOfTrackActive -> "Active: Stop at end of track"
-                                playCount > 1f -> "Active: Playing ${playCount.roundToInt()} times"
-                                else -> "Off"
+                                isEndOfTrackActive -> stringResource(Res.string.sleep_timer_active_end_track)
+                                playCount > 1f -> stringResource(Res.string.sleep_timer_active_times, playCount.roundToInt())
+                                else -> stringResource(Res.string.sleep_timer_off)
                             }
                             Text(
                                 text = statusText,
@@ -211,13 +225,13 @@ fun SleepTimerDialog(
                                 }
                                 Column {
                                     Text(
-                                        text = "End of track",
+                                        text = stringResource(Res.string.sleep_timer_end_track),
                                         style = MaterialTheme.typography.titleMedium,
                                         fontWeight = FontWeight.SemiBold,
                                         color = colors.onSurface
                                     )
                                     Text(
-                                        text = "Pause playback after current song finishes",
+                                        text = stringResource(Res.string.sleep_timer_end_track_desc),
                                         style = MaterialTheme.typography.bodySmall,
                                         color = colors.onSurfaceVariant
                                     )
@@ -261,13 +275,13 @@ fun SleepTimerDialog(
                                 }
                                 Column(modifier = Modifier.weight(1f)) {
                                     Text(
-                                        text = "Timer Duration",
+                                        text = stringResource(Res.string.sleep_timer_duration),
                                         style = MaterialTheme.typography.titleMedium,
                                         fontWeight = FontWeight.SemiBold,
                                         color = colors.onSurface
                                     )
                                     Text(
-                                        text = if (activeDurationMinutes != null) "Active preset: ${activeDurationMinutes}m" else "Stop playback after duration",
+                                        text = activeDurationMinutes?.let { stringResource(Res.string.sleep_timer_active_preset, it) } ?: stringResource(Res.string.sleep_timer_stop_after_duration),
                                         style = MaterialTheme.typography.bodySmall,
                                         color = if (activeDurationMinutes != null) colors.primary else colors.onSurfaceVariant
                                     )
@@ -319,7 +333,7 @@ fun SleepTimerDialog(
                                 horizontalArrangement = Arrangement.SpaceBetween
                             ) {
                                 Text(
-                                    text = "Custom: ${sliderMinutes.roundToInt()} min",
+                                    text = stringResource(Res.string.sleep_timer_custom_minutes, sliderMinutes.roundToInt()),
                                     style = MaterialTheme.typography.bodyMedium,
                                     fontWeight = FontWeight.Medium,
                                     color = colors.onSurface
@@ -384,13 +398,13 @@ fun SleepTimerDialog(
                                     }
                                     Column {
                                         Text(
-                                            text = "Play Current Song",
+                                            text = stringResource(Res.string.sleep_timer_play_current_song),
                                             style = MaterialTheme.typography.titleMedium,
                                             fontWeight = FontWeight.SemiBold,
                                             color = colors.onSurface
                                         )
                                         Text(
-                                            text = "$localPlayCount ${if (localPlayCount == 1) "time" else "times"}",
+                                            text = if (localPlayCount == 1) stringResource(Res.string.sleep_timer_times_one) else stringResource(Res.string.sleep_timer_times_other, localPlayCount),
                                             style = MaterialTheme.typography.bodySmall,
                                             color = if (playCount > 1f) colors.primary else colors.onSurfaceVariant
                                         )

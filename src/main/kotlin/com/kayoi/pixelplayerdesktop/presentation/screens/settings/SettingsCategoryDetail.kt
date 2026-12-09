@@ -22,6 +22,7 @@ import com.kayoi.pixelplayerdesktop.generated.resources.settings_global_theme
 import com.kayoi.pixelplayerdesktop.generated.resources.settings_dark_theme
 import com.kayoi.pixelplayerdesktop.generated.resources.settings_dark_theme_description
 import org.jetbrains.compose.resources.stringResource
+import com.kayoi.pixelplayerdesktop.presentation.navigation.localizedTitle
 import com.kayoi.pixelplayerdesktop.generated.resources.ic_automirrored_rounded_queue_music
 import com.kayoi.pixelplayerdesktop.generated.resources.ic_automirrored_rounded_volume_down
 import com.kayoi.pixelplayerdesktop.generated.resources.ic_automirrored_rounded_volume_up
@@ -839,7 +840,7 @@ fun SettingsCategoryDetail(
                                                 )
                                                 Spacer(modifier = Modifier.width(12.dp))
                                                 Text(
-                                                    text = destination.title,
+                                                    text = destination.localizedTitle(),
                                                     style = MaterialTheme.typography.bodyLarge,
                                                     fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium,
                                                     color = if (isSelected) colors.onPrimaryContainer else colors.onSurface

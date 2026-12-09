@@ -1,5 +1,10 @@
 package com.kayoi.pixelplayerdesktop.presentation.screens
 
+import com.kayoi.pixelplayerdesktop.generated.resources.Res
+import com.kayoi.pixelplayerdesktop.generated.resources.common_retry
+import com.kayoi.pixelplayerdesktop.generated.resources.playlist_dismissed
+import org.jetbrains.compose.resources.stringResource
+
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.expandHorizontally
@@ -681,7 +686,7 @@ fun MainAppScaffold(
                             .fillMaxWidth()
                             .height(56.dp),
                         message = playbackErrorMessage ?: "",
-                        actionLabel = "Retry",
+                        actionLabel = stringResource(Res.string.common_retry),
                         onUndo = {
                             playbackErrorMessage = null
                             viewModel.togglePlayPause()
@@ -744,7 +749,7 @@ fun MainAppScaffold(
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .height(56.dp),
-                            message = "Playlist dismissed",
+                            message = stringResource(Res.string.playlist_dismissed),
                             onUndo = {
                                 showDismissUndoBar = false
                                 viewModel.undoStopPlayback()
