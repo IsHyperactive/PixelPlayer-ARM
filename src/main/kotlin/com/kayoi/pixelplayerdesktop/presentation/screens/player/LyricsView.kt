@@ -1,6 +1,6 @@
 package com.kayoi.pixelplayerdesktop.presentation.screens.player
 import com.kayoi.pixelplayerdesktop.generated.resources.lyrics_loading
-import com.kayoi.pixelplayerdesktop.generated.resources.lyrics_not_found
+import com.kayoi.pixelplayerdesktop.generated.resources.lyrics_not_found_song
 import com.kayoi.pixelplayerdesktop.generated.resources.lyrics_search_action
 
 import androidx.compose.animation.core.Spring
@@ -133,7 +133,7 @@ fun LyricsView(
                 )
                 Spacer(modifier = Modifier.height(12.dp))
                 Text(
-                    text = stringResource(Res.string.lyrics_not_found),
+                    text = stringResource(Res.string.lyrics_not_found_song),
                     style = MaterialTheme.typography.bodyMedium,
                     color = colors.onSurfaceVariant.copy(alpha = 0.6f)
                 )
