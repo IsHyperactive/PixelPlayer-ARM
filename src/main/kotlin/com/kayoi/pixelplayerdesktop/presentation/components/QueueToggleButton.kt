@@ -62,7 +62,7 @@ fun QueueToggleButton(
     showLabel: Boolean,
     modifier: Modifier = Modifier,
     shape: Shape = RoundedCornerShape(18.dp),
-    height: Dp = 36.dp,
+    height: Dp = 48.dp,
     containerColor: Color? = null,
     contentColor: Color? = null,
     badgeContainerColor: Color? = null,
