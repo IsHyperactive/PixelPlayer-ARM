@@ -1,286 +1,305 @@
 <p align="center">
-  <img src="src/main/resources/icons/icon.png" alt="PixelPlayer Desktop Icon" height="160"/>
+  <img src="src/main/resources/icons/icon.png" alt="PixelPlayer Desktop icon" height="144"/>
 </p>
 
 <h1 align="center">PixelPlayer Desktop</h1>
 
 <p align="center">
-  A modern, high-fidelity local and streaming music player for Linux, macOS, and Windows, crafted with Compose Multiplatform and Material 3 Expressive design.
+  Reproductor de música de escritorio con biblioteca local, reproducción de alta fidelidad, letras sincronizadas e integración con servidores musicales.
 </p>
 
 <p align="center">
-  <a href="https://github.com/IsHyperactive/PixelPlayer/releases/latest">
-    <img src="https://img.shields.io/github/v/release/IsHyperactive/PixelPlayer?include_prereleases&logo=github&style=for-the-badge&label=Latest%20Release" alt="Latest release">
+  <a href="https://github.com/IsHyperactive/PixelPlayer-ARM/releases">
+    <img src="https://img.shields.io/github/v/release/IsHyperactive/PixelPlayer-ARM?include_prereleases&logo=github&style=for-the-badge&label=Releases" alt="GitHub releases"/>
   </a>
-  <a href="https://github.com/IsHyperactive/PixelPlayer/releases">
-    <img src="https://img.shields.io/github/downloads/IsHyperactive/PixelPlayer/total?logo=github&style=for-the-badge" alt="Total downloads">
+  <a href="https://github.com/IsHyperactive/PixelPlayer-ARM/actions">
+    <img src="https://img.shields.io/github/actions/workflow/status/IsHyperactive/PixelPlayer-ARM/ci.yml?branch=main&style=for-the-badge&logo=githubactions&label=CI" alt="CI status"/>
   </a>
-  <img src="https://img.shields.io/badge/Platform-Linux%20%7C%20macOS%20%7C%20Windows-blue?style=for-the-badge&logo=apple&logoColor=white" alt="Platform Linux, macOS, and Windows">
-  <img src="https://img.shields.io/badge/License-GPLv3-blue?style=for-the-badge" alt="GPLv3 license">
+  <img src="https://img.shields.io/badge/Windows-ARM64%20%7C%20x64-blue?style=for-the-badge&logo=windows" alt="Windows ARM64 and x64"/>
+  <img src="https://img.shields.io/badge/Linux-x64-orange?style=for-the-badge&logo=linux" alt="Linux x64"/>
+  <img src="https://img.shields.io/badge/macOS-12%2B-black?style=for-the-badge&logo=apple" alt="macOS 12 and later"/>
+  <img src="https://img.shields.io/badge/License-GPL--3.0-blue?style=for-the-badge" alt="GPL-3.0 license"/>
+</p>
+
+PixelPlayer Desktop es la adaptación de escritorio del reproductor PixelPlayer. Este repositorio mantiene la aplicación de escritorio basada en Kotlin y Compose Multiplatform. El trabajo de compatibilidad prioriza Windows ARM64 nativo, sin depender de emulación x64 para la aplicación ni para sus bibliotecas nativas.
+
+> **Estado del proyecto:** desarrollo activo. La compilación y las pruebas automatizadas no sustituyen las pruebas de funcionamiento en cada modelo físico de equipo.
+
+## Contenido
+
+- [Características](#características)
+- [Compatibilidad y arquitectura](#compatibilidad-y-arquitectura)
+- [Capturas de pantalla](#capturas-de-pantalla)
+- [Instalación](#instalación)
+- [Compilar desde el código fuente](#compilar-desde-el-código-fuente)
+- [Atajos de teclado](#atajos-de-teclado)
+- [Tecnologías](#tecnologías)
+- [Estructura del proyecto](#estructura-del-proyecto)
+- [Contribuir](#contribuir)
+- [Licencia y créditos](#licencia-y-créditos)
+
+---
+
+## Características
+
+### Música y reproducción
+- Motor de audio basado en `libmpv`.
+- Reproducción local con cola, aleatorio y repetición.
+- Crossfade, ecualizador gráfico de 10 bandas con preajustes y preamplificación.
+- Normalización de volumen ReplayGain y temporizador de apagado.
+- Compatibilidad de decodificación con FLAC, MP3, WAV, OGG Vorbis, AAC, M4A, Opus y ALAC.
+
+### Biblioteca musical
+- Escaneo recursivo de carpetas y varias ubicaciones.
+- Exclusión de directorios y caché SQLite.
+- Vistas de canciones, álbumes, artistas y explorador de carpetas.
+- Listas de reproducción, favoritos y Daily Mix.
+
+### Servidores y servicios
+- Integración con servidores compatibles con Subsonic, incluidos Navidrome.
+- Integración con bibliotecas musicales de Jellyfin.
+- Compatibilidad con scrobbling de ListenBrainz.
+
+### Letras y metadatos
+- Letras sincronizadas y no sincronizadas.
+- Formatos LRC estándar y extendido, TTML y otros formatos implementados por el reproductor.
+- Ajuste de desfase, salto entre líneas y sincronización por palabra o sílaba cuando el archivo lo permite.
+- Búsqueda de letras mediante LRCLIB.
+- Detección de archivos de letras locales e importación/exportación.
+- Edición individual y por lotes de etiquetas y búsqueda de metadatos y portadas.
+
+### Interfaz de escritorio
+- Interfaz Compose Multiplatform con Material 3.
+- Temas claros y oscuros, colores dinámicos derivados de las portadas y paletas configurables.
+- Panel de cola adaptable, mini reproductor y vista de reproducción ampliada.
+- Integración con teclas multimedia del sistema y MPRIS en Linux.
+
+---
+
+## Compatibilidad y arquitectura
+
+| Plataforma | Arquitectura | Notas |
+| --- | --- | --- |
+| Windows 11 | ARM64 nativa | Objetivo prioritario. Se compila en un runner Windows ARM64 y valida la arquitectura de los binarios nativos empaquetados. |
+| Windows 10/11 | x64 | Distribución de escritorio x64. |
+| Linux | x64 | Paquetes y distribución para Linux x64. |
+| macOS 12 o posterior | Intel y Apple Silicon, según el entorno de compilación | La generación del paquete macOS se realiza desde macOS. |
+
+### Windows ARM64
+
+La prioridad de este repositorio es ofrecer una compilación ARM64 real para equipos como Microsoft Surface Pro X con procesadores SQ1/SQ2.
+
+El flujo de compilación ARM64 comprueba, entre otros puntos:
+
+- Que el runner de Windows sea ARM64.
+- Que Java 21 se ejecute como ARM64.
+- Que la biblioteca nativa `libmpv` sea ARM64.
+- Que las bibliotecas y ejecutables PE incluidos en el paquete sean ARM64.
+
+Estas comprobaciones verifican la arquitectura del paquete. La validación final de experiencia, rendimiento, audio, suspensión y comportamiento de periféricos debe realizarse también en hardware físico.
+
+### Requisitos de ejecución
+
+- **Windows:** las distribuciones empaquetan `libmpv`; no debería ser necesario instalarla por separado.
+- **Linux:** se requiere la biblioteca de ejecución de mpv. En Debian/Ubuntu puede instalarse con `sudo apt install libmpv2 mpv`; en Fedora, con `sudo dnf install mpv-libs`.
+- **macOS:** puede ser necesario instalar mpv mediante Homebrew si la biblioteca no está incluida en el paquete: `brew install mpv`.
+
+---
+
+## Capturas de pantalla
+
+<p align="center">
+  <img src="assets/screenshot1.png" alt="PixelPlayer Desktop: pantalla principal" width="100%"/>
+  <em>Pantalla principal y navegación de la biblioteca.</em>
+</p>
+
+<p align="center">
+  <img src="assets/screenshot2.png" alt="PixelPlayer Desktop: reproducción y letras" width="100%"/>
+  <em>Reproducción, colores dinámicos y letras sincronizadas.</em>
+</p>
+
+<p align="center">
+  <img src="assets/screenshot3.png" alt="PixelPlayer Desktop: biblioteca y cola" width="100%"/>
+  <em>Biblioteca musical, controles y cola de reproducción.</em>
 </p>
 
 ---
 
-## Table of Contents
+## Instalación
 
-- [Overview](#overview)
-- [Screenshots](#screenshots)
-- [Key Features](#key-features)
-- [Keyboard Shortcuts](#keyboard-shortcuts)
-- [Requirements](#requirements)
-- [Download & Installation](#download--installation)
-- [Building from Source](#building-from-source)
-- [Project Structure](#project-structure)
-- [Tech Stack](#tech-stack)
-- [Contributing](#contributing)
-- [License & Credits](#license--credits)
+Los paquetes publicados, cuando haya una versión disponible, se encontrarán en:
 
----
+**[Descargar desde GitHub Releases](https://github.com/IsHyperactive/PixelPlayer-ARM/releases)**
 
-## Overview
+Los formatos de distribución previstos por los flujos de compilación son:
 
-**PixelPlayer Desktop** brings the expressive Material 3 (Material You) music experience from mobile to desktop environments. It focuses on high-fidelity offline audio playback, seamless local library management, streaming server synchronization, and an intuitive desktop workflow.
-
-- **Offline-First & Private**: Works completely offline with zero telemetry and no proprietary lock-in.
-- **Native Audio Performance**: Low-latency, gapless audio playback powered by `libmpv`.
-- **Dynamic Theming**: Fluid Material 3 interface that adapts dynamically to your album art or system accent color.
-- **Package Identifier**: `com.kayoi.pixelplayerdesktop`
-
----
-
-## Screenshots
-
-<p align="center">
-  <a href="assets/screenshot1.png">
-    <img src="assets/screenshot1.png" alt="PixelPlayer Desktop - Home View" width="100%"/>
-  </a>
-  <br/>
-  <em>Home view with personalized mixes, quick access navigation, and recommendations</em>
-</p>
-
-<br/>
-
-<p align="center">
-  <a href="assets/screenshot2.png">
-    <img src="assets/screenshot2.png" alt="PixelPlayer Desktop - Now Playing & Synced Lyrics" width="100%"/>
-  </a>
-  <br/>
-  <em>Now Playing view featuring dynamic Material 3 color extraction, waveform seeker, and synchronized lyrics</em>
-</p>
-
-<br/>
-
-<p align="center">
-  <a href="assets/screenshot3.png">
-    <img src="assets/screenshot3.png" alt="PixelPlayer Desktop - Library & Queue" width="100%"/>
-  </a>
-  <br/>
-  <em>Library view with track browser, persistent bottom player bar, and responsive side queue panel</em>
-</p>
-
----
-
-## Key Features
-
-| Category | Highlights |
+| Sistema | Paquete |
 | --- | --- |
-| **Audio & Playback** | `libmpv` engine, true crossfade, 10-band graphic equalizer with presets and preamp, ReplayGain (volume normalization), sleep timer, queue management, and shuffle/repeat modes |
-| **Format Support** | Native decoding for FLAC, MP3, WAV, OGG Vorbis, AAC, M4A, Opus, and ALAC |
-| **Library Management** | Recursive folder scanner with multi-directory and exclusion support, fast SQLite caching, Songs, Albums, Artists, Folder tree explorer, Playlists, Favorites, and Daily Mix |
-| **Cloud & Streaming** | Account integration with Subsonic / Navidrome and Jellyfin music servers, plus ListenBrainz scrobbling support |
-| **Metadata & Tagging** | Single and batch ID3 tag editor (Jaudiotagger), online metadata and cover art fetching via MusicBrainz, multi-artist delimiter parsing |
-| **Interactive Lyrics** | Comprehensive format support (Standard & Enhanced LRC, TTML XML, Kugou/Paxsenix, LRCLIB YAML), multi-tag embedded lyrics (`LYRICS`, `SYNCEDLYRICS`, `TTML`, `UNSYNCEDLYRICS`), real-time sync offset adjustment, word-by-word / syllable synchronized playback, interactive line jumping, online lyrics search via LRCLIB, automatic local sidecar discovery (`.lrc`, `.ttml`), file import/export, and multi-language romanization (Pinyin, Romaji, Furigana, Hangul, Cyrillic, Devanagari) |
-| **Expressive Theming** | Material 3 dynamic color extraction with customizable palette styles (Vibrant, Expressive, Muted, etc.), light and dark modes, and compact sidebar option |
-| **Desktop Experience** | Native OS window frame (snapping, tiling, edge resize), themed title bar, system media key / MPRIS integration, responsive queue side panel, mini player bar, and fullscreen expanded view |
+| Windows x64 | Instalador `.exe` y paquete portable |
+| Windows ARM64 | Compilación nativa ARM64, instalador y paquete portable |
+| Linux x64 | Paquetes `.deb`, `.rpm` y distribución portable |
+| macOS | Imagen de disco `.dmg` |
+
+Comprueba la arquitectura de tu equipo antes de descargar. En Windows ARM64, elige expresamente el paquete ARM64 y no el x64.
+
+Los artefactos de GitHub Actions son compilaciones de CI y pueden ser temporales; no equivalen necesariamente a una versión estable publicada.
 
 ---
 
-## Keyboard Shortcuts
+## Compilar desde el código fuente
 
-PixelPlayer Desktop includes full keyboard navigation for seamless playback and interface control. You can press <kbd>Ctrl</kbd> + <kbd>/</kbd> (or <kbd>⌘</kbd> + <kbd>/</kbd> on macOS) or <kbd>F1</kbd> anywhere inside the app to view the in-app cheatsheet dialog. On macOS, <kbd>⌘ Command</kbd> replaces <kbd>Ctrl</kbd> for all playback and navigation hotkeys.
+### Requisitos
 
-| Action | Shortcut |
-| --- | --- |
-| **Play / Pause** | <kbd>Space</kbd> |
-| **Next Track** | <kbd>Ctrl</kbd> + <kbd>→</kbd> |
-| **Previous Track** | <kbd>Ctrl</kbd> + <kbd>←</kbd> |
-| **Seek Forward (+5s)** | <kbd>→</kbd> |
-| **Seek Backward (-5s)** | <kbd>←</kbd> |
-| **Volume Up (+5%)** | <kbd>Ctrl</kbd> + <kbd>↑</kbd> |
-| **Volume Down (-5%)** | <kbd>Ctrl</kbd> + <kbd>↓</kbd> |
-| **Mute / Unmute** | <kbd>M</kbd> |
-| **Toggle Shuffle** | <kbd>Ctrl</kbd> + <kbd>S</kbd> |
-| **Cycle Repeat Mode** | <kbd>Ctrl</kbd> + <kbd>R</kbd> |
-| **Favorite Track** | <kbd>L</kbd> |
-| **Search Library** | <kbd>Ctrl</kbd> + <kbd>K</kbd> |
-| **Toggle Queue Panel** | <kbd>Ctrl</kbd> + <kbd>Q</kbd> or <kbd>Alt</kbd> + <kbd>Q</kbd> |
-| **Toggle Fullscreen** | <kbd>F11</kbd> |
-| **Navigate Back** | <kbd>Alt</kbd> + <kbd>←</kbd> or <kbd>Esc</kbd> |
-| **Navigate Forward** | <kbd>Alt</kbd> + <kbd>→</kbd> |
-| **Shortcuts Cheatsheet** | <kbd>Ctrl</kbd> + <kbd>/</kbd> or <kbd>F1</kbd> |
+- JDK 21.
+- Git.
+- Conexión a Internet para descargar dependencias de Gradle.
+- Dependencias de desarrollo de mpv en Linux.
+- Para generar un paquete Windows ARM64 nativo: Windows ARM64, JDK 21 ARM64 y las herramientas requeridas por el proyecto.
 
----
+### Clonar el repositorio
 
-## Requirements
-
-| Requirement | Details |
-| --- | --- |
-| **Operating System** | macOS 12+ (Apple Silicon & Intel), Linux (Ubuntu, Fedora, Arch, etc.), or Windows 10/11 (x64 and native ARM64) |
-| **macOS Runtime** | `libmpv` is bundled into release packages or resolved via Homebrew (`brew install mpv`) |
-| **Windows Runtime** | `libmpv` is automatically bundled in release installers and portable archives. Native ARM64 builds include the ARM64 `libmpv` binary. No separate installation required. |
-| **Linux Runtime** | `libmpv` runtime libraries (`sudo apt install libmpv2 mpv` on Debian/Ubuntu, `sudo dnf install mpv-libs` on Fedora, or distro equivalent) |
-| **Build Toolchain** | JDK 21 (for building from source) |
-
----
-
-## Download & Installation
-
-Pre-built binaries and release installers are available on the [GitHub Releases page](https://github.com/IsHyperactive/PixelPlayer/releases):
-
-- **macOS**:
-  - Installer: `.dmg` drag-and-drop installer.
-  - Portable: `.tar.gz` archive (`PixelPlayer.app`).
-- **Windows**:
-  - Installer: `.exe` setup package.
-  - Portable: `.zip` archive (extract and launch `PixelPlayer.exe`).
-- **Linux**:
-  - Debian/Ubuntu: `.deb` package (`sudo dpkg -i pixelplayer-desktop_*.deb`).
-  - Fedora/RHEL/openSUSE: `.rpm` package (`sudo dnf install ./pixelplayer-*.rpm`).
-  - Portable: `.tar.gz` archive.
-
----
-
-## Building from Source
-
-Clone the repository:
-
-```sh
-git clone https://github.com/IsHyperactive/PixelPlayer.git
-cd PixelPlayer
+```bash
+git clone https://github.com/IsHyperactive/PixelPlayer-ARM.git
+cd PixelPlayer-ARM
 ```
 
-Run in development mode:
+### Ejecutar en modo desarrollo
 
-```sh
+Linux y macOS:
+
+```bash
 ./gradlew run
 ```
 
-Build portable unpacked binary (for current OS):
+Windows:
 
-```sh
-./gradlew createDistributable
+```powershell
+.\gradlew.bat run
 ```
 
-Build Debian installer package (`.deb`):
+### Generar paquetes
 
-```sh
-./gradlew packageDeb
+La generación de paquetes depende del sistema operativo anfitrión y de las tareas disponibles para esa plataforma.
+
+Linux:
+
+```bash
+./gradlew packageDeb packageRpm createDistributable
 ```
 
-Build RPM installer package (`.rpm`):
+Windows:
 
-```sh
-./gradlew packageRpm
+```powershell
+.\gradlew.bat packageExe createDistributable
 ```
 
-Build macOS disk image (`.dmg` on a macOS host):
+macOS:
 
-```sh
+```bash
 ./gradlew packageDmg
 ```
 
-Build Windows installer (`.exe` on a Windows host):
+Para crear el paquete Windows ARM64, ejecuta la compilación desde un entorno Windows ARM64 con JDK 21 ARM64. El flujo automatizado correspondiente también puede iniciarse desde la pestaña **Actions** de GitHub.
 
-```cmd
-gradlew.bat packageExe
-```
+### Pruebas
 
-Run unit tests and verification suite:
-
-```sh
+```bash
 ./gradlew test
 ```
 
----
+Verificación general:
 
-## Project Structure
-
-```text
-src/main/kotlin/
-├── Main.kt                                    # Desktop window entrypoint, hotkey router, and life-cycle
-└── com/kayoi/pixelplayerdesktop/
-    ├── cli/                                   # Standalone CLI diagnostic runner
-    ├── data/                                  # SQLite database, DAOs, repositories, audio scanner, libmpv engine, preferences
-    ├── di/                                    # Koin dependency injection configuration
-    ├── domain/                                # Core domain models, contracts, and repository interfaces
-    ├── platform/                              # Windows media key session and Linux MPRIS integration
-    ├── presentation/
-    │   ├── components/                        # Reusable Compose UI components, dialogs, player controls
-    │   ├── navigation/                        # Back-stack dispatcher, destinations, and navigator
-    │   ├── screens/                           # Top-level view screens (Home, Library, Settings, Expanded Player)
-    │   └── viewmodel/                         # Architecture viewmodels and UI state holders
-    └── ui/theme/                              # Material 3 theme definitions, dynamic color palette processors, typography
-```
-
----
-
-## Tech Stack
-
-| Component | Technology |
-| --- | --- |
-| **Language & Toolchain** | Kotlin 2.1 (JVM Toolchain 21) |
-| **UI Framework** | Compose Multiplatform (Desktop) |
-| **Design System** | Material 3 & MaterialKolor (Dynamic Color Extraction) |
-| **Audio Engine** | `libmpv` via JNA binding |
-| **Database** | SQLite via `sqlite-jdbc` |
-| **Dependency Injection** | Koin Core & Koin Compose |
-| **Metadata & Audio Tags** | Jaudiotagger & Vorbis Java |
-| **Networking** | OkHttp & Kotlinx Serialization |
-| **Interactive Lists** | `sh.calvin.reorderable` |
-| **Concurrency** | Kotlin Coroutines & Asynchronous Flows |
-
----
-
-## Contributing
-
-Contributions, bug reports, and feature suggestions are welcome! Feel free to open an issue or submit a pull request.
-
-Before creating a pull request, ensure tests and build verification pass:
-
-```sh
+```bash
 ./gradlew check
 ```
 
+En Windows, utiliza `gradlew.bat` en lugar de `./gradlew`.
+
 ---
 
-## License & Credits
+## Atajos de teclado
 
-PixelPlayer Desktop is licensed under the [GNU General Public License v3.0](LICENSE) (`SPDX-License-Identifier: GPL-3.0-or-later`).
+Pulsa `Ctrl + /` o `F1` dentro de la aplicación para consultar la ayuda de atajos. En macOS, `Command` sustituye a `Ctrl` en los atajos correspondientes.
 
-Portions of this software were originally contributed under the MIT License by PixelPlayer contributors. For full open-source library licenses, font notices, and contributor acknowledgments, see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) and [PIXELPLAYER_CONTRIBUTORS.txt](src/main/resources/licenses/PIXELPLAYER_CONTRIBUTORS.txt).
+| Acción | Atajo |
+| --- | --- |
+| Reproducir / Pausar | `Space` |
+| Siguiente canción | `Ctrl + →` |
+| Canción anterior | `Ctrl + ←` |
+| Avanzar 5 segundos | `→` |
+| Retroceder 5 segundos | `←` |
+| Subir volumen | `Ctrl + ↑` |
+| Bajar volumen | `Ctrl + ↓` |
+| Silenciar / Activar sonido | `M` |
+| Activar / desactivar aleatorio | `Ctrl + S` |
+| Cambiar repetición | `Ctrl + R` |
+| Marcar como favorito | `L` |
+| Buscar en la biblioteca | `Ctrl + K` |
+| Mostrar / ocultar cola | `Ctrl + Q` o `Alt + Q` |
+| Pantalla completa | `F11` |
+| Volver | `Alt + ←` o `Esc` |
+| Avanzar en navegación | `Alt + →` |
+| Ayuda de atajos | `Ctrl + /` o `F1` |
+
+---
+
+## Tecnologías
+
+| Área | Tecnología |
+| --- | --- |
+| Lenguaje | Kotlin |
+| Entorno de ejecución | JDK 21 |
+| Interfaz | Compose Multiplatform Desktop |
+| Diseño | Material 3 y MaterialKolor |
+| Audio | libmpv mediante JNA |
+| Base de datos | SQLite |
+| Inyección de dependencias | Koin |
+| Etiquetas de audio | Jaudiotagger y Vorbis Java |
+| Red | OkHttp y Kotlinx Serialization |
+| Concurrencia | Kotlin Coroutines y Flows |
+| Navegación y listas | Navigation Event y Reorderable |
+
+---
+
+## Estructura del proyecto
 
 ```text
-PixelPlayer Desktop
-Copyright (C) 2026 Theo Vilardo
-
-This program is free software: you can redistribute it and/or modify
-it under the terms of the GNU General Public License as published by
-the Free Software Foundation, either version 3 of the License, or
-(at your option) any later version.
-
-This program is distributed in the hope that it will be useful,
-but WITHOUT ANY WARRANTY; without even the implied warranty of
-MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-GNU General Public License for more details.
-
-You should have received a copy of the GNU General Public License
-along with this program.  If not, see <https://www.gnu.org/licenses/>.
+src/main/kotlin/
+├── Main.kt
+└── com/kayoi/pixelplayerdesktop/
+    ├── cli/             # Herramientas de diagnóstico
+    ├── data/            # Persistencia, repositorios, escáner y motor de audio
+    ├── di/              # Inyección de dependencias
+    ├── domain/          # Modelos y contratos de dominio
+    ├── platform/        # Integraciones específicas de cada sistema
+    ├── presentation/
+    │   ├── components/  # Componentes y controles de interfaz
+    │   ├── navigation/  # Navegación
+    │   ├── screens/     # Pantallas
+    │   └── viewmodel/   # Estado y lógica de presentación
+    └── ui/theme/        # Temas, colores y tipografía
 ```
 
-<p align="center">
-  Desktop version ported and maintained by <a href="https://github.com/adlifarizi">adlifarizi</a><br />
-  Original Android version by <a href="https://github.com/theovilardo">theovilardo</a> (<a href="https://github.com/PixelPlayerHQ/PixelPlayer">PixelPlayer</a>)<br />
-  Open-source Android version maintained by <a href="https://github.com/lostf1sh">lostf1sh</a> (<a href="https://github.com/PixelPlayerHQ/PixelPlayerOSS">PixelPlayerOSS</a>)<br />
-  Historical contributions by <a href="https://github.com/PixelPlayerHQ/PixelPlayer/graphs/contributors">PixelPlayer Contributors</a>
-</p>
+---
 
+## Contribuir
+
+Se agradecen los informes de errores, las propuestas y las contribuciones. Antes de abrir un pull request:
+
+1. Describe claramente el cambio y el problema que resuelve.
+2. Comprueba que no se rompa el comportamiento existente.
+3. Ejecuta las pruebas y verificaciones disponibles.
+4. Para cambios relacionados con ARM64, comprueba que no se introduzcan bibliotecas o ejecutables x64 en el paquete ARM64.
+
+Consulta también [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## Licencia y créditos
+
+PixelPlayer Desktop se distribuye bajo la licencia **GNU General Public License v3.0 o posterior (GPL-3.0-or-later)**. Consulta el archivo [LICENSE](LICENSE).
+
+Este proyecto de escritorio deriva del ecosistema abierto de PixelPlayer. Se conservan los avisos de autoría y las atribuciones correspondientes a sus componentes y contribuyentes originales. Para consultar las licencias de terceros y los créditos, revisa [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) y [PIXELPLAYER_CONTRIBUTORS.txt](src/main/resources/licenses/PIXELPLAYER_CONTRIBUTORS.txt).
+
+<p align="center">
+  <strong>PixelPlayer Desktop</strong><br/>
+  Reproductor musical de escritorio, con especial atención a Windows ARM64.
+</p>
