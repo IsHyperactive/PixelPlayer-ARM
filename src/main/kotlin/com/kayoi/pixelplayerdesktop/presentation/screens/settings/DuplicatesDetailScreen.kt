@@ -18,6 +18,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.sizeIn
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -106,7 +107,7 @@ fun DuplicatesDetailScreen(
                                     painter = painterResource(Res.drawable.ic_outlined_check_circle),
                                     contentDescription = null,
                                     tint = colors.onSecondaryContainer,
-                                    modifier = Modifier.size(36.dp)
+                                    modifier = Modifier.sizeIn(minWidth = 48.dp, minHeight = 48.dp)
                                 )
                             }
                         }
@@ -278,7 +279,7 @@ private fun DuplicateSongRow(
             IconButton(
                 onClick = onPlay,
                 colors = IconButtonDefaults.iconButtonColors(contentColor = colors.primary),
-                modifier = Modifier.size(36.dp)
+                modifier = Modifier.sizeIn(minWidth = 48.dp, minHeight = 48.dp)
             ) {
                 Icon(painterResource(Res.drawable.ic_outlined_play_arrow), contentDescription = "Play song", modifier = Modifier.size(20.dp))
             }
@@ -286,7 +287,7 @@ private fun DuplicateSongRow(
             IconButton(
                 onClick = onDelete,
                 colors = IconButtonDefaults.iconButtonColors(contentColor = colors.error),
-                modifier = Modifier.size(36.dp)
+                modifier = Modifier.sizeIn(minWidth = 48.dp, minHeight = 48.dp)
             ) {
                 Icon(painterResource(Res.drawable.ic_outlined_delete), contentDescription = "Delete song", modifier = Modifier.size(20.dp))
             }
