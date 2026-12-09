@@ -19,11 +19,14 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 
 import com.kayoi.pixelplayerdesktop.data.model.Album
 import com.kayoi.pixelplayerdesktop.data.model.Artist
@@ -81,6 +84,38 @@ fun AlbumsTab(
         val quickAccessItems by viewModel.quickAccessItems.collectAsState()
         val pinnedAlbumIds = remember(quickAccessItems) {
             quickAccessItems.filter { it.type == QuickAccessType.ALBUM }.mapNotNull { it.targetKey.toLongOrNull() }.toSet()
+        }
+
+        val albumSongsById by produceState<Map<Long, List<Song>>>(
+            initialValue = emptyMap(),
+            songs,
+            albums
+        ) {
+            value = withContext(Dispatchers.Default) {
+                val songsByAlbumId = songs.asSequence()
+                    .filter { it.albumId != 0L }
+                    .groupBy { it.albumId }
+                val songsByTitle = songs.groupBy { it.album.trim().lowercase() }
+                val songsByTitleAndArtist = songs.groupBy {
+                    it.album.trim().lowercase() to it.artist.trim().lowercase()
+                }
+                val songOrder = compareBy<Song> { it.discNumber ?: 1 }
+                    .thenBy { if (it.trackNumber > 0) it.trackNumber else Int.MAX_VALUE }
+                    .thenBy { it.title.lowercase() }
+
+                albums.associate { album ->
+                    val titleKey = album.title.trim().lowercase()
+                    val titleMatches = if (album.artist.isBlank()) {
+                        songsByTitle[titleKey].orEmpty()
+                    } else {
+                        songsByTitleAndArtist[titleKey to album.artist.trim().lowercase()].orEmpty()
+                    }
+                    val matches = (
+                        songsByAlbumId[album.id].orEmpty() + titleMatches
+                    ).distinctBy { it.id }.sortedWith(songOrder)
+                    album.id to matches
+                }
+            }
         }
         val albumsGridState = rememberLazyGridState()
         val albumsListState = rememberLazyListState()
@@ -153,19 +188,6 @@ fun AlbumsTab(
                     ((gridAvailableWidth + spacing) / (minSize + spacing)).toInt().coerceAtLeast(1)
                 }
 
-                val songsForAlbum: (Album) -> List<Song> = remember(songs) {
-                    { album ->
-                        songs.filter {
-                            (it.albumId != 0L && it.albumId == album.id) ||
-                            (it.album.equals(album.title, ignoreCase = true) && (album.artist.isBlank() || it.artist.equals(album.artist, ignoreCase = true)))
-                        }.sortedWith(
-                            compareBy<Song> { it.discNumber ?: 1 }
-                                .thenBy { if (it.trackNumber > 0) it.trackNumber else Int.MAX_VALUE }
-                                .thenBy { it.title.lowercase() }
-                        )
-                    }
-                }
-
                 if (isAlbumsListView) {
                     LazyColumn(
                         state = albumsListState,
@@ -178,7 +200,7 @@ fun AlbumsTab(
                             key = { _, it -> it.title + it.artist },
                             contentType = { _, _ -> "album_list_item" }
                         ) { index, album ->
-                            val albumSongs = remember(album, songs) { songsForAlbum(album) }
+                            val albumSongs = albumSongsById[album.id].orEmpty()
                             val artist = remember(album.artist, allArtists) {
                                 allArtists.find { it.name.equals(album.artist, ignoreCase = true) }
                             }
@@ -223,7 +245,7 @@ fun AlbumsTab(
                             key = { _, it -> it.title + it.artist },
                             contentType = { _, _ -> "album_grid_item" }
                         ) { index, album ->
-                            val albumSongs = remember(album, songs) { songsForAlbum(album) }
+                            val albumSongs = albumSongsById[album.id].orEmpty()
                             val artist = remember(album.artist, allArtists) {
                                 allArtists.find { it.name.equals(album.artist, ignoreCase = true) }
                             }
