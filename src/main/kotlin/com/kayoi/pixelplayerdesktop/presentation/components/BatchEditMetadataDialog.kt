@@ -149,6 +149,7 @@ fun BatchEditMetadataDialog(
     TrackDialogInput()
     val colors = MaterialTheme.colorScheme
     val coroutineScope = rememberCoroutineScope()
+    val batchSaveResultFormat = stringResource(Res.string.batch_save_result)
 
     val commonAlbum = remember(songs) {
         val albums = songs.map { it.album.trim() }.distinct()
@@ -1097,7 +1098,7 @@ fun BatchEditMetadataDialog(
                                 if (result.failureCount == 0) {
                                     onDismiss()
                                 } else {
-                                    errorMessage = stringResource(Res.string.batch_save_result, result.successCount, result.total, result.failureCount, result.errors.take(2).joinToString("; "))
+                                    errorMessage = batchSaveResultFormat.format(result.successCount, result.total, result.failureCount, result.errors.take(2).joinToString("; "))
                                 }
                             }
                         },
