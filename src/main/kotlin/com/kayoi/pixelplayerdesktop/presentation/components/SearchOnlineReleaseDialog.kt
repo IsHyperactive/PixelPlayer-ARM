@@ -1,5 +1,15 @@
 package com.kayoi.pixelplayerdesktop.presentation.components
 
+import com.kayoi.pixelplayerdesktop.generated.resources.common_close
+import com.kayoi.pixelplayerdesktop.generated.resources.common_search_album_title_artist
+import com.kayoi.pixelplayerdesktop.generated.resources.common_search
+import com.kayoi.pixelplayerdesktop.generated.resources.common_search_retry_cover
+import com.kayoi.pixelplayerdesktop.generated.resources.common_cover_art
+import com.kayoi.pixelplayerdesktop.generated.resources.common_cancel
+import com.kayoi.pixelplayerdesktop.generated.resources.common_apply_selected_songs
+
+import org.jetbrains.compose.resources.stringResource
+
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.VerticalScrollbar
 import androidx.compose.foundation.background
@@ -185,7 +195,7 @@ fun SearchOnlineReleaseDialog(
                         )
                     }
                     IconButton(onClick = onDismiss) {
-                        Icon(painterResource(Res.drawable.ic_rounded_close), contentDescription = "Close", tint = colors.onSurfaceVariant)
+                        Icon(painterResource(Res.drawable.ic_rounded_close), contentDescription = stringResource(Res.string.common_close), tint = colors.onSurfaceVariant)
                     }
                 }
 
@@ -198,7 +208,7 @@ fun SearchOnlineReleaseDialog(
                     OutlinedTextField(
                         value = searchQuery,
                         onValueChange = { searchQuery = it },
-                        label = { Text("Search album title and artist") },
+                        label = { Text(stringResource(Res.string.common_search_album_title_artist)) },
                         modifier = Modifier
                             .weight(1f)
                             .trackInputFocus()
@@ -235,7 +245,7 @@ fun SearchOnlineReleaseDialog(
                     ) {
                         Icon(painterResource(Res.drawable.ic_rounded_search), contentDescription = null, modifier = Modifier.size(18.dp))
                         Spacer(modifier = Modifier.width(6.dp))
-                        Text("Search")
+                        Text(stringResource(Res.string.common_search))
                     }
                 }
 
@@ -411,7 +421,7 @@ fun SearchOnlineReleaseDialog(
                                             ) {
                                                 Icon(
                                                     painter = painterResource(Res.drawable.ic_rounded_refresh),
-                                                    contentDescription = "Retry fetching cover art",
+                                                    contentDescription = stringResource(Res.string.common_search_retry_cover),
                                                     tint = colors.error,
                                                     modifier = Modifier.size(22.dp)
                                                 )
@@ -437,7 +447,7 @@ fun SearchOnlineReleaseDialog(
                                             if (bmp != null) {
                                                 Image(
                                                     bitmap = bmp,
-                                                    contentDescription = "Cover Art",
+                                                    contentDescription = stringResource(Res.string.common_cover_art),
                                                     modifier = Modifier.fillMaxSize(),
                                                     contentScale = ContentScale.Crop
                                                 )
@@ -516,7 +526,7 @@ fun SearchOnlineReleaseDialog(
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     TextButton(onClick = onDismiss) {
-                        Text("Cancel")
+                        Text(stringResource(Res.string.common_cancel))
                     }
                     Spacer(modifier = Modifier.width(8.dp))
                     Button(
@@ -532,7 +542,7 @@ fun SearchOnlineReleaseDialog(
                     ) {
                         Icon(painterResource(Res.drawable.ic_rounded_check_circle), contentDescription = null, modifier = Modifier.size(18.dp))
                         Spacer(modifier = Modifier.width(6.dp))
-                        Text("Apply to Selected Songs")
+                        Text(stringResource(Res.string.common_apply_selected_songs))
                     }
                 }
             }

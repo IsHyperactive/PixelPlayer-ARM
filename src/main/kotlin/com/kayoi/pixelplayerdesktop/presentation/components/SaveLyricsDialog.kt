@@ -1,5 +1,15 @@
 package com.kayoi.pixelplayerdesktop.presentation.components
 
+import com.kayoi.pixelplayerdesktop.generated.resources.common_close
+import com.kayoi.pixelplayerdesktop.generated.resources.common_save_song_folder
+import com.kayoi.pixelplayerdesktop.generated.resources.common_save_song_folder_desc
+import com.kayoi.pixelplayerdesktop.generated.resources.common_export_file
+import com.kayoi.pixelplayerdesktop.generated.resources.common_export_file_desc
+import com.kayoi.pixelplayerdesktop.generated.resources.common_embed_audio
+import com.kayoi.pixelplayerdesktop.generated.resources.common_embed_audio_desc
+
+import org.jetbrains.compose.resources.stringResource
+
 import com.kayoi.pixelplayerdesktop.generated.resources.Res
 import com.kayoi.pixelplayerdesktop.generated.resources.ic_rounded_audio_file
 import com.kayoi.pixelplayerdesktop.generated.resources.ic_rounded_close
@@ -108,7 +118,7 @@ fun SaveLyricsDialog(
                             contentColor = colors.onSurfaceVariant
                         )
                     ) {
-                        Icon(painterResource(Res.drawable.ic_rounded_close), contentDescription = "Close")
+                        Icon(painterResource(Res.drawable.ic_rounded_close), contentDescription = stringResource(Res.string.common_close))
                     }
                 }
 
@@ -125,8 +135,8 @@ fun SaveLyricsDialog(
                         icon = Res.drawable.ic_rounded_folder,
                         iconContainerColor = colors.primaryContainer,
                         iconColor = colors.onPrimaryContainer,
-                        title = "Save to Song Folder",
-                        subtitle = "Saves as $fileName beside the audio file",
+                        title = stringResource(Res.string.common_save_song_folder),
+                        subtitle = stringResource(Res.string.common_save_song_folder_desc, fileName),
                         onClick = onSaveToSongFolder
                     )
 
@@ -134,8 +144,8 @@ fun SaveLyricsDialog(
                         icon = Res.drawable.ic_rounded_file_download,
                         iconContainerColor = colors.surfaceContainerHighest,
                         iconColor = colors.primary,
-                        title = "Export to File...",
-                        subtitle = "Choose custom destination folder on your device",
+                        title = stringResource(Res.string.common_export_file),
+                        subtitle = stringResource(Res.string.common_export_file_desc),
                         onClick = onExportFile
                     )
 
@@ -143,8 +153,8 @@ fun SaveLyricsDialog(
                         icon = Res.drawable.ic_rounded_audio_file,
                         iconContainerColor = colors.secondaryContainer,
                         iconColor = colors.onSecondaryContainer,
-                        title = "Embed into Audio File",
-                        subtitle = "Writes directly into file tags (ID3 / Vorbis tag)",
+                        title = stringResource(Res.string.common_embed_audio),
+                        subtitle = stringResource(Res.string.common_embed_audio_desc),
                         onClick = onEmbedToAudioFile
                     )
                 }

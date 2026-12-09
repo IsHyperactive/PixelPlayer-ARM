@@ -61,8 +61,45 @@ class DesktopMusicScannerTest {
         assertEquals(2, result2.totalScanned)
         assertEquals(0, result2.addedOrUpdated) // Skipped unchanged files
 
-        // 3. Delete one file and rescan with pruning
+        // 3. A manual refresh preserves user-owned library state and does not prune missing files.
+        assertTrue(musicDao.getSongByPath(file1.absolutePath) != null)
+        db.withConnection { connection ->
+            connection.prepareStatement(
+                """
+                UPDATE songs
+                SET date_added = ?, is_favorite = ?, play_count = ?,
+                    last_played_timestamp = ?, navidrome_id = ?, jellyfin_id = ?
+                WHERE path = ?
+                """.trimIndent()
+            ).use { statement ->
+                statement.setLong(1, 1234L)
+                statement.setInt(2, 1)
+                statement.setInt(3, 7)
+                statement.setLong(4, 5678L)
+                statement.setString(5, "remote-song")
+                statement.setString(6, "jellyfin-song")
+                statement.setString(7, file1.absolutePath)
+                assertEquals(1, statement.executeUpdate())
+            }
+        }
+        file1.setLastModified(file1.lastModified() + 2000L)
         file2.delete()
+        val safeRefresh = scanner.scanDirectories(
+            listOf(tempMusicDir.absolutePath),
+            pruneMissing = false,
+            forceRescan = true
+        )
+        assertTrue(safeRefresh is ScanProgress.Completed)
+        assertEquals(2, musicDao.getAllSongs().size)
+        val refreshedSong = musicDao.getSongByPath(file1.absolutePath)!!
+        assertEquals(1234L, refreshedSong.dateAdded)
+        assertTrue(refreshedSong.isFavorite)
+        assertEquals(7, refreshedSong.playCount)
+        assertEquals(5678L, refreshedSong.lastPlayedTimestamp)
+        assertEquals("remote-song", refreshedSong.navidromeId)
+        assertEquals("jellyfin-song", refreshedSong.jellyfinId)
+
+        // 4. A normal pruning scan may then remove the genuinely deleted file.
         val result3 = scanner.scanDirectories(listOf(tempMusicDir.absolutePath), pruneMissing = true)
         assertTrue(result3 is ScanProgress.Completed)
         assertEquals(1, result3.totalScanned)

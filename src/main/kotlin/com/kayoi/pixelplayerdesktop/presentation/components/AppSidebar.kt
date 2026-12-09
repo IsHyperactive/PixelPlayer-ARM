@@ -1,5 +1,6 @@
 package com.kayoi.pixelplayerdesktop.presentation.components
 
+import org.jetbrains.compose.resources.stringResource
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animateDpAsState
@@ -69,6 +70,12 @@ import com.kayoi.pixelplayerdesktop.data.model.QuickAccessItem
 import com.kayoi.pixelplayerdesktop.data.model.QuickAccessType
 import com.kayoi.pixelplayerdesktop.data.network.deezer.DeezerClient
 import com.kayoi.pixelplayerdesktop.generated.resources.Res
+import com.kayoi.pixelplayerdesktop.generated.resources.quick_access
+import com.kayoi.pixelplayerdesktop.generated.resources.customize_quick_access
+import com.kayoi.pixelplayerdesktop.generated.resources.customize
+import com.kayoi.pixelplayerdesktop.generated.resources.pin_playlists_artists
+import com.kayoi.pixelplayerdesktop.generated.resources.unpin_quick_access
+import com.kayoi.pixelplayerdesktop.generated.resources.customize_quick_access_menu
 import com.kayoi.pixelplayerdesktop.generated.resources.ic_app_logo
 import com.kayoi.pixelplayerdesktop.generated.resources.ic_artist
 import com.kayoi.pixelplayerdesktop.generated.resources.ic_automirrored_rounded_playlist_play
@@ -321,7 +328,7 @@ fun AppSidebar(
                                     horizontalArrangement = Arrangement.SpaceBetween
                                 ) {
                                     Text(
-                                        text = "QUICK ACCESS",
+                                        text = stringResource(Res.string.quick_access),
                                         style = MaterialTheme.typography.labelSmall,
                                         fontWeight = FontWeight.Bold,
                                         color = colors.onSurfaceVariant.copy(alpha = 0.65f),
@@ -338,7 +345,7 @@ fun AppSidebar(
                                         ) {
                                             Icon(
                                                 painter = painterResource(Res.drawable.ic_rounded_edit),
-                                                contentDescription = "Customize Quick Access",
+                                                contentDescription = stringResource(Res.string.customize_quick_access),
                                                 tint = colors.onSurfaceVariant.copy(alpha = 0.75f),
                                                 modifier = Modifier.size(17.dp)
                                             )
@@ -430,13 +437,13 @@ fun AppSidebar(
                                             Spacer(modifier = Modifier.width(10.dp))
                                             Column {
                                                 Text(
-                                                    text = "Customize",
+                                                    text = stringResource(Res.string.customize),
                                                     style = MaterialTheme.typography.labelLarge,
                                                     fontWeight = FontWeight.SemiBold,
                                                     color = colors.onSurface
                                                 )
                                                 Text(
-                                                    text = "Pin playlists & artists",
+                                                    text = stringResource(Res.string.pin_playlists_artists),
                                                     style = MaterialTheme.typography.bodySmall,
                                                     fontSize = 11.sp,
                                                     color = colors.onSurfaceVariant.copy(alpha = 0.7f)
@@ -446,7 +453,7 @@ fun AppSidebar(
                                     }
                                 } else {
                                     AppTooltip(
-                                        text = "Customize Quick Access",
+                                        text = stringResource(Res.string.customize_quick_access),
                                         alignment = Alignment.CenterEnd,
                                         offset = DpOffset(12.dp, 0.dp)
                                     ) {
@@ -463,7 +470,7 @@ fun AppSidebar(
                                             ) {
                                                 Icon(
                                                     painter = painterResource(Res.drawable.ic_rounded_edit),
-                                                    contentDescription = "Customize Quick Access",
+                                                    contentDescription = stringResource(Res.string.customize_quick_access),
                                                     tint = colors.onSurfaceVariant,
                                                     modifier = Modifier.size(18.dp)
                                                 )
@@ -756,7 +763,7 @@ private fun QuickAccessSidebarNavItem(
             onDismissRequest = { isMenuOpen = false }
         ) {
             DropdownMenuItem(
-                text = { Text("Unpin from Quick Access") },
+                text = { Text(stringResource(Res.string.unpin_quick_access)) },
                 leadingIcon = {
                     Icon(
                         painter = painterResource(Res.drawable.ic_rounded_delete),
@@ -772,7 +779,7 @@ private fun QuickAccessSidebarNavItem(
             )
             if (onOpenSettings != null) {
                 DropdownMenuItem(
-                    text = { Text("Customize Quick Access…") },
+                    text = { Text(stringResource(Res.string.customize_quick_access_menu)) },
                     leadingIcon = {
                         Icon(
                             painter = painterResource(Res.drawable.ic_rounded_edit),

@@ -1,5 +1,10 @@
 package com.kayoi.pixelplayerdesktop.presentation.components
 
+import com.kayoi.pixelplayerdesktop.generated.resources.quick_manage
+import com.kayoi.pixelplayerdesktop.generated.resources.quick_ok
+
+import org.jetbrains.compose.resources.stringResource
+
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.Icon
@@ -50,12 +55,12 @@ fun QuickAccessLimitDialog(
                     onManageQuickAccess()
                 }
             ) {
-                Text("Manage Quick Access")
+                Text(stringResource(Res.string.quick_manage))
             }
         },
         dismissButton = {
             TextButton(onClick = onDismiss) {
-                Text("OK")
+                Text(stringResource(Res.string.quick_ok))
             }
         }
     )

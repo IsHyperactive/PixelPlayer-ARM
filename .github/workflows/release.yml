@@ -178,6 +178,8 @@ jobs:
             "- Surface Pen input support.",
             "- Refined seek slider gesture handling to distinguish seeking from vertical scrolling.",
             "- Functional tests and native ARM64 binary verification completed before publication.",
+            "- Expanded English and Latin American Spanish localization across core navigation, settings, library management, player controls, and common dialogs.",
+            "- Manual library refresh re-reads audio tags and embedded artwork without pruning entries when folders are temporarily inaccessible.",
             "- Album and artist track indexes are built off the UI thread; Home listening mixes are generated in the background.",
             "- Missing artist portraits are fetched from Deezer, deduplicated, and stored in a disposable cache capped at 64 MB.",
             "",

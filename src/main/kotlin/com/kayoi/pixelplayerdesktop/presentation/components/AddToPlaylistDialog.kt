@@ -1,5 +1,12 @@
 package com.kayoi.pixelplayerdesktop.presentation.components
 
+import com.kayoi.pixelplayerdesktop.generated.resources.common_add_playlist
+import com.kayoi.pixelplayerdesktop.generated.resources.common_close
+import com.kayoi.pixelplayerdesktop.generated.resources.playlist_search_hint
+import com.kayoi.pixelplayerdesktop.generated.resources.common_clear
+
+import org.jetbrains.compose.resources.stringResource
+
 import com.kayoi.pixelplayerdesktop.generated.resources.Res
 import com.kayoi.pixelplayerdesktop.generated.resources.ic_rounded_add
 import com.kayoi.pixelplayerdesktop.generated.resources.ic_rounded_close
@@ -77,7 +84,7 @@ fun AddToPlaylistDialog(
 
     if (showCreateDialog) {
         CreatePlaylistDialog(
-            title = "New Playlist",
+            title = stringResource(Res.string.common_add_playlist),
             onDismiss = { showCreateDialog = false },
             onConfirm = { name ->
                 showCreateDialog = false
@@ -137,7 +144,7 @@ fun AddToPlaylistDialog(
                             contentColor = colors.onSurfaceVariant
                         )
                     ) {
-                        Icon(painterResource(Res.drawable.ic_rounded_close), contentDescription = "Close")
+                        Icon(painterResource(Res.drawable.ic_rounded_close), contentDescription = stringResource(Res.string.common_close))
                     }
                 }
 
@@ -170,7 +177,7 @@ fun AddToPlaylistDialog(
                     OutlinedTextField(
                         value = searchQuery,
                         onValueChange = { searchQuery = it },
-                        placeholder = { Text("Search playlists...", fontSize = 14.sp) },
+                        placeholder = { Text(stringResource(Res.string.playlist_search_hint), fontSize = 14.sp) },
                         leadingIcon = {
                             Icon(painterResource(Res.drawable.ic_rounded_search), contentDescription = null, tint = colors.onSurfaceVariant, modifier = Modifier.size(18.dp))
                         },
@@ -184,7 +191,7 @@ fun AddToPlaylistDialog(
                                         contentColor = colors.onSurfaceVariant
                                     )
                                 ) {
-                                    Icon(painterResource(Res.drawable.ic_rounded_close), contentDescription = "Clear", modifier = Modifier.size(14.dp))
+                                    Icon(painterResource(Res.drawable.ic_rounded_close), contentDescription = stringResource(Res.string.common_clear), modifier = Modifier.size(14.dp))
                                 }
                             }
                         } else null,

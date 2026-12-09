@@ -92,6 +92,10 @@ class LibraryStateHolder(
     private val _folderSortOption = MutableStateFlow<SortOption>(SortOption.FolderNameAZ)
     val folderSortOption: StateFlow<SortOption> = _folderSortOption.asStateFlow()
 
+    val appLanguage: StateFlow<String> = settingsRepository.settingsFlow
+        .map { it.appLanguage }
+        .stateIn(coroutineScope, SharingStarted.Eagerly, "system")
+
     val initialSetupDone: StateFlow<Boolean> = settingsRepository.settingsFlow
         .map { it.initialSetupDone }
         .stateIn(coroutineScope, SharingStarted.Eagerly, false)
@@ -315,6 +319,12 @@ class LibraryStateHolder(
         }
     }
 
+    fun setAppLanguage(language: String) {
+        coroutineScope.launch {
+            settingsRepository.setAppLanguage(language)
+        }
+    }
+
     fun setInitialSetupDone(done: Boolean) {
         coroutineScope.launch {
             settingsRepository.setInitialSetupDone(done)
@@ -425,6 +435,32 @@ class LibraryStateHolder(
             }
             AlbumArtCacheManager.cleanCacheIfNeeded(settings.albumArtCacheLimitMb.toLong())
             sanitizeQuickAccessItems()
+        }
+    }
+
+    /**
+     * Re-reads tags and embedded artwork from every configured audio file.
+     *
+     * This is intentionally non-destructive: inaccessible or temporarily missing
+     * files are not pruned from the database during a manual refresh.
+     */
+    fun refreshLibraryMetadata() {
+        coroutineScope.launch {
+            val settings = settingsRepository.getSettings()
+            val result = scanner.scanDirectories(
+                directories = settings.musicDirectories,
+                excludedDirectories = settings.excludedDirectories,
+                artistDelimiters = settings.artistDelimiters,
+                wordDelimiters = settings.wordDelimiters,
+                extractArtistFromTitle = settings.extractArtistFromTitle,
+                autoScanLrcFiles = settings.autoScanLrcFiles,
+                pruneMissing = false,
+                forceRescan = true
+            )
+            if (result is ScanProgress.Completed) {
+                settingsRepository.clearArtistSettingsRescanRequired()
+            }
+            AlbumArtCacheManager.cleanCacheIfNeeded(settings.albumArtCacheLimitMb.toLong())
         }
     }
 

@@ -1,5 +1,15 @@
 package com.kayoi.pixelplayerdesktop.presentation.screens.settings
 
+import com.kayoi.pixelplayerdesktop.generated.resources.Res
+import com.kayoi.pixelplayerdesktop.generated.resources.palette_preview_track
+import com.kayoi.pixelplayerdesktop.generated.resources.palette_title
+import com.kayoi.pixelplayerdesktop.generated.resources.palette_subtitle
+import com.kayoi.pixelplayerdesktop.generated.resources.palette_preview
+import com.kayoi.pixelplayerdesktop.generated.resources.palette_style
+import com.kayoi.pixelplayerdesktop.generated.resources.palette_accuracy
+
+import org.jetbrains.compose.resources.stringResource
+
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -60,10 +70,11 @@ fun PaletteStyleDetailScreen(
     val currentPaletteStyle by viewModel.albumArtPaletteStyle.collectAsState()
     val currentColorAccuracy by viewModel.albumArtColorAccuracy.collectAsState()
 
+    val previewTrackTitle = stringResource(Res.string.palette_preview_track)
     val effectiveSong = currentSong ?: remember {
         Song(
             id = "preview_track",
-            title = "Preview Track",
+            title = previewTrackTitle,
             artist = "Pixel Player",
             album = "Material You Live Preview",
             duration = 214000L,
@@ -104,8 +115,8 @@ fun PaletteStyleDetailScreen(
 
         Column(modifier = Modifier.fillMaxSize()) {
             SettingsHeader(
-                title = "Album Art Palette Style",
-                subtitle = "Choose the album colors for the player UI",
+                title = stringResource(Res.string.palette_title),
+                subtitle = stringResource(Res.string.palette_subtitle),
                 horizontalPadding = horizontalPadding
             )
 
@@ -116,7 +127,7 @@ fun PaletteStyleDetailScreen(
                 verticalArrangement = Arrangement.spacedBy(16.dp)
             ) {
                 item {
-                    SettingsSubsection(title = "PREVIEW") {
+                    SettingsSubsection(title = stringResource(Res.string.palette_preview)) {
                         MaterialTheme(colorScheme = previewScheme) {
                             Surface(
                                 shape = RoundedCornerShape(24.dp),
@@ -162,7 +173,7 @@ fun PaletteStyleDetailScreen(
                 }
 
                 item {
-                    SettingsSubsection(title = "PALETTE STYLE") {
+                    SettingsSubsection(title = stringResource(Res.string.palette_style)) {
                         Surface(
                             shape = RoundedCornerShape(24.dp),
                             color = colors.surfaceContainer,
@@ -256,7 +267,7 @@ fun PaletteStyleDetailScreen(
                 }
 
                 item {
-                    SettingsSubsection(title = "COLOR ACCURACY") {
+                    SettingsSubsection(title = stringResource(Res.string.palette_accuracy)) {
                         Surface(
                             shape = RoundedCornerShape(24.dp),
                             color = colors.surfaceContainer,

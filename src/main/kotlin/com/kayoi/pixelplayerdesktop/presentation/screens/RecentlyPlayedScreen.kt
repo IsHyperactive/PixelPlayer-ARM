@@ -1,5 +1,12 @@
 package com.kayoi.pixelplayerdesktop.presentation.screens
 
+import com.kayoi.pixelplayerdesktop.generated.resources.recent_track_one
+import com.kayoi.pixelplayerdesktop.generated.resources.recent_tracks
+import com.kayoi.pixelplayerdesktop.generated.resources.recent_today
+import com.kayoi.pixelplayerdesktop.generated.resources.recent_yesterday
+
+import org.jetbrains.compose.resources.stringResource
+
 
 import java.time.Instant
 import java.time.ZoneId
@@ -91,6 +98,8 @@ fun RecentlyPlayedScreen(
     modifier: Modifier = Modifier
 ) {
     var selectedRange by rememberSaveable { mutableStateOf(StatsTimeRange.WEEK) }
+    val todayLabel = stringResource(Res.string.recent_today)
+    val yesterdayLabel = stringResource(Res.string.recent_yesterday)
 
     val filteredSongs = remember(recentlyPlayedSongs, selectedRange) {
         val (startBound, endBound) = selectedRange.resolveBounds()
@@ -100,8 +109,8 @@ fun RecentlyPlayedScreen(
         }
     }
 
-    val groupedSongs = remember(filteredSongs, selectedRange) {
-        groupRecentlyPlayedSongs(filteredSongs, selectedRange)
+    val groupedSongs = remember(filteredSongs, selectedRange, todayLabel, yesterdayLabel) {
+        groupRecentlyPlayedSongs(filteredSongs, selectedRange, todayLabel, yesterdayLabel)
     }
 
     val colors = MaterialTheme.colorScheme
@@ -143,7 +152,7 @@ fun RecentlyPlayedScreen(
                             ),
                             color = colors.onSurface
                         )
-                        val subtitle = if (filteredSongs.size == 1) "1 track played" else "${filteredSongs.size} tracks played"
+                        val subtitle = if (filteredSongs.size == 1) stringResource(Res.string.recent_track_one) else stringResource(Res.string.recent_tracks, filteredSongs.size)
                         Text(
                             text = subtitle,
                             style = MaterialTheme.typography.bodyMedium,
@@ -523,7 +532,9 @@ private data class TimestampGroup(
 
 private fun groupRecentlyPlayedSongs(
     songs: List<Song>,
-    range: StatsTimeRange
+    range: StatsTimeRange,
+    todayLabel: String,
+    yesterdayLabel: String
 ): List<TimestampGroup> {
     if (songs.isEmpty()) return emptyList()
     val zoneId = ZoneId.systemDefault()
@@ -539,7 +550,9 @@ private fun groupRecentlyPlayedSongs(
         val timeBucket = resolveTimestampBucket(
             timestamp = item.lastPlayedTimestamp,
             range = range,
-            zoneId = zoneId
+            zoneId = zoneId,
+            todayLabel = todayLabel,
+            yesterdayLabel = yesterdayLabel
         )
         if (currentBucketKey == null || currentBucketKey == timeBucket.key) {
             currentBucketKey = timeBucket.key
@@ -581,7 +594,9 @@ private data class TimestampBucket(
 private fun resolveTimestampBucket(
     timestamp: Long,
     range: StatsTimeRange,
-    zoneId: ZoneId
+    zoneId: ZoneId,
+    todayLabel: String,
+    yesterdayLabel: String
 ): TimestampBucket {
     val safeTimestamp = timestamp.coerceAtLeast(0L)
     val safeNow = System.currentTimeMillis().coerceAtLeast(0L)
@@ -605,14 +620,14 @@ private fun resolveTimestampBucket(
         date == nowDate -> {
             TimestampBucket(
                 key = date.toString(),
-                label = "Today",
+                label = todayLabel,
                 isHourBucket = false
             )
         }
         date == nowDate.minusDays(1) -> {
             TimestampBucket(
                 key = date.toString(),
-                label = "Yesterday",
+                label = yesterdayLabel,
                 isHourBucket = false
             )
         }

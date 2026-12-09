@@ -1,5 +1,38 @@
 package com.kayoi.pixelplayerdesktop.presentation.screens.settings
 
+import com.kayoi.pixelplayerdesktop.generated.resources.accounts_connect_listenbrainz
+import com.kayoi.pixelplayerdesktop.generated.resources.accounts_server_url
+import com.kayoi.pixelplayerdesktop.generated.resources.accounts_subsonic_url_help
+import com.kayoi.pixelplayerdesktop.generated.resources.accounts_username
+import com.kayoi.pixelplayerdesktop.generated.resources.accounts_subsonic_username_help
+import com.kayoi.pixelplayerdesktop.generated.resources.accounts_password
+import com.kayoi.pixelplayerdesktop.generated.resources.accounts_subsonic_password_help
+import com.kayoi.pixelplayerdesktop.generated.resources.accounts_connect
+import com.kayoi.pixelplayerdesktop.generated.resources.accounts_jellyfin_url_help
+import com.kayoi.pixelplayerdesktop.generated.resources.accounts_jellyfin_username_help
+import com.kayoi.pixelplayerdesktop.generated.resources.accounts_jellyfin_password_help
+import com.kayoi.pixelplayerdesktop.generated.resources.accounts_user_token
+import com.kayoi.pixelplayerdesktop.generated.resources.accounts_user_token_hint
+import com.kayoi.pixelplayerdesktop.generated.resources.accounts_server_url_optional
+import com.kayoi.pixelplayerdesktop.generated.resources.accounts_listenbrainz_url_help
+import com.kayoi.pixelplayerdesktop.generated.resources.accounts_disconnect
+import com.kayoi.pixelplayerdesktop.generated.resources.common_cancel
+import com.kayoi.pixelplayerdesktop.generated.resources.accounts_syncing
+import com.kayoi.pixelplayerdesktop.generated.resources.accounts_sync_library
+import com.kayoi.pixelplayerdesktop.generated.resources.accounts_connect_server
+import com.kayoi.pixelplayerdesktop.generated.resources.accounts_enable_scrobbling
+import com.kayoi.pixelplayerdesktop.generated.resources.accounts_enable_scrobbling_desc
+import com.kayoi.pixelplayerdesktop.generated.resources.accounts_scrobble_local
+import com.kayoi.pixelplayerdesktop.generated.resources.accounts_scrobble_local_desc
+import com.kayoi.pixelplayerdesktop.generated.resources.accounts_scrobble_subsonic
+import com.kayoi.pixelplayerdesktop.generated.resources.accounts_scrobble_subsonic_desc
+import com.kayoi.pixelplayerdesktop.generated.resources.accounts_scrobble_jellyfin
+import com.kayoi.pixelplayerdesktop.generated.resources.accounts_scrobble_jellyfin_desc
+import com.kayoi.pixelplayerdesktop.generated.resources.accounts_flush_queue_count
+import com.kayoi.pixelplayerdesktop.generated.resources.accounts_flush_queue
+
+import org.jetbrains.compose.resources.stringResource
+
 import com.kayoi.pixelplayerdesktop.generated.resources.ic_jellyfin
 import com.kayoi.pixelplayerdesktop.generated.resources.ic_navidrome
 import com.kayoi.pixelplayerdesktop.generated.resources.Res
@@ -260,12 +293,12 @@ fun AccountsSectionContent(
                     },
                     colors = ButtonDefaults.textButtonColors(contentColor = colors.error)
                 ) {
-                    Text("Disconnect", fontWeight = FontWeight.Bold)
+                    Text(stringResource(Res.string.accounts_disconnect), fontWeight = FontWeight.Bold)
                 }
             },
             dismissButton = {
                 TextButton(onClick = { disconnectConfirmTarget = null }) {
-                    Text("Cancel")
+                    Text(stringResource(Res.string.common_cancel))
                 }
             }
         )
@@ -459,7 +492,7 @@ private fun ServerActionButtons(
                         Icon(painter = painterResource(Res.drawable.ic_rounded_sync), contentDescription = null, modifier = Modifier.size(16.dp))
                     }
                     Spacer(modifier = Modifier.width(6.dp))
-                    Text(if (syncProgress != null) "Syncing…" else "Sync Library")
+                    Text(stringResource(if (syncProgress != null) Res.string.accounts_syncing else Res.string.accounts_sync_library))
                 }
                 OutlinedButton(
                     onClick = onDisconnectClick,
@@ -468,7 +501,7 @@ private fun ServerActionButtons(
                 ) {
                     Icon(painter = painterResource(Res.drawable.ic_automirrored_rounded_logout), contentDescription = null, modifier = Modifier.size(16.dp))
                     Spacer(modifier = Modifier.width(6.dp))
-                    Text("Disconnect")
+                    Text(stringResource(Res.string.accounts_disconnect))
                 }
             }
         } else {
@@ -478,7 +511,7 @@ private fun ServerActionButtons(
             ) {
                 Icon(painter = painterResource(Res.drawable.ic_automirrored_rounded_logout), contentDescription = null, modifier = Modifier.size(16.dp))
                 Spacer(modifier = Modifier.width(6.dp))
-                Text("Disconnect")
+                Text(stringResource(Res.string.accounts_disconnect))
             }
             Spacer(modifier = Modifier.width(8.dp))
             Button(
@@ -492,7 +525,7 @@ private fun ServerActionButtons(
                     Icon(painter = painterResource(Res.drawable.ic_rounded_sync), contentDescription = null, modifier = Modifier.size(16.dp))
                 }
                 Spacer(modifier = Modifier.width(6.dp))
-                Text(if (syncProgress != null) "Syncing…" else "Sync Library")
+                Text(stringResource(if (syncProgress != null) Res.string.accounts_syncing else Res.string.accounts_sync_library))
             }
         }
     } else {
@@ -501,7 +534,7 @@ private fun ServerActionButtons(
             shape = RoundedCornerShape(12.dp),
             modifier = if (isVertical) Modifier.fillMaxWidth() else Modifier
         ) {
-            Text("Connect Server")
+            Text(stringResource(Res.string.accounts_connect_server))
         }
     }
 }
@@ -694,26 +727,26 @@ private fun ListenBrainzCard(
                     Spacer(modifier = Modifier.height(14.dp))
 
                     ScrobbleToggleRow(
-                        title = "Enable Scrobbling",
-                        subtitle = "Submit playback sessions to your ListenBrainz account",
+                        title = stringResource(Res.string.accounts_enable_scrobbling),
+                        subtitle = stringResource(Res.string.accounts_enable_scrobbling_desc),
                         checked = enabled,
                         onCheckedChange = onToggleEnabled
                     )
                     ScrobbleToggleRow(
-                        title = "Scrobble local files",
-                        subtitle = "Record listens from your local music collection",
+                        title = stringResource(Res.string.accounts_scrobble_local),
+                        subtitle = stringResource(Res.string.accounts_scrobble_local_desc),
                         checked = scrobbleLocal,
                         onCheckedChange = onToggleLocal
                     )
                     ScrobbleToggleRow(
-                        title = "Scrobble Subsonic streaming",
-                        subtitle = "Record listens streamed from Navidrome/Subsonic",
+                        title = stringResource(Res.string.accounts_scrobble_subsonic),
+                        subtitle = stringResource(Res.string.accounts_scrobble_subsonic_desc),
                         checked = scrobbleNavidrome,
                         onCheckedChange = onToggleNavidrome
                     )
                     ScrobbleToggleRow(
-                        title = "Scrobble Jellyfin streaming",
-                        subtitle = "Record listens streamed from Jellyfin",
+                        title = stringResource(Res.string.accounts_scrobble_jellyfin),
+                        subtitle = stringResource(Res.string.accounts_scrobble_jellyfin_desc),
                         checked = scrobbleJellyfin,
                         onCheckedChange = onToggleJellyfin
                     )
@@ -752,7 +785,7 @@ private fun ListenBrainzActionButtons(
                 ) {
                     Icon(painter = painterResource(Res.drawable.ic_rounded_refresh), contentDescription = null, modifier = Modifier.size(16.dp))
                     Spacer(modifier = Modifier.width(6.dp))
-                    Text(if (pendingCount > 0) "Flush Queue ($pendingCount)" else "Flush Queue")
+                    Text(if (pendingCount > 0) stringResource(Res.string.accounts_flush_queue_count, pendingCount) else stringResource(Res.string.accounts_flush_queue))
                 }
                 OutlinedButton(
                     onClick = onDisconnectClick,
@@ -761,7 +794,7 @@ private fun ListenBrainzActionButtons(
                 ) {
                     Icon(painter = painterResource(Res.drawable.ic_automirrored_rounded_logout), contentDescription = null, modifier = Modifier.size(16.dp))
                     Spacer(modifier = Modifier.width(6.dp))
-                    Text("Disconnect")
+                    Text(stringResource(Res.string.accounts_disconnect))
                 }
             }
         } else {
@@ -771,7 +804,7 @@ private fun ListenBrainzActionButtons(
             ) {
                 Icon(painter = painterResource(Res.drawable.ic_automirrored_rounded_logout), contentDescription = null, modifier = Modifier.size(16.dp))
                 Spacer(modifier = Modifier.width(6.dp))
-                Text("Disconnect")
+                Text(stringResource(Res.string.accounts_disconnect))
             }
             Spacer(modifier = Modifier.width(8.dp))
             FilledTonalButton(
@@ -780,7 +813,7 @@ private fun ListenBrainzActionButtons(
             ) {
                 Icon(painter = painterResource(Res.drawable.ic_rounded_refresh), contentDescription = null, modifier = Modifier.size(16.dp))
                 Spacer(modifier = Modifier.width(6.dp))
-                Text(if (pendingCount > 0) "Flush Queue ($pendingCount)" else "Flush Queue")
+                Text(if (pendingCount > 0) stringResource(Res.string.accounts_flush_queue_count, pendingCount) else stringResource(Res.string.accounts_flush_queue))
             }
         }
     } else {
@@ -789,7 +822,7 @@ private fun ListenBrainzActionButtons(
             shape = RoundedCornerShape(12.dp),
             modifier = if (isVertical) Modifier.fillMaxWidth() else Modifier
         ) {
-            Text("Connect ListenBrainz")
+            Text(stringResource(Res.string.accounts_connect_listenbrainz))
         }
     }
 }
@@ -888,26 +921,26 @@ private fun NavidromeLoginDialog(
                 OutlinedTextField(
                     value = serverUrl,
                     onValueChange = { serverUrl = it; errorMessage = null },
-                    label = { Text("Server URL") },
+                    label = { Text(stringResource(Res.string.accounts_server_url)) },
                     placeholder = { Text("http://192.168.1.100:4533") },
-                    supportingText = { Text("Use the full server URL, including http:// or https://") },
+                    supportingText = { Text(stringResource(Res.string.accounts_subsonic_url_help)) },
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth().trackInputFocus()
                 )
                 OutlinedTextField(
                     value = username,
                     onValueChange = { username = it; errorMessage = null },
-                    label = { Text("Username") },
+                    label = { Text(stringResource(Res.string.accounts_username)) },
                     placeholder = { Text("admin") },
-                    supportingText = { Text("Your Subsonic or Navidrome account name") },
+                    supportingText = { Text(stringResource(Res.string.accounts_subsonic_username_help)) },
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth().trackInputFocus()
                 )
                 OutlinedTextField(
                     value = password,
                     onValueChange = { password = it; errorMessage = null },
-                    label = { Text("Password") },
-                    supportingText = { Text("App password also works if supported by your server") },
+                    label = { Text(stringResource(Res.string.accounts_password)) },
+                    supportingText = { Text(stringResource(Res.string.accounts_subsonic_password_help)) },
                     visualTransformation = PasswordVisualTransformation(),
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth().trackInputFocus()
@@ -945,13 +978,13 @@ private fun NavidromeLoginDialog(
                 if (isLoading) {
                     ExpressiveCircularProgressIndicator(modifier = Modifier.size(18.dp), strokeWidth = 2.dp)
                 } else {
-                    Text("Connect")
+                    Text(stringResource(Res.string.accounts_connect))
                 }
             }
         },
         dismissButton = {
             TextButton(onClick = onDismiss, enabled = !isLoading) {
-                Text("Cancel")
+                Text(stringResource(Res.string.common_cancel))
             }
         }
     )
@@ -1000,26 +1033,26 @@ private fun JellyfinLoginDialog(
                 OutlinedTextField(
                     value = serverUrl,
                     onValueChange = { serverUrl = it; errorMessage = null },
-                    label = { Text("Server URL") },
+                    label = { Text(stringResource(Res.string.accounts_server_url)) },
                     placeholder = { Text("http://192.168.1.100:8096") },
-                    supportingText = { Text("Full URL including port. Local and remote addresses supported") },
+                    supportingText = { Text(stringResource(Res.string.accounts_jellyfin_url_help)) },
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth().trackInputFocus()
                 )
                 OutlinedTextField(
                     value = username,
                     onValueChange = { username = it; errorMessage = null },
-                    label = { Text("Username") },
+                    label = { Text(stringResource(Res.string.accounts_username)) },
                     placeholder = { Text("admin") },
-                    supportingText = { Text("Your Jellyfin account username") },
+                    supportingText = { Text(stringResource(Res.string.accounts_jellyfin_username_help)) },
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth().trackInputFocus()
                 )
                 OutlinedTextField(
                     value = password,
                     onValueChange = { password = it; errorMessage = null },
-                    label = { Text("Password") },
-                    supportingText = { Text("Your Jellyfin account password") },
+                    label = { Text(stringResource(Res.string.accounts_password)) },
+                    supportingText = { Text(stringResource(Res.string.accounts_jellyfin_password_help)) },
                     visualTransformation = PasswordVisualTransformation(),
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth().trackInputFocus()
@@ -1057,13 +1090,13 @@ private fun JellyfinLoginDialog(
                 if (isLoading) {
                     ExpressiveCircularProgressIndicator(modifier = Modifier.size(18.dp), strokeWidth = 2.dp)
                 } else {
-                    Text("Connect")
+                    Text(stringResource(Res.string.accounts_connect))
                 }
             }
         },
         dismissButton = {
             TextButton(onClick = onDismiss, enabled = !isLoading) {
-                Text("Cancel")
+                Text(stringResource(Res.string.common_cancel))
             }
         }
     )
@@ -1111,17 +1144,17 @@ private fun ListenBrainzLoginDialog(
                 OutlinedTextField(
                     value = token,
                     onValueChange = { token = it; errorMessage = null },
-                    label = { Text("User Token") },
-                    placeholder = { Text("Your user token from listenbrainz.org") },
+                    label = { Text(stringResource(Res.string.accounts_user_token)) },
+                    placeholder = { Text(stringResource(Res.string.accounts_user_token_hint)) },
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth().trackInputFocus()
                 )
                 OutlinedTextField(
                     value = serverUrl,
                     onValueChange = { serverUrl = it; errorMessage = null },
-                    label = { Text("Server URL (optional)") },
+                    label = { Text(stringResource(Res.string.accounts_server_url_optional)) },
                     placeholder = { Text("https://api.listenbrainz.org/") },
-                    supportingText = { Text("Leave empty for listenbrainz.org. Works with Maloja or custom servers.") },
+                    supportingText = { Text(stringResource(Res.string.accounts_listenbrainz_url_help)) },
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth().trackInputFocus()
                 )
@@ -1158,13 +1191,13 @@ private fun ListenBrainzLoginDialog(
                 if (isLoading) {
                     ExpressiveCircularProgressIndicator(modifier = Modifier.size(18.dp), strokeWidth = 2.dp)
                 } else {
-                    Text("Connect")
+                    Text(stringResource(Res.string.accounts_connect))
                 }
             }
         },
         dismissButton = {
             TextButton(onClick = onDismiss, enabled = !isLoading) {
-                Text("Cancel")
+                Text(stringResource(Res.string.common_cancel))
             }
         }
     )

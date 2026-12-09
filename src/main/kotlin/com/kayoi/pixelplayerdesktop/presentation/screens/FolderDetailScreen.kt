@@ -1,5 +1,13 @@
 package com.kayoi.pixelplayerdesktop.presentation.screens
 
+import com.kayoi.pixelplayerdesktop.generated.resources.common_song_one
+import com.kayoi.pixelplayerdesktop.generated.resources.common_songs_count
+import com.kayoi.pixelplayerdesktop.generated.resources.common_play
+import com.kayoi.pixelplayerdesktop.generated.resources.common_shuffle
+import com.kayoi.pixelplayerdesktop.generated.resources.common_edit_tags
+
+import org.jetbrains.compose.resources.stringResource
+
 import com.kayoi.pixelplayerdesktop.generated.resources.Res
 import com.kayoi.pixelplayerdesktop.generated.resources.ic_rounded_auto_fix_high
 import com.kayoi.pixelplayerdesktop.generated.resources.ic_rounded_folder
@@ -168,7 +176,7 @@ fun FolderDetailScreen(
 
                         Spacer(modifier = Modifier.height(6.dp))
 
-                        val countText = if (folderSongs.size == 1) "1 song" else "${folderSongs.size} songs"
+                        val countText = if (folderSongs.size == 1) stringResource(Res.string.common_song_one) else stringResource(Res.string.common_songs_count, folderSongs.size)
                         Text(
                             text = "$countText • ${formatTotalDuration(folderSongs)}",
                             style = MaterialTheme.typography.bodySmall,
@@ -203,7 +211,7 @@ fun FolderDetailScreen(
                                 modifier = Modifier.size(20.dp)
                             )
                             Spacer(modifier = Modifier.width(8.dp))
-                            Text("Play", fontWeight = FontWeight.Bold)
+                            Text(stringResource(Res.string.common_play), fontWeight = FontWeight.Bold)
                         }
 
                         FilledTonalButton(
@@ -222,7 +230,7 @@ fun FolderDetailScreen(
                                 modifier = Modifier.size(18.dp)
                             )
                             Spacer(modifier = Modifier.width(8.dp))
-                            Text("Shuffle", fontWeight = FontWeight.SemiBold)
+                            Text(stringResource(Res.string.common_shuffle), fontWeight = FontWeight.SemiBold)
                         }
 
                         if (onBatchEditMetadata != null && folderSongs.isNotEmpty()) {
@@ -237,7 +245,7 @@ fun FolderDetailScreen(
                                     modifier = Modifier.size(18.dp)
                                 )
                                 Spacer(modifier = Modifier.width(8.dp))
-                                Text("Edit Tags", fontWeight = FontWeight.SemiBold)
+                                Text(stringResource(Res.string.common_edit_tags), fontWeight = FontWeight.SemiBold)
                             }
                         }
                     }
@@ -284,7 +292,7 @@ fun FolderDetailScreen(
                                 maxLines = 1,
                                 overflow = TextOverflow.Ellipsis
                             )
-                            val countText = if (folderSongs.size == 1) "1 song" else "${folderSongs.size} songs"
+                            val countText = if (folderSongs.size == 1) stringResource(Res.string.common_song_one) else stringResource(Res.string.common_songs_count, folderSongs.size)
                             Text(
                                 text = "$countText • ${formatTotalDuration(folderSongs)}",
                                 style = MaterialTheme.typography.bodySmall,
@@ -311,7 +319,7 @@ fun FolderDetailScreen(
                         ) {
                             Icon(painterResource(Res.drawable.ic_rounded_play_arrow), contentDescription = null, modifier = Modifier.size(18.dp))
                             Spacer(modifier = Modifier.width(6.dp))
-                            Text("Play", fontWeight = FontWeight.Bold)
+                            Text(stringResource(Res.string.common_play), fontWeight = FontWeight.Bold)
                         }
 
                         FilledTonalButton(
@@ -326,7 +334,7 @@ fun FolderDetailScreen(
                         ) {
                             Icon(painterResource(Res.drawable.ic_rounded_shuffle), contentDescription = null, modifier = Modifier.size(16.dp))
                             Spacer(modifier = Modifier.width(6.dp))
-                            Text("Shuffle", fontWeight = FontWeight.SemiBold)
+                            Text(stringResource(Res.string.common_shuffle), fontWeight = FontWeight.SemiBold)
                         }
 
                         if (onBatchEditMetadata != null && folderSongs.isNotEmpty()) {
@@ -337,7 +345,7 @@ fun FolderDetailScreen(
                             ) {
                                 Icon(
                                     painter = painterResource(Res.drawable.ic_rounded_auto_fix_high),
-                                    contentDescription = "Edit Tags",
+                                    contentDescription = stringResource(Res.string.common_edit_tags),
                                     modifier = Modifier.size(18.dp)
                                 )
                             }

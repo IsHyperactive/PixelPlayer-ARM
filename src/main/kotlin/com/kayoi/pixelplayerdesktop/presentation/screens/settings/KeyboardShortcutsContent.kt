@@ -1,5 +1,29 @@
 package com.kayoi.pixelplayerdesktop.presentation.screens.settings
 
+import com.kayoi.pixelplayerdesktop.generated.resources.Res
+import com.kayoi.pixelplayerdesktop.generated.resources.keyboard_play_pause
+import com.kayoi.pixelplayerdesktop.generated.resources.keyboard_next
+import com.kayoi.pixelplayerdesktop.generated.resources.keyboard_previous
+import com.kayoi.pixelplayerdesktop.generated.resources.keyboard_seek_forward
+import com.kayoi.pixelplayerdesktop.generated.resources.keyboard_seek_back
+import com.kayoi.pixelplayerdesktop.generated.resources.keyboard_shuffle
+import com.kayoi.pixelplayerdesktop.generated.resources.keyboard_repeat
+import com.kayoi.pixelplayerdesktop.generated.resources.keyboard_favorite
+import com.kayoi.pixelplayerdesktop.generated.resources.keyboard_volume_up
+import com.kayoi.pixelplayerdesktop.generated.resources.keyboard_volume_down
+import com.kayoi.pixelplayerdesktop.generated.resources.keyboard_mute
+import com.kayoi.pixelplayerdesktop.generated.resources.keyboard_search
+import com.kayoi.pixelplayerdesktop.generated.resources.keyboard_queue
+import com.kayoi.pixelplayerdesktop.generated.resources.keyboard_fullscreen
+import com.kayoi.pixelplayerdesktop.generated.resources.keyboard_back
+import com.kayoi.pixelplayerdesktop.generated.resources.keyboard_forward
+import com.kayoi.pixelplayerdesktop.generated.resources.keyboard_mini
+import com.kayoi.pixelplayerdesktop.generated.resources.keyboard_cheatsheet
+import com.kayoi.pixelplayerdesktop.generated.resources.keyboard_zoom_in
+import com.kayoi.pixelplayerdesktop.generated.resources.keyboard_zoom_out
+
+import org.jetbrains.compose.resources.stringResource
+
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -36,47 +60,48 @@ data class ShortcutCategory(
 private val isMacOs = System.getProperty("os.name")?.lowercase()?.contains("mac") == true
 private val modKey = if (isMacOs) "⌘" else "Ctrl"
 
-val defaultShortcutCategories = listOf(
+@Composable
+fun defaultShortcutCategories(): List<ShortcutCategory> = listOf(
     ShortcutCategory(
         categoryName = "Playback Controls",
         items = listOf(
             ShortcutItem(
-                title = "Play / Pause",
+                title = stringResource(Res.string.keyboard_play_pause),
                 description = "Toggle audio playback when not in a text field",
                 keyCombos = listOf(listOf("Space"))
             ),
             ShortcutItem(
-                title = "Next Track",
+                title = stringResource(Res.string.keyboard_next),
                 description = "Skip to the next song in the active queue",
                 keyCombos = listOf(listOf(modKey, "→"))
             ),
             ShortcutItem(
-                title = "Previous Track",
+                title = stringResource(Res.string.keyboard_previous),
                 description = "Return to previous track or start of current song",
                 keyCombos = listOf(listOf(modKey, "←"))
             ),
             ShortcutItem(
-                title = "Seek Forward",
+                title = stringResource(Res.string.keyboard_seek_forward),
                 description = "Fast forward by 5 seconds",
                 keyCombos = listOf(listOf("→"))
             ),
             ShortcutItem(
-                title = "Seek Backward",
+                title = stringResource(Res.string.keyboard_seek_back),
                 description = "Rewind by 5 seconds",
                 keyCombos = listOf(listOf("←"))
             ),
             ShortcutItem(
-                title = "Toggle Shuffle",
+                title = stringResource(Res.string.keyboard_shuffle),
                 description = "Randomize queue playback order",
                 keyCombos = listOf(listOf(modKey, "S"))
             ),
             ShortcutItem(
-                title = "Cycle Repeat Mode",
+                title = stringResource(Res.string.keyboard_repeat),
                 description = "Cycle between Repeat Off, Repeat All, and Repeat One",
                 keyCombos = listOf(listOf(modKey, "R"))
             ),
             ShortcutItem(
-                title = "Favorite Song",
+                title = stringResource(Res.string.keyboard_favorite),
                 description = "Add or remove current song from Favorites",
                 keyCombos = listOf(listOf("L"))
             )
@@ -86,17 +111,17 @@ val defaultShortcutCategories = listOf(
         categoryName = "Volume & Audio",
         items = listOf(
             ShortcutItem(
-                title = "Volume Up",
+                title = stringResource(Res.string.keyboard_volume_up),
                 description = "Increase playback volume by 5%",
                 keyCombos = listOf(listOf(modKey, "↑"))
             ),
             ShortcutItem(
-                title = "Volume Down",
+                title = stringResource(Res.string.keyboard_volume_down),
                 description = "Decrease playback volume by 5%",
                 keyCombos = listOf(listOf(modKey, "↓"))
             ),
             ShortcutItem(
-                title = "Mute / Unmute",
+                title = stringResource(Res.string.keyboard_mute),
                 description = "Toggle mute state for current audio output",
                 keyCombos = listOf(listOf("M"))
             )
@@ -106,47 +131,47 @@ val defaultShortcutCategories = listOf(
         categoryName = "Navigation & Interface",
         items = listOf(
             ShortcutItem(
-                title = "Search Library",
+                title = stringResource(Res.string.keyboard_search),
                 description = "Quickly focus the search bar from anywhere",
                 keyCombos = listOf(listOf(modKey, "K"))
             ),
             ShortcutItem(
-                title = "Toggle Queue Panel",
+                title = stringResource(Res.string.keyboard_queue),
                 description = "Open or collapse the right-side play queue drawer",
                 keyCombos = listOf(listOf(modKey, "Q"), listOf("Alt", "Q"))
             ),
             ShortcutItem(
-                title = "Toggle Fullscreen",
+                title = stringResource(Res.string.keyboard_fullscreen),
                 description = "Switch between maximized and fullscreen mode",
                 keyCombos = listOf(listOf("F11"))
             ),
             ShortcutItem(
-                title = "Navigate Back",
+                title = stringResource(Res.string.keyboard_back),
                 description = "Go back to previous screen or exit modal overlay",
                 keyCombos = listOf(listOf("Alt", "←"), listOf("Esc"))
             ),
             ShortcutItem(
-                title = "Navigate Forward",
+                title = stringResource(Res.string.keyboard_forward),
                 description = "Go forward in the navigation history",
                 keyCombos = listOf(listOf("Alt", "→"))
             ),
             ShortcutItem(
-                title = "Toggle Mini Player",
+                title = stringResource(Res.string.keyboard_mini),
                 description = "Switch between full player and compact floating mini player",
                 keyCombos = listOf(listOf(modKey, "Shift", "M"))
             ),
             ShortcutItem(
-                title = "Keyboard Shortcuts Cheatsheet",
+                title = stringResource(Res.string.keyboard_cheatsheet),
                 description = "Show the quick reference dialog anywhere",
                 keyCombos = listOf(listOf(modKey, "/"), listOf("F1"))
             ),
             ShortcutItem(
-                title = "Zoom In",
+                title = stringResource(Res.string.keyboard_zoom_in),
                 description = "Increase application interface scale",
                 keyCombos = listOf(listOf(modKey, "+"))
             ),
             ShortcutItem(
-                title = "Zoom Out",
+                title = stringResource(Res.string.keyboard_zoom_out),
                 description = "Decrease application interface scale",
                 keyCombos = listOf(listOf(modKey, "-"))
             ),
@@ -303,13 +328,14 @@ fun ShortcutGroup(
 @Composable
 fun KeyboardShortcutsContent(
     modifier: Modifier = Modifier,
-    categories: List<ShortcutCategory> = defaultShortcutCategories
+    categories: List<ShortcutCategory>? = null
 ) {
+    val resolvedCategories = categories ?: defaultShortcutCategories()
     Column(
         modifier = modifier.fillMaxWidth(),
         verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
-        categories.forEach { category ->
+        resolvedCategories.forEach { category ->
             ShortcutGroup(category = category)
         }
     }

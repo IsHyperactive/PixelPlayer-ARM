@@ -1,5 +1,30 @@
 package com.kayoi.pixelplayerdesktop.presentation.screens.settings
 
+import com.kayoi.pixelplayerdesktop.generated.resources.common_unknown
+import com.kayoi.pixelplayerdesktop.generated.resources.backup_created_date
+import com.kayoi.pixelplayerdesktop.generated.resources.backup_app_version
+import com.kayoi.pixelplayerdesktop.generated.resources.backup_source_device
+import com.kayoi.pixelplayerdesktop.generated.resources.backup_available_modules
+import com.kayoi.pixelplayerdesktop.generated.resources.backup_restore_selected
+import com.kayoi.pixelplayerdesktop.generated.resources.backup_create
+import com.kayoi.pixelplayerdesktop.generated.resources.backup_sections
+import com.kayoi.pixelplayerdesktop.generated.resources.backup_passphrase
+import com.kayoi.pixelplayerdesktop.generated.resources.backup_password_hint
+import com.kayoi.pixelplayerdesktop.generated.resources.backup_export
+import com.kayoi.pixelplayerdesktop.generated.resources.backup_restore
+import com.kayoi.pixelplayerdesktop.generated.resources.backup_select_file
+import com.kayoi.pixelplayerdesktop.generated.resources.backup_processing
+import com.kayoi.pixelplayerdesktop.generated.resources.backup_ok
+import com.kayoi.pixelplayerdesktop.generated.resources.backup_confirm
+import com.kayoi.pixelplayerdesktop.generated.resources.backup_cancel
+import com.kayoi.pixelplayerdesktop.generated.resources.backup_encrypted
+import com.kayoi.pixelplayerdesktop.generated.resources.backup_encrypted_desc
+import com.kayoi.pixelplayerdesktop.generated.resources.backup_passphrase_label
+import com.kayoi.pixelplayerdesktop.generated.resources.backup_unlock
+import com.kayoi.pixelplayerdesktop.generated.resources.backup_inspection
+
+import org.jetbrains.compose.resources.stringResource
+
 import com.kayoi.pixelplayerdesktop.generated.resources.ic_artist
 import com.kayoi.pixelplayerdesktop.generated.resources.ic_lyrics
 import com.kayoi.pixelplayerdesktop.generated.resources.Res
@@ -91,7 +116,7 @@ fun BackupRestoreContent(
     ) {
         BackupInfoNoticeCard()
 
-        SettingsSubsection(title = "CREATE BACKUP") {
+        SettingsSubsection(title = stringResource(Res.string.backup_create)) {
             val summaryText = when {
                 exportSections.isEmpty() -> "No sections selected"
                 exportSections.size == BackupSection.defaultSelection.size -> "All default sections selected (${exportSections.size})"
@@ -99,7 +124,7 @@ fun BackupRestoreContent(
             }
 
             ExpressiveSettingsRow(
-                title = "Backup Sections",
+                title = stringResource(Res.string.backup_sections),
                 subtitle = summaryText,
                 leadingIcon = {
                     Icon(painterResource(Res.drawable.ic_outlined_file_upload), null, tint = colors.secondary, modifier = Modifier.size(22.dp))
@@ -161,8 +186,8 @@ fun BackupRestoreContent(
                         OutlinedTextField(
                             value = exportPassword,
                             onValueChange = { exportPassword = it },
-                            label = { Text("Backup Passphrase") },
-                            placeholder = { Text("Enter a secure password") },
+                            label = { Text(stringResource(Res.string.backup_passphrase)) },
+                            placeholder = { Text(stringResource(Res.string.backup_password_hint)) },
                             visualTransformation = PasswordVisualTransformation(),
                             singleLine = true,
                             modifier = Modifier.fillMaxWidth().padding(top = 4.dp)
@@ -220,14 +245,14 @@ fun BackupRestoreContent(
                                 tint = if (canExport) colors.onPrimary else colors.onSurfaceVariant.copy(alpha = 0.38f)
                             )
                             Spacer(Modifier.width(8.dp))
-                            Text("Export .pxpl File")
+                            Text(stringResource(Res.string.backup_export))
                         }
                     }
                 }
             }
         }
 
-        SettingsSubsection(title = "RESTORE BACKUP") {
+        SettingsSubsection(title = stringResource(Res.string.backup_restore)) {
 
             val onSelectBackupFile = {
                 DirectoryPicker.chooseBackupFile { selectedFile ->
@@ -317,7 +342,7 @@ fun BackupRestoreContent(
                                     tint = if (!isProcessing) colors.onPrimary else colors.onSurfaceVariant.copy(alpha = 0.38f)
                                 )
                                 Spacer(Modifier.width(8.dp))
-                                Text("Select .pxpl File")
+                                Text(stringResource(Res.string.backup_select_file))
                             }
                         }
                     } else {
@@ -374,7 +399,7 @@ fun BackupRestoreContent(
                                     tint = if (!isProcessing) colors.onPrimary else colors.onSurfaceVariant.copy(alpha = 0.38f)
                                 )
                                 Spacer(Modifier.width(8.dp))
-                                Text("Select .pxpl File")
+                                Text(stringResource(Res.string.backup_select_file))
                             }
                         }
                     }
@@ -456,7 +481,7 @@ fun BackupRestoreContent(
     if (isProcessing && progressUpdate != null) {
         AlertDialog(
             onDismissRequest = {},
-            title = { Text(progressUpdate?.title ?: "Processing...") },
+            title = { Text(progressUpdate?.title ?: stringResource(Res.string.backup_processing)) },
             text = {
                 Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                     Text(
@@ -492,7 +517,7 @@ fun BackupRestoreContent(
             text = { Text(message) },
             confirmButton = {
                 TextButton(onClick = { statusMessage = null }) {
-                    Text("OK")
+                    Text(stringResource(Res.string.backup_ok))
                 }
             }
         )
@@ -710,12 +735,12 @@ private fun BackupSectionSelectionDialog(
                 onClick = { onConfirm(currentSelection) },
                 enabled = currentSelection.isNotEmpty()
             ) {
-                Text("Confirm")
+                Text(stringResource(Res.string.backup_confirm))
             }
         },
         dismissButton = {
             TextButton(onClick = onDismiss) {
-                Text("Cancel")
+                Text(stringResource(Res.string.backup_cancel))
             }
         }
     )
@@ -730,14 +755,14 @@ private fun PasswordPromptDialog(
 
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("Encrypted Backup") },
+        title = { Text(stringResource(Res.string.backup_encrypted)) },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                Text("This backup is protected with a password. Please enter the passphrase to inspect and restore it.")
+                Text(stringResource(Res.string.backup_encrypted_desc))
                 OutlinedTextField(
                     value = password,
                     onValueChange = { password = it },
-                    label = { Text("Passphrase") },
+                    label = { Text(stringResource(Res.string.backup_passphrase_label)) },
                     visualTransformation = PasswordVisualTransformation(),
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth()
@@ -749,12 +774,12 @@ private fun PasswordPromptDialog(
                 onClick = { onConfirm(password) },
                 enabled = password.isNotBlank()
             ) {
-                Text("Unlock")
+                Text(stringResource(Res.string.backup_unlock))
             }
         },
         dismissButton = {
             TextButton(onClick = onDismiss) {
-                Text("Cancel")
+                Text(stringResource(Res.string.backup_cancel))
             }
         }
     )
@@ -773,7 +798,7 @@ private fun RestorePlanDialog(
 
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("Restore Inspection") },
+        title = { Text(stringResource(Res.string.backup_inspection)) },
         text = {
             Column(
                 modifier = Modifier.fillMaxWidth(),
@@ -785,15 +810,15 @@ private fun RestorePlanDialog(
                     modifier = Modifier.fillMaxWidth()
                 ) {
                     Column(modifier = Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                        Text("Created: $formattedDate", style = MaterialTheme.typography.bodySmall)
-                        Text("App Version: ${plan.manifest.appVersion.ifBlank { "Unknown" }} (Schema v${plan.manifest.schemaVersion})", style = MaterialTheme.typography.bodySmall)
+                        Text(stringResource(Res.string.backup_created_date, formattedDate), style = MaterialTheme.typography.bodySmall)
+                        Text(stringResource(Res.string.backup_app_version, plan.manifest.appVersion.ifBlank { stringResource(Res.string.common_unknown) }, plan.manifest.schemaVersion), style = MaterialTheme.typography.bodySmall)
                         if (plan.manifest.deviceInfo.manufacturer.isNotBlank()) {
-                            Text("Source Device: ${plan.manifest.deviceInfo.manufacturer} ${plan.manifest.deviceInfo.model}", style = MaterialTheme.typography.bodySmall)
+                            Text(stringResource(Res.string.backup_source_device, plan.manifest.deviceInfo.manufacturer, plan.manifest.deviceInfo.model), style = MaterialTheme.typography.bodySmall)
                         }
                     }
                 }
 
-                Text("Available Modules to Restore:", fontWeight = FontWeight.Bold)
+                Text(stringResource(Res.string.backup_available_modules), fontWeight = FontWeight.Bold)
 
                 LazyColumn(
                     modifier = Modifier.fillMaxWidth().heightIn(max = 320.dp),
@@ -827,12 +852,12 @@ private fun RestorePlanDialog(
                 onClick = { onConfirm(plan.copy(selectedModules = selectedModules)) },
                 enabled = selectedModules.isNotEmpty()
             ) {
-                Text("Restore Selected")
+                Text(stringResource(Res.string.backup_restore_selected))
             }
         },
         dismissButton = {
             TextButton(onClick = onDismiss) {
-                Text("Cancel")
+                Text(stringResource(Res.string.backup_cancel))
             }
         }
     )

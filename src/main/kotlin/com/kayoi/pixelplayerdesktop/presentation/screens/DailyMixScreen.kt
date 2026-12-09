@@ -1,5 +1,12 @@
 package com.kayoi.pixelplayerdesktop.presentation.screens
 
+import com.kayoi.pixelplayerdesktop.generated.resources.common_play
+import com.kayoi.pixelplayerdesktop.generated.resources.common_shuffle
+import com.kayoi.pixelplayerdesktop.generated.resources.daily_song_one
+import com.kayoi.pixelplayerdesktop.generated.resources.daily_songs
+
+import org.jetbrains.compose.resources.stringResource
+
 import com.kayoi.pixelplayerdesktop.generated.resources.Res
 import com.kayoi.pixelplayerdesktop.generated.resources.ic_rounded_music_note
 import com.kayoi.pixelplayerdesktop.generated.resources.ic_rounded_play_arrow
@@ -185,7 +192,7 @@ fun DailyMixScreen(
                         ) {
                             Icon(
                                 painter = painterResource(Res.drawable.ic_rounded_play_arrow),
-                                contentDescription = "Play",
+                                contentDescription = stringResource(Res.string.common_play),
                                 modifier = Modifier.size(if (isVeryCompact) 20.dp else 24.dp)
                             )
                             Spacer(Modifier.width(if (isVeryCompact) 4.dp else 8.dp))
@@ -215,7 +222,7 @@ fun DailyMixScreen(
                         ) {
                             Icon(
                                 painter = painterResource(Res.drawable.ic_rounded_shuffle),
-                                contentDescription = "Shuffle",
+                                contentDescription = stringResource(Res.string.common_shuffle),
                                 modifier = Modifier.size(if (isVeryCompact) 18.dp else 22.dp)
                             )
                             Spacer(Modifier.width(if (isVeryCompact) 4.dp else 8.dp))
@@ -410,7 +417,7 @@ private fun ExpressiveDailyMixHeader(
                     color = MaterialTheme.colorScheme.onSurface
                 )
                 Spacer(Modifier.height(4.dp))
-                val songCountText = if (songs.size == 1) "1 song" else "${songs.size} songs"
+                val songCountText = if (songs.size == 1) stringResource(Res.string.daily_song_one) else stringResource(Res.string.daily_songs, songs.size)
                 val durationText = formatTotalDuration(songs)
                 Text(
                     text = "$songCountText • $durationText",

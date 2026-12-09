@@ -1,5 +1,21 @@
 package com.kayoi.pixelplayerdesktop.presentation.screens
 
+import com.kayoi.pixelplayerdesktop.generated.resources.common_player_collapse
+import com.kayoi.pixelplayerdesktop.generated.resources.common_equalizer
+import com.kayoi.pixelplayerdesktop.generated.resources.common_audio_output
+import com.kayoi.pixelplayerdesktop.generated.resources.common_playback_speed
+import com.kayoi.pixelplayerdesktop.generated.resources.common_sleep_timer
+import com.kayoi.pixelplayerdesktop.generated.resources.common_unknown_album
+import com.kayoi.pixelplayerdesktop.generated.resources.common_search_lyrics
+import com.kayoi.pixelplayerdesktop.generated.resources.common_search_lyrics_title
+import com.kayoi.pixelplayerdesktop.generated.resources.common_lyrics_options
+import com.kayoi.pixelplayerdesktop.generated.resources.common_reset_lyrics_title
+import com.kayoi.pixelplayerdesktop.generated.resources.common_reset_lyrics_body
+import com.kayoi.pixelplayerdesktop.generated.resources.common_reset
+import com.kayoi.pixelplayerdesktop.generated.resources.common_cancel
+
+import org.jetbrains.compose.resources.stringResource
+
 import com.kayoi.pixelplayerdesktop.generated.resources.ic_lyrics
 import com.kayoi.pixelplayerdesktop.generated.resources.Res
 import com.kayoi.pixelplayerdesktop.generated.resources.ic_rounded_graphic_eq
@@ -127,6 +143,7 @@ fun ExpandedPlayerScreen(
 ) {
     val playerInfo by viewModel.playerInfo.collectAsState()
     val currentSong by viewModel.currentSong.collectAsState()
+    val unknownAlbumLabel = stringResource(Res.string.common_unknown_album)
     val queue by viewModel.queue.collectAsState()
     val currentQueueIndex by viewModel.currentQueueIndex.collectAsState()
     val allArtists by viewModel.artists.collectAsState()
@@ -252,7 +269,7 @@ fun ExpandedPlayerScreen(
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     AppTooltip(
-                        text = "Collapse Player (Esc)",
+                        text = stringResource(Res.string.common_player_collapse),
                         alignment = Alignment.BottomCenter,
                         offset = DpOffset(0.dp, 6.dp)
                     ) {
@@ -266,7 +283,7 @@ fun ExpandedPlayerScreen(
                         ) {
                             Icon(
                                 painter = painterResource(Res.drawable.ic_rounded_keyboard_arrow_down),
-                                contentDescription = "Collapse Player (Esc)",
+                                contentDescription = stringResource(Res.string.common_player_collapse),
                                 tint = colors.onSurface,
                                 modifier = Modifier.size(26.dp)
                             )
@@ -289,7 +306,7 @@ fun ExpandedPlayerScreen(
                         val equalizerContentColor = if (equalizerEnabled) colors.onPrimary else colors.onSurface
 
                         AppTooltip(
-                            text = "Equalizer",
+                            text = stringResource(Res.string.common_equalizer),
                             alignment = Alignment.BottomCenter,
                             offset = DpOffset(0.dp, 6.dp)
                         ) {
@@ -309,7 +326,7 @@ fun ExpandedPlayerScreen(
                             ) {
                                 Icon(
                                     painter = painterResource(Res.drawable.ic_rounded_graphic_eq),
-                                    contentDescription = "Equalizer",
+                                    contentDescription = stringResource(Res.string.common_equalizer),
                                     modifier = Modifier.size(20.dp)
                                 )
                             }
@@ -318,7 +335,7 @@ fun ExpandedPlayerScreen(
                         Spacer(modifier = Modifier.width(buttonGap))
 
                         AppTooltip(
-                            text = "Audio Output Device",
+                            text = stringResource(Res.string.common_audio_output),
                             alignment = Alignment.BottomCenter,
                             offset = DpOffset(0.dp, 6.dp)
                         ) {
@@ -338,7 +355,7 @@ fun ExpandedPlayerScreen(
                             ) {
                                 Icon(
                                     painter = painterResource(Res.drawable.ic_rounded_speaker),
-                                    contentDescription = "Audio Output Device",
+                                    contentDescription = stringResource(Res.string.common_audio_output),
                                     modifier = Modifier.size(20.dp)
                                 )
                             }
@@ -350,7 +367,7 @@ fun ExpandedPlayerScreen(
                         val speedContentColor = if (playbackSpeed != 1.0f) colors.onPrimary else colors.onSurface
 
                         AppTooltip(
-                            text = if (playbackSpeed != 1.0f) "Speed: ${playbackSpeed}x" else "Playback Speed",
+                            text = if (playbackSpeed != 1.0f) "Speed: ${playbackSpeed}x" else stringResource(Res.string.common_playback_speed),
                             alignment = Alignment.BottomCenter,
                             offset = DpOffset(0.dp, 6.dp)
                         ) {
@@ -370,7 +387,7 @@ fun ExpandedPlayerScreen(
                             ) {
                                 Icon(
                                     painter = painterResource(Res.drawable.ic_rounded_speed),
-                                    contentDescription = "Playback Speed",
+                                    contentDescription = stringResource(Res.string.common_playback_speed),
                                     modifier = Modifier.size(20.dp)
                                 )
                             }
@@ -382,7 +399,7 @@ fun ExpandedPlayerScreen(
                         val sleepTimerContentColor = if (isSleepTimerActive) colors.onPrimary else colors.onSurface
 
                         AppTooltip(
-                            text = if (isSleepTimerActive) "Sleep Timer: Active" else "Sleep Timer",
+                            text = if (isSleepTimerActive) "Sleep Timer: Active" else stringResource(Res.string.common_sleep_timer),
                             alignment = Alignment.BottomCenter,
                             offset = DpOffset(0.dp, 6.dp)
                         ) {
@@ -411,7 +428,7 @@ fun ExpandedPlayerScreen(
                             ) {
                                 Icon(
                                     painter = painterResource(Res.drawable.ic_rounded_timer),
-                                    contentDescription = "Sleep Timer",
+                                    contentDescription = stringResource(Res.string.common_sleep_timer),
                                     modifier = Modifier.size(20.dp)
                                 )
                             }
@@ -509,7 +526,7 @@ fun ExpandedPlayerScreen(
                                                 val targetAlbum = allAlbums.firstOrNull { it.id == song.albumId || it.title.equals(song.album, ignoreCase = true) }
                                                     ?: Album(
                                                         id = song.albumId,
-                                                        title = song.album.ifBlank { "Unknown Album" },
+                                                        title = song.album.ifBlank { unknownAlbumLabel },
                                                         artist = song.artist,
                                                         albumArtUriString = song.albumArtUriString
                                                     )
@@ -583,14 +600,14 @@ fun ExpandedPlayerScreen(
                                             verticalAlignment = Alignment.CenterVertically,
                                             horizontalArrangement = Arrangement.spacedBy(4.dp)
                                         ) {
-                                            AppTooltip("Search / Change Lyrics") {
+                                            AppTooltip(stringResource(Res.string.common_search_lyrics)) {
                                                 IconButton(
                                                     onClick = { showLyricsSearchDialog = true },
                                                     modifier = Modifier.size(48.dp)
                                                 ) {
                                                     Icon(
                                                         painter = painterResource(Res.drawable.ic_rounded_search),
-                                                        contentDescription = "Search Lyrics",
+                                                        contentDescription = stringResource(Res.string.common_search_lyrics_title),
                                                         tint = colors.onSurfaceVariant,
                                                         modifier = Modifier.size(20.dp)
                                                     )
@@ -598,14 +615,14 @@ fun ExpandedPlayerScreen(
                                             }
 
                                             Box {
-                                                AppTooltip("Lyrics Options") {
+                                                AppTooltip(stringResource(Res.string.common_lyrics_options)) {
                                                     IconButton(
                                                         onClick = { showLyricsMenu = true },
                                                         modifier = Modifier.size(40.dp)
                                                     ) {
                                                         Icon(
                                                             painter = painterResource(Res.drawable.ic_rounded_more_vert),
-                                                            contentDescription = "Lyrics Options",
+                                                            contentDescription = stringResource(Res.string.common_lyrics_options),
                                                             tint = colors.onSurfaceVariant,
                                                             modifier = Modifier.size(20.dp)
                                                         )
@@ -861,8 +878,8 @@ fun ExpandedPlayerScreen(
             TrackDialogInput()
             AlertDialog(
                 onDismissRequest = { showResetConfirmDialog = false },
-                title = { Text("Reset Lyrics?") },
-                text = { Text("This will clear custom or cached lyrics for this song and reload original embedded or local lyrics.") },
+                title = { Text(stringResource(Res.string.common_reset_lyrics_title)) },
+                text = { Text(stringResource(Res.string.common_reset_lyrics_body)) },
                 confirmButton = {
                     TextButton(
                         onClick = {
@@ -871,12 +888,12 @@ fun ExpandedPlayerScreen(
                             lyricsStatusMessage = "Lyrics reset to default"
                         }
                     ) {
-                        Text("Reset", color = colors.error)
+                        Text(stringResource(Res.string.common_reset), color = colors.error)
                     }
                 },
                 dismissButton = {
                     TextButton(onClick = { showResetConfirmDialog = false }) {
-                        Text("Cancel")
+                        Text(stringResource(Res.string.common_cancel))
                     }
                 }
             )

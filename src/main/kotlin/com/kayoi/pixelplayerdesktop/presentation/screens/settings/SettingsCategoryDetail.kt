@@ -1,8 +1,27 @@
 package com.kayoi.pixelplayerdesktop.presentation.screens.settings
 
+import com.kayoi.pixelplayerdesktop.generated.resources.common_cancel
+import com.kayoi.pixelplayerdesktop.generated.resources.common_reset
+import com.kayoi.pixelplayerdesktop.generated.resources.common_close
+import com.kayoi.pixelplayerdesktop.generated.resources.common_clear
+import com.kayoi.pixelplayerdesktop.generated.resources.settings_rebuild_action
+import com.kayoi.pixelplayerdesktop.generated.resources.settings_full_rescan
+import com.kayoi.pixelplayerdesktop.generated.resources.settings_rebuild_database
+import com.kayoi.pixelplayerdesktop.generated.resources.common_clear_all
+import com.kayoi.pixelplayerdesktop.generated.resources.settings_clear_saved_speeds_title
+import com.kayoi.pixelplayerdesktop.generated.resources.settings_clear_saved_speeds_message
 import com.kayoi.pixelplayerdesktop.generated.resources.ic_align_justify_space_even
 import com.kayoi.pixelplayerdesktop.generated.resources.ic_lyrics
 import com.kayoi.pixelplayerdesktop.generated.resources.Res
+import com.kayoi.pixelplayerdesktop.generated.resources.settings_language
+import com.kayoi.pixelplayerdesktop.generated.resources.settings_language_description
+import com.kayoi.pixelplayerdesktop.generated.resources.language_system
+import com.kayoi.pixelplayerdesktop.generated.resources.language_english
+import com.kayoi.pixelplayerdesktop.generated.resources.language_spanish
+import com.kayoi.pixelplayerdesktop.generated.resources.settings_global_theme
+import com.kayoi.pixelplayerdesktop.generated.resources.settings_dark_theme
+import com.kayoi.pixelplayerdesktop.generated.resources.settings_dark_theme_description
+import org.jetbrains.compose.resources.stringResource
 import com.kayoi.pixelplayerdesktop.generated.resources.ic_automirrored_rounded_queue_music
 import com.kayoi.pixelplayerdesktop.generated.resources.ic_automirrored_rounded_volume_down
 import com.kayoi.pixelplayerdesktop.generated.resources.ic_automirrored_rounded_volume_up
@@ -122,7 +141,7 @@ fun SettingsCategoryDetail(
 
         Column(modifier = Modifier.fillMaxSize()) {
             SettingsHeader(
-                title = section.title,
+                title = section.localizedTitle(),
                 horizontalPadding = horizontalPadding
             )
 
@@ -285,12 +304,12 @@ fun SettingsCategoryDetail(
                                         contentColor = colors.onError
                                     )
                                 ) {
-                                    Text("Rebuild")
+                                    Text(stringResource(Res.string.settings_rebuild_action))
                                 }
                             },
                             dismissButton = {
                                 TextButton(onClick = { showRebuildDialog = false }) {
-                                    Text("Cancel")
+                                    Text(stringResource(Res.string.common_cancel))
                                 }
                             }
                         )
@@ -346,7 +365,7 @@ fun SettingsCategoryDetail(
                                             ) {
                                                 Icon(painterResource(Res.drawable.ic_rounded_refresh), contentDescription = null, modifier = Modifier.size(18.dp))
                                                 Spacer(modifier = Modifier.width(8.dp))
-                                                Text("Full Rescan", textAlign = TextAlign.Center)
+                                                Text(stringResource(Res.string.settings_full_rescan), textAlign = TextAlign.Center)
                                             }
 
                                             OutlinedButton(
@@ -361,7 +380,7 @@ fun SettingsCategoryDetail(
                                             ) {
                                                 Icon(painterResource(Res.drawable.ic_outlined_delete_forever), contentDescription = null, modifier = Modifier.size(18.dp))
                                                 Spacer(modifier = Modifier.width(8.dp))
-                                                Text("Rebuild Database", textAlign = TextAlign.Center)
+                                                Text(stringResource(Res.string.settings_rebuild_database), textAlign = TextAlign.Center)
                                             }
                                         }
                                     } else {
@@ -377,7 +396,7 @@ fun SettingsCategoryDetail(
                                             ) {
                                                 Icon(painterResource(Res.drawable.ic_rounded_refresh), contentDescription = null, modifier = Modifier.size(18.dp))
                                                 Spacer(modifier = Modifier.width(8.dp))
-                                                Text("Full Rescan", textAlign = TextAlign.Center)
+                                                Text(stringResource(Res.string.settings_full_rescan), textAlign = TextAlign.Center)
                                             }
 
                                             OutlinedButton(
@@ -392,7 +411,7 @@ fun SettingsCategoryDetail(
                                             ) {
                                                 Icon(painterResource(Res.drawable.ic_outlined_delete_forever), contentDescription = null, modifier = Modifier.size(18.dp))
                                                 Spacer(modifier = Modifier.width(8.dp))
-                                                Text("Rebuild Database", textAlign = TextAlign.Center)
+                                                Text(stringResource(Res.string.settings_rebuild_database), textAlign = TextAlign.Center)
                                             }
                                         }
                                     }
@@ -521,12 +540,12 @@ fun SettingsCategoryDetail(
                                         contentColor = colors.onError
                                     )
                                 ) {
-                                    Text("Reset")
+                                    Text(stringResource(Res.string.common_reset))
                                 }
                             },
                             dismissButton = {
                                 TextButton(onClick = { showResetLyricsDialog = false }) {
-                                    Text("Cancel")
+                                    Text(stringResource(Res.string.common_cancel))
                                 }
                             }
                         )
@@ -631,10 +650,54 @@ fun SettingsCategoryDetail(
 
             SettingsSection.APPEARANCE -> {
                 item {
-                    SettingsSubsection(title = "GLOBAL THEME") {
+                    val appLanguage by viewModel.appLanguage.collectAsState()
+                    SettingsSubsection(title = stringResource(Res.string.settings_language)) {
+                        Text(
+                            text = stringResource(Res.string.settings_language_description),
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = colors.onSurfaceVariant,
+                            modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp)
+                        )
+                        Row(
+                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                            modifier = Modifier.fillMaxWidth().padding(horizontal = 8.dp)
+                        ) {
+                            if (appLanguage == "system") {
+                                FilledTonalButton(onClick = { viewModel.setAppLanguage("system") }) {
+                                    Text(stringResource(Res.string.language_system))
+                                }
+                            } else {
+                                OutlinedButton(onClick = { viewModel.setAppLanguage("system") }) {
+                                    Text(stringResource(Res.string.language_system))
+                                }
+                            }
+                            if (appLanguage == "en") {
+                                FilledTonalButton(onClick = { viewModel.setAppLanguage("en") }) {
+                                    Text(stringResource(Res.string.language_english))
+                                }
+                            } else {
+                                OutlinedButton(onClick = { viewModel.setAppLanguage("en") }) {
+                                    Text(stringResource(Res.string.language_english))
+                                }
+                            }
+                            if (appLanguage == "es-419") {
+                                FilledTonalButton(onClick = { viewModel.setAppLanguage("es-419") }) {
+                                    Text(stringResource(Res.string.language_spanish))
+                                }
+                            } else {
+                                OutlinedButton(onClick = { viewModel.setAppLanguage("es-419") }) {
+                                    Text(stringResource(Res.string.language_spanish))
+                                }
+                            }
+                        }
+                    }
+                }
+
+                item {
+                    SettingsSubsection(title = stringResource(Res.string.settings_global_theme)) {
                         ExpressiveSwitchRow(
-                            title = "Dark Theme",
-                            subtitle = "Switch between Material You Dark and Light theme",
+                            title = stringResource(Res.string.settings_dark_theme),
+                            subtitle = stringResource(Res.string.settings_dark_theme_description),
                             checked = isDarkTheme,
                             onCheckedChange = { onToggleDarkTheme() },
                             leadingIcon = {
@@ -788,7 +851,7 @@ fun SettingsCategoryDetail(
                             },
                             confirmButton = {
                                 TextButton(onClick = { showDefaultTabDialog = false }) {
-                                    Text("Close")
+                                    Text(stringResource(Res.string.common_close))
                                 }
                             }
                         )
@@ -1111,7 +1174,7 @@ fun SettingsCategoryDetail(
                                                     contentColor = colors.onErrorContainer
                                                 )
                                             ) {
-                                                Text("Clear All")
+                                                Text(stringResource(Res.string.common_clear_all))
                                             }
                                         }
                                     }
@@ -1170,7 +1233,7 @@ fun SettingsCategoryDetail(
                                                     contentColor = colors.onErrorContainer
                                                 )
                                             ) {
-                                                Text("Clear All")
+                                                Text(stringResource(Res.string.common_clear_all))
                                             }
                                         }
                                     }
@@ -1181,8 +1244,8 @@ fun SettingsCategoryDetail(
                         if (showClearConfirmDialog) {
                             AlertDialog(
                                 onDismissRequest = { showClearConfirmDialog = false },
-                                title = { Text("Clear All Saved Speeds?") },
-                                text = { Text("This will remove custom playback speeds for all $savedSpeedsCount saved songs and revert them to default.") },
+                                title = { Text(stringResource(Res.string.settings_clear_saved_speeds_title)) },
+                                text = { Text(stringResource(Res.string.settings_clear_saved_speeds_message, savedSpeedsCount)) },
                                 confirmButton = {
                                     TextButton(
                                         onClick = {
@@ -1190,12 +1253,12 @@ fun SettingsCategoryDetail(
                                             showClearConfirmDialog = false
                                         }
                                     ) {
-                                        Text("Clear", color = colors.error)
+                                        Text(stringResource(Res.string.common_clear), color = colors.error)
                                     }
                                 },
                                 dismissButton = {
                                     TextButton(onClick = { showClearConfirmDialog = false }) {
-                                        Text("Cancel")
+                                        Text(stringResource(Res.string.common_cancel))
                                     }
                                 }
                             )

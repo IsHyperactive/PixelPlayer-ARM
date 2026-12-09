@@ -1,4 +1,28 @@
 package com.kayoi.pixelplayerdesktop.presentation.components.subcomps
+import com.kayoi.pixelplayerdesktop.generated.resources.empty_search_songs
+import com.kayoi.pixelplayerdesktop.generated.resources.empty_search_liked
+import com.kayoi.pixelplayerdesktop.generated.resources.empty_search_albums
+import com.kayoi.pixelplayerdesktop.generated.resources.empty_search_artists
+import com.kayoi.pixelplayerdesktop.generated.resources.empty_search_subtitle
+import com.kayoi.pixelplayerdesktop.generated.resources.empty_no_songs
+import com.kayoi.pixelplayerdesktop.generated.resources.empty_add_music
+import com.kayoi.pixelplayerdesktop.generated.resources.empty_no_liked
+import com.kayoi.pixelplayerdesktop.generated.resources.empty_favorite_hint
+import com.kayoi.pixelplayerdesktop.generated.resources.empty_no_albums
+import com.kayoi.pixelplayerdesktop.generated.resources.empty_no_artists
+import com.kayoi.pixelplayerdesktop.generated.resources.empty_no_cloud_songs
+import com.kayoi.pixelplayerdesktop.generated.resources.empty_connect_cloud
+import com.kayoi.pixelplayerdesktop.generated.resources.empty_no_cloud_liked
+import com.kayoi.pixelplayerdesktop.generated.resources.empty_cloud_liked_hint
+import com.kayoi.pixelplayerdesktop.generated.resources.empty_no_cloud_albums
+import com.kayoi.pixelplayerdesktop.generated.resources.empty_no_cloud_artists
+import com.kayoi.pixelplayerdesktop.generated.resources.empty_no_local_songs
+import com.kayoi.pixelplayerdesktop.generated.resources.empty_add_local
+import com.kayoi.pixelplayerdesktop.generated.resources.empty_no_local_liked
+import com.kayoi.pixelplayerdesktop.generated.resources.empty_local_liked_hint
+import com.kayoi.pixelplayerdesktop.generated.resources.empty_no_local_albums
+
+import org.jetbrains.compose.resources.stringResource
 
 import com.kayoi.pixelplayerdesktop.generated.resources.ic_artist
 import com.kayoi.pixelplayerdesktop.generated.resources.Res
@@ -53,35 +77,35 @@ fun LibraryEmptyState(
     if (searchQuery.isNotBlank()) {
         icon = Res.drawable.ic_rounded_search_off
         title = when (tabKind) {
-            LibraryTabKind.SONGS -> "No songs matching \"$searchQuery\""
-            LibraryTabKind.LIKED -> "No liked songs matching \"$searchQuery\""
-            LibraryTabKind.ALBUMS -> "No albums matching \"$searchQuery\""
-            LibraryTabKind.ARTISTS -> "No artists matching \"$searchQuery\""
+            LibraryTabKind.SONGS -> stringResource(Res.string.empty_search_songs, searchQuery)
+            LibraryTabKind.LIKED -> stringResource(Res.string.empty_search_liked, searchQuery)
+            LibraryTabKind.ALBUMS -> stringResource(Res.string.empty_search_albums, searchQuery)
+            LibraryTabKind.ARTISTS -> stringResource(Res.string.empty_search_artists, searchQuery)
         }
-        subtitle = "Try searching with a different keyword"
+        subtitle = stringResource(Res.string.empty_search_subtitle)
     } else {
         when (storageFilter) {
             StorageFilter.ALL -> {
                 when (tabKind) {
                     LibraryTabKind.SONGS -> {
                         icon = Res.drawable.ic_rounded_music_note
-                        title = "No songs in library"
-                        subtitle = "Add music directories in Settings to scan"
+                        title = stringResource(Res.string.empty_no_songs)
+                        subtitle = stringResource(Res.string.empty_add_music)
                     }
                     LibraryTabKind.LIKED -> {
                         icon = Res.drawable.ic_rounded_favorite_border
-                        title = "No liked songs yet"
-                        subtitle = "Favorite tracks by clicking the heart icon to see them here"
+                        title = stringResource(Res.string.empty_no_liked)
+                        subtitle = stringResource(Res.string.empty_favorite_hint)
                     }
                     LibraryTabKind.ALBUMS -> {
                         icon = Res.drawable.ic_rounded_album
-                        title = "No albums in library"
-                        subtitle = "Add music directories in Settings to scan"
+                        title = stringResource(Res.string.empty_no_albums)
+                        subtitle = stringResource(Res.string.empty_add_music)
                     }
                     LibraryTabKind.ARTISTS -> {
                         icon = Res.drawable.ic_artist
-                        title = "No artists in library"
-                        subtitle = "Add music directories in Settings to scan"
+                        title = stringResource(Res.string.empty_no_artists)
+                        subtitle = stringResource(Res.string.empty_add_music)
                     }
                 }
             }
@@ -89,20 +113,20 @@ fun LibraryEmptyState(
                 icon = Res.drawable.ic_rounded_cloud_off
                 when (tabKind) {
                     LibraryTabKind.SONGS -> {
-                        title = "No cloud songs"
-                        subtitle = "Connect and sync with Navidrome or Jellyfin in Settings"
+                        title = stringResource(Res.string.empty_no_cloud_songs)
+                        subtitle = stringResource(Res.string.empty_connect_cloud)
                     }
                     LibraryTabKind.LIKED -> {
-                        title = "No cloud liked songs"
-                        subtitle = "Favorite songs synced from Navidrome or Jellyfin will appear here"
+                        title = stringResource(Res.string.empty_no_cloud_liked)
+                        subtitle = stringResource(Res.string.empty_cloud_liked_hint)
                     }
                     LibraryTabKind.ALBUMS -> {
-                        title = "No cloud albums"
-                        subtitle = "Connect and sync with Navidrome or Jellyfin in Settings"
+                        title = stringResource(Res.string.empty_no_cloud_albums)
+                        subtitle = stringResource(Res.string.empty_connect_cloud)
                     }
                     LibraryTabKind.ARTISTS -> {
-                        title = "No cloud artists"
-                        subtitle = "Connect and sync with Navidrome or Jellyfin in Settings"
+                        title = stringResource(Res.string.empty_no_cloud_artists)
+                        subtitle = stringResource(Res.string.empty_connect_cloud)
                     }
                 }
             }
@@ -110,23 +134,23 @@ fun LibraryEmptyState(
                 when (tabKind) {
                     LibraryTabKind.SONGS -> {
                         icon = Res.drawable.ic_rounded_computer
-                        title = "No local songs"
-                        subtitle = "Add local music directories in Settings to scan"
+                        title = stringResource(Res.string.empty_no_local_songs)
+                        subtitle = stringResource(Res.string.empty_add_local)
                     }
                     LibraryTabKind.LIKED -> {
                         icon = Res.drawable.ic_rounded_favorite_border
-                        title = "No local liked songs"
-                        subtitle = "Favorite your offline local songs to see them here"
+                        title = stringResource(Res.string.empty_no_local_liked)
+                        subtitle = stringResource(Res.string.empty_local_liked_hint)
                     }
                     LibraryTabKind.ALBUMS -> {
                         icon = Res.drawable.ic_rounded_computer
-                        title = "No local albums"
-                        subtitle = "Add local music directories in Settings to scan"
+                        title = stringResource(Res.string.empty_no_local_albums)
+                        subtitle = stringResource(Res.string.empty_add_local)
                     }
                     LibraryTabKind.ARTISTS -> {
                         icon = Res.drawable.ic_rounded_computer
                         title = "No local artists"
-                        subtitle = "Add local music directories in Settings to scan"
+                        subtitle = stringResource(Res.string.empty_add_local)
                     }
                 }
             }

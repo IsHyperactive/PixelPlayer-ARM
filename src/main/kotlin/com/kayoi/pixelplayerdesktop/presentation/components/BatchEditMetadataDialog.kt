@@ -1,5 +1,25 @@
 package com.kayoi.pixelplayerdesktop.presentation.components
 
+import com.kayoi.pixelplayerdesktop.generated.resources.common_search_album_online
+import com.kayoi.pixelplayerdesktop.generated.resources.common_close
+import com.kayoi.pixelplayerdesktop.generated.resources.common_artwork_preview
+import com.kayoi.pixelplayerdesktop.generated.resources.common_existing_artwork
+import com.kayoi.pixelplayerdesktop.generated.resources.common_change
+import com.kayoi.pixelplayerdesktop.generated.resources.common_remove
+import com.kayoi.pixelplayerdesktop.generated.resources.common_reset_artwork
+import com.kayoi.pixelplayerdesktop.generated.resources.common_album
+import com.kayoi.pixelplayerdesktop.generated.resources.common_artist
+import com.kayoi.pixelplayerdesktop.generated.resources.common_album_artist
+import com.kayoi.pixelplayerdesktop.generated.resources.common_genre
+import com.kayoi.pixelplayerdesktop.generated.resources.common_year
+import com.kayoi.pixelplayerdesktop.generated.resources.common_disc
+import com.kayoi.pixelplayerdesktop.generated.resources.common_filename_pattern
+import com.kayoi.pixelplayerdesktop.generated.resources.common_cancel
+import com.kayoi.pixelplayerdesktop.generated.resources.common_saving
+import com.kayoi.pixelplayerdesktop.generated.resources.common_save_changes
+
+import org.jetbrains.compose.resources.stringResource
+
 import com.kayoi.pixelplayerdesktop.generated.resources.Res
 import com.kayoi.pixelplayerdesktop.generated.resources.ic_rounded_album
 import com.kayoi.pixelplayerdesktop.generated.resources.ic_rounded_auto_fix_high
@@ -229,12 +249,12 @@ fun BatchEditMetadataDialog(
                             modifier = Modifier.size(18.dp)
                         )
                         Spacer(modifier = Modifier.width(6.dp))
-                        Text("Search Album Online", fontSize = 13.sp)
+                        Text(stringResource(Res.string.common_search_album_online), fontSize = 13.sp)
                     }
                     IconButton(onClick = onDismiss, enabled = !isSaving) {
                         Icon(
                             painter = painterResource(Res.drawable.ic_rounded_close),
-                            contentDescription = "Close",
+                            contentDescription = stringResource(Res.string.common_close),
                             tint = colors.onSurfaceVariant
                         )
                     }
@@ -266,7 +286,7 @@ fun BatchEditMetadataDialog(
                                 previewBitmap != null -> {
                                     Image(
                                         bitmap = previewBitmap!!,
-                                        contentDescription = "Artwork Preview",
+                                        contentDescription = stringResource(Res.string.common_artwork_preview),
                                         modifier = Modifier.fillMaxSize(),
                                         contentScale = ContentScale.Crop
                                     )
@@ -298,7 +318,7 @@ fun BatchEditMetadataDialog(
                                         AsyncArtworkImage(
                                             artworkUri = commonArt,
                                             modifier = Modifier.fillMaxSize(),
-                                            contentDescription = "Existing artwork",
+                                            contentDescription = stringResource(Res.string.common_existing_artwork),
                                             placeholderIcon = Res.drawable.ic_rounded_album,
                                             placeholderIconSize = 64.dp
                                         )
@@ -359,7 +379,7 @@ fun BatchEditMetadataDialog(
                                 shape = RoundedCornerShape(12.dp),
                                 contentPadding = PaddingValues(horizontal = 4.dp, vertical = 6.dp)
                             ) {
-                                Text("Change", fontSize = 11.sp, fontWeight = FontWeight.SemiBold)
+                                Text(stringResource(Res.string.common_change), fontSize = 11.sp, fontWeight = FontWeight.SemiBold)
                             }
 
                             OutlinedButton(
@@ -371,7 +391,7 @@ fun BatchEditMetadataDialog(
                                 shape = RoundedCornerShape(12.dp),
                                 contentPadding = PaddingValues(horizontal = 4.dp, vertical = 6.dp)
                             ) {
-                                Text("Remove", fontSize = 11.sp, color = colors.error)
+                                Text(stringResource(Res.string.common_remove), fontSize = 11.sp, color = colors.error)
                             }
                         }
 
@@ -385,7 +405,7 @@ fun BatchEditMetadataDialog(
                                 shape = RoundedCornerShape(12.dp),
                                 contentPadding = PaddingValues(horizontal = 8.dp, vertical = 2.dp)
                             ) {
-                                Text("Reset Artwork", fontSize = 11.sp)
+                                Text(stringResource(Res.string.common_reset_artwork), fontSize = 11.sp)
                             }
                         }
 
@@ -460,7 +480,7 @@ fun BatchEditMetadataDialog(
                                 OutlinedTextField(
                                     value = album,
                                     onValueChange = { album = it },
-                                    label = { Text("Album") },
+                                    label = { Text(stringResource(Res.string.common_album)) },
                                     enabled = applyAlbum,
                                     modifier = Modifier.fillMaxWidth(),
                                     singleLine = true,
@@ -487,7 +507,7 @@ fun BatchEditMetadataDialog(
                                 OutlinedTextField(
                                     value = artist,
                                     onValueChange = { artist = it },
-                                    label = { Text("Artist") },
+                                    label = { Text(stringResource(Res.string.common_artist)) },
                                     enabled = applyArtist,
                                     modifier = Modifier.fillMaxWidth(),
                                     singleLine = true,
@@ -514,7 +534,7 @@ fun BatchEditMetadataDialog(
                                 OutlinedTextField(
                                     value = albumArtist,
                                     onValueChange = { albumArtist = it },
-                                    label = { Text("Album Artist") },
+                                    label = { Text(stringResource(Res.string.common_album_artist)) },
                                     enabled = applyAlbumArtist,
                                     modifier = Modifier.fillMaxWidth(),
                                     singleLine = true,
@@ -541,7 +561,7 @@ fun BatchEditMetadataDialog(
                                 OutlinedTextField(
                                     value = genre,
                                     onValueChange = { genre = it },
-                                    label = { Text("Genre") },
+                                    label = { Text(stringResource(Res.string.common_genre)) },
                                     enabled = applyGenre,
                                     modifier = Modifier.fillMaxWidth(),
                                     singleLine = true,
@@ -572,7 +592,7 @@ fun BatchEditMetadataDialog(
                                     OutlinedTextField(
                                         value = year,
                                         onValueChange = { if (it.all { ch -> ch.isDigit() }) year = it },
-                                        label = { Text("Year") },
+                                        label = { Text(stringResource(Res.string.common_year)) },
                                         enabled = applyYear,
                                         modifier = Modifier.fillMaxWidth(),
                                         singleLine = true,
@@ -598,7 +618,7 @@ fun BatchEditMetadataDialog(
                                     OutlinedTextField(
                                         value = discNumber,
                                         onValueChange = { if (it.all { ch -> ch.isDigit() }) discNumber = it },
-                                        label = { Text("Disc") },
+                                        label = { Text(stringResource(Res.string.common_disc)) },
                                         enabled = applyDiscNumber,
                                         modifier = Modifier.fillMaxWidth(),
                                         singleLine = true,
@@ -818,7 +838,7 @@ fun BatchEditMetadataDialog(
                                         OutlinedTextField(
                                             value = filenamePattern,
                                             onValueChange = { filenamePattern = it },
-                                            label = { Text("Filename Pattern") },
+                                            label = { Text(stringResource(Res.string.common_filename_pattern)) },
                                             modifier = Modifier.fillMaxWidth(),
                                             singleLine = true,
                                             shape = RoundedCornerShape(12.dp),
@@ -1013,7 +1033,7 @@ fun BatchEditMetadataDialog(
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     TextButton(onClick = onDismiss, enabled = !isSaving) {
-                        Text("Cancel")
+                        Text(stringResource(Res.string.common_cancel))
                     }
 
                     Spacer(modifier = Modifier.width(8.dp))
@@ -1069,9 +1089,9 @@ fun BatchEditMetadataDialog(
                                 strokeWidth = 2.dp
                             )
                             Spacer(modifier = Modifier.width(8.dp))
-                            Text("Saving...")
+                            Text(stringResource(Res.string.common_saving))
                         } else {
-                            Text("Save Changes")
+                            Text(stringResource(Res.string.common_save_changes))
                         }
                     }
                 }

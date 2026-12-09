@@ -1,5 +1,28 @@
 package com.kayoi.pixelplayerdesktop.presentation.components
 
+import com.kayoi.pixelplayerdesktop.generated.resources.mini_cover_description
+import com.kayoi.pixelplayerdesktop.generated.resources.mini_repeat
+import com.kayoi.pixelplayerdesktop.generated.resources.mini_queue
+import com.kayoi.pixelplayerdesktop.generated.resources.mini_volume
+import com.kayoi.pixelplayerdesktop.generated.resources.mini_mute
+import com.kayoi.pixelplayerdesktop.generated.resources.mini_unmute
+import com.kayoi.pixelplayerdesktop.generated.resources.mini_expand
+import com.kayoi.pixelplayerdesktop.generated.resources.mini_previous
+import com.kayoi.pixelplayerdesktop.generated.resources.mini_buffering
+import com.kayoi.pixelplayerdesktop.generated.resources.mini_pause
+import com.kayoi.pixelplayerdesktop.generated.resources.mini_play
+import com.kayoi.pixelplayerdesktop.generated.resources.mini_next
+import com.kayoi.pixelplayerdesktop.generated.resources.mini_player
+import com.kayoi.pixelplayerdesktop.generated.resources.mini_stop_close
+import com.kayoi.pixelplayerdesktop.generated.resources.mini_remove_favorite
+import com.kayoi.pixelplayerdesktop.generated.resources.mini_add_favorite
+import com.kayoi.pixelplayerdesktop.generated.resources.mini_favorite
+import com.kayoi.pixelplayerdesktop.generated.resources.queue_shuffle_on
+import com.kayoi.pixelplayerdesktop.generated.resources.queue_shuffle_off
+import com.kayoi.pixelplayerdesktop.generated.resources.common_shuffle
+
+import org.jetbrains.compose.resources.stringResource
+
 import com.kayoi.pixelplayerdesktop.generated.resources.Res
 import com.kayoi.pixelplayerdesktop.generated.resources.ic_automirrored_rounded_queue_music
 import com.kayoi.pixelplayerdesktop.generated.resources.ic_automirrored_rounded_volume_down
@@ -155,7 +178,7 @@ fun MiniPlayerBar(
                             .padding(end = 4.dp),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
-                        AppTooltip("Expand Player", modifier = Modifier.weight(1f)) {
+                        AppTooltip(stringResource(Res.string.mini_expand), modifier = Modifier.weight(1f)) {
                             Row(
                                 modifier = Modifier
                                     .fillMaxWidth()
@@ -175,7 +198,7 @@ fun MiniPlayerBar(
                                     placeholderIconSize = 26.dp,
                                     containerColor = colors.surfaceVariant,
                                     contentColor = colors.onSurfaceVariant,
-                                    contentDescription = "${currentSong.title} cover"
+                                    contentDescription = stringResource(Res.string.mini_cover_description, currentSong.title)
                                 )
 
                                 Spacer(modifier = Modifier.width(12.dp))
@@ -220,7 +243,7 @@ fun MiniPlayerBar(
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(8.dp)
                     ) {
-                        AppTooltip("Previous") {
+                        AppTooltip(stringResource(Res.string.mini_previous)) {
                             FilledIconButton(
                                 onClick = onPreviousClick,
                                 modifier = Modifier.size(48.dp),
@@ -232,13 +255,13 @@ fun MiniPlayerBar(
                             ) {
                                 Icon(
                                     painter = painterResource(Res.drawable.ic_rounded_skip_previous),
-                                    contentDescription = "Previous",
+                                    contentDescription = stringResource(Res.string.mini_previous),
                                     modifier = Modifier.size(22.dp)
                                 )
                             }
                         }
 
-                        AppTooltip(if (isBuffering) "Buffering…" else if (isPlaying) "Pause" else "Play") {
+                        AppTooltip(if (isBuffering) stringResource(Res.string.mini_buffering) else if (isPlaying) stringResource(Res.string.mini_pause) else stringResource(Res.string.mini_play)) {
                             FilledIconButton(
                                 onClick = onPlayPauseClick,
                                 modifier = Modifier.size(48.dp),
@@ -257,14 +280,14 @@ fun MiniPlayerBar(
                                 } else {
                                     Icon(
                                         painter = painterResource(if (isPlaying) Res.drawable.ic_rounded_pause else Res.drawable.ic_rounded_play_arrow),
-                                        contentDescription = if (isPlaying) "Pause" else "Play",
+                                        contentDescription = if (isPlaying) stringResource(Res.string.mini_pause) else stringResource(Res.string.mini_play),
                                         modifier = Modifier.size(22.dp)
                                     )
                                 }
                             }
                         }
 
-                        AppTooltip("Next") {
+                        AppTooltip(stringResource(Res.string.mini_next)) {
                             FilledIconButton(
                                 onClick = onNextClick,
                                 modifier = Modifier.size(48.dp),
@@ -276,21 +299,21 @@ fun MiniPlayerBar(
                             ) {
                                 Icon(
                                     painter = painterResource(Res.drawable.ic_rounded_skip_next),
-                                    contentDescription = "Next",
+                                    contentDescription = stringResource(Res.string.mini_next),
                                     modifier = Modifier.size(22.dp)
                                 )
                             }
                         }
 
                         if (onMiniPlayerClick != null) {
-                            AppTooltip("Mini Player (Ctrl+Shift+M)") {
+                            AppTooltip(stringResource(Res.string.mini_player)) {
                                 IconButton(
                                     onClick = onMiniPlayerClick,
                                     modifier = Modifier.size(48.dp)
                                 ) {
                                     Icon(
                                         painter = painterResource(Res.drawable.ic_rounded_tab),
-                                        contentDescription = "Mini Player",
+                                        contentDescription = stringResource(Res.string.mini_player),
                                         tint = colors.onPrimaryContainer.copy(alpha = 0.65f),
                                         modifier = Modifier.size(18.dp)
                                     )
@@ -298,14 +321,14 @@ fun MiniPlayerBar(
                             }
                         }
 
-                        AppTooltip("Stop & Close") {
+                        AppTooltip(stringResource(Res.string.mini_stop_close)) {
                             IconButton(
                                 onClick = onCloseClick,
                                 modifier = Modifier.size(48.dp)
                             ) {
                                 Icon(
                                     painter = painterResource(Res.drawable.ic_rounded_close),
-                                    contentDescription = "Stop & Close",
+                                    contentDescription = stringResource(Res.string.mini_stop_close),
                                     tint = colors.onPrimaryContainer.copy(alpha = 0.65f),
                                     modifier = Modifier.size(18.dp)
                                 )
@@ -340,7 +363,7 @@ fun MiniPlayerBar(
                             ),
                         contentAlignment = Alignment.CenterStart
                     ) {
-                        AppTooltip("Expand Player") {
+                        AppTooltip(stringResource(Res.string.mini_expand)) {
                             Row(
                                 modifier = Modifier.fillMaxWidth(),
                                 verticalAlignment = Alignment.CenterVertically,
@@ -354,7 +377,7 @@ fun MiniPlayerBar(
                                     placeholderIconSize = if (isMedium) 24.dp else 30.dp,
                                     containerColor = colors.surfaceVariant,
                                     contentColor = colors.onSurfaceVariant,
-                                    contentDescription = "${currentSong.title} cover"
+                                    contentDescription = stringResource(Res.string.mini_cover_description, currentSong.title)
                                 )
 
                                 Spacer(modifier = Modifier.width(artworkSpacing))
@@ -398,14 +421,14 @@ fun MiniPlayerBar(
 
                                     Spacer(modifier = Modifier.width(if (isMedium) 6.dp else 8.dp))
 
-                                    AppTooltip(if (isFavorite) "Remove from favorites" else "Add to favorites") {
+                                    AppTooltip(if (isFavorite) stringResource(Res.string.mini_remove_favorite) else stringResource(Res.string.mini_add_favorite)) {
                                         IconButton(
                                             onClick = onToggleFavorite,
                                             modifier = Modifier.size(actionButtonSize)
                                         ) {
                                             Icon(
                                                 painter = painterResource(if (isFavorite) Res.drawable.ic_rounded_favorite else Res.drawable.ic_rounded_favorite_border),
-                                                contentDescription = "Favorite",
+                                                contentDescription = stringResource(Res.string.mini_favorite),
                                                 tint = if (isFavorite) colors.primary else colors.onPrimaryContainer.copy(alpha = 0.75f),
                                                 modifier = Modifier.size(actionIconSize)
                                             )
@@ -427,7 +450,7 @@ fun MiniPlayerBar(
                             verticalAlignment = Alignment.CenterVertically,
                             horizontalArrangement = Arrangement.spacedBy(if (isMedium) 4.dp else 8.dp)
                         ) {
-                            AppTooltip(if (isShuffle) "Shuffle: On" else "Shuffle: Off") {
+                            AppTooltip(if (isShuffle) stringResource(Res.string.queue_shuffle_on) else stringResource(Res.string.queue_shuffle_off)) {
                                 FilledIconButton(
                                     onClick = onToggleShuffle,
                                     modifier = Modifier.size(48.dp),
@@ -439,13 +462,13 @@ fun MiniPlayerBar(
                                 ) {
                                     Icon(
                                         painter = painterResource(Res.drawable.ic_rounded_shuffle),
-                                        contentDescription = "Shuffle",
+                                        contentDescription = stringResource(Res.string.common_shuffle),
                                         modifier = Modifier.size(if (isMedium) 18.dp else 20.dp)
                                     )
                                 }
                             }
 
-                            AppTooltip("Previous") {
+                            AppTooltip(stringResource(Res.string.mini_previous)) {
                                 FilledIconButton(
                                     onClick = onPreviousClick,
                                     modifier = Modifier.size(48.dp),
@@ -457,13 +480,13 @@ fun MiniPlayerBar(
                                 ) {
                                     Icon(
                                         painter = painterResource(Res.drawable.ic_rounded_skip_previous),
-                                        contentDescription = "Previous",
+                                        contentDescription = stringResource(Res.string.mini_previous),
                                         modifier = Modifier.size(if (isMedium) 20.dp else 24.dp)
                                     )
                                 }
                             }
 
-                            AppTooltip(if (isBuffering) "Buffering…" else if (isPlaying) "Pause" else "Play") {
+                            AppTooltip(if (isBuffering) stringResource(Res.string.mini_buffering) else if (isPlaying) stringResource(Res.string.mini_pause) else stringResource(Res.string.mini_play)) {
                                 FilledIconButton(
                                     onClick = onPlayPauseClick,
                                     modifier = Modifier.size(48.dp),
@@ -482,14 +505,14 @@ fun MiniPlayerBar(
                                     } else {
                                         Icon(
                                             painter = painterResource(if (isPlaying) Res.drawable.ic_rounded_pause else Res.drawable.ic_rounded_play_arrow),
-                                            contentDescription = if (isPlaying) "Pause" else "Play",
+                                            contentDescription = if (isPlaying) stringResource(Res.string.mini_pause) else stringResource(Res.string.mini_play),
                                             modifier = Modifier.size(if (isMedium) 20.dp else 24.dp)
                                         )
                                     }
                                 }
                             }
 
-                            AppTooltip("Next") {
+                            AppTooltip(stringResource(Res.string.mini_next)) {
                                 FilledIconButton(
                                     onClick = onNextClick,
                                     modifier = Modifier.size(48.dp),
@@ -501,7 +524,7 @@ fun MiniPlayerBar(
                                 ) {
                                     Icon(
                                         painter = painterResource(Res.drawable.ic_rounded_skip_next),
-                                        contentDescription = "Next",
+                                        contentDescription = stringResource(Res.string.mini_next),
                                         modifier = Modifier.size(if (isMedium) 20.dp else 24.dp)
                                     )
                                 }
@@ -525,7 +548,7 @@ fun MiniPlayerBar(
                                     val repIcon = if (repeatMode == 2) Res.drawable.ic_rounded_repeat_one else Res.drawable.ic_rounded_repeat
                                     Icon(
                                         painter = painterResource(repIcon),
-                                        contentDescription = "Repeat",
+                                        contentDescription = stringResource(Res.string.mini_repeat),
                                         modifier = Modifier.size(if (isMedium) 18.dp else 20.dp)
                                     )
                                 }
@@ -560,14 +583,14 @@ fun MiniPlayerBar(
                         horizontalArrangement = Arrangement.End
                     ) {
                         if (onMiniPlayerClick != null) {
-                            AppTooltip("Mini Player (Ctrl+Shift+M)") {
+                            AppTooltip(stringResource(Res.string.mini_player)) {
                                 IconButton(
                                     onClick = onMiniPlayerClick,
                                     modifier = Modifier.size(actionButtonSize)
                                 ) {
                                     Icon(
                                         painter = painterResource(Res.drawable.ic_rounded_tab),
-                                        contentDescription = "Mini Player",
+                                        contentDescription = stringResource(Res.string.mini_player),
                                         tint = colors.onPrimaryContainer.copy(alpha = 0.75f),
                                         modifier = Modifier.size(actionIconSize)
                                     )
@@ -577,14 +600,14 @@ fun MiniPlayerBar(
                             Spacer(modifier = Modifier.width(2.dp))
                         }
 
-                        AppTooltip("Queue") {
+                        AppTooltip(stringResource(Res.string.mini_queue)) {
                             IconButton(
                                 onClick = onQueueClick,
                                 modifier = Modifier.size(actionButtonSize)
                             ) {
                                 Icon(
                                     painter = painterResource(Res.drawable.ic_automirrored_rounded_queue_music),
-                                    contentDescription = "Queue",
+                                    contentDescription = stringResource(Res.string.mini_queue),
                                     tint = colors.onPrimaryContainer.copy(alpha = 0.75f),
                                     modifier = Modifier.size(actionIconSize)
                                 )
@@ -593,7 +616,7 @@ fun MiniPlayerBar(
 
                         Spacer(modifier = Modifier.width(2.dp))
 
-                        AppTooltip(if (isMuted) "Unmute" else "Mute") {
+                        AppTooltip(if (isMuted) stringResource(Res.string.mini_unmute) else stringResource(Res.string.mini_mute)) {
                             IconButton(
                                 onClick = onToggleMute,
                                 modifier = Modifier.size(actionButtonSize)
@@ -605,7 +628,7 @@ fun MiniPlayerBar(
                                 }
                                 Icon(
                                     painter = painterResource(volIcon),
-                                    contentDescription = "Volume",
+                                    contentDescription = stringResource(Res.string.mini_volume),
                                     tint = if (isMuted) colors.error else colors.onPrimaryContainer.copy(alpha = 0.75f),
                                     modifier = Modifier.size(actionIconSize)
                                 )
@@ -641,28 +664,28 @@ fun MiniPlayerBar(
                             Spacer(modifier = Modifier.width(4.dp))
                         }
 
-                        AppTooltip("Expand Player") {
+                        AppTooltip(stringResource(Res.string.mini_expand)) {
                             IconButton(
                                 onClick = onExpandClick,
                                 modifier = Modifier.size(actionButtonSize)
                             ) {
                                 Icon(
                                     painter = painterResource(Res.drawable.ic_rounded_fullscreen),
-                                    contentDescription = "Expand Player",
+                                    contentDescription = stringResource(Res.string.mini_expand),
                                     tint = colors.onPrimaryContainer.copy(alpha = 0.75f),
                                     modifier = Modifier.size(actionIconSize)
                                 )
                             }
                         }
 
-                        AppTooltip("Stop & Close") {
+                        AppTooltip(stringResource(Res.string.mini_stop_close)) {
                             IconButton(
                                 onClick = onCloseClick,
                                 modifier = Modifier.size(actionButtonSize)
                             ) {
                                 Icon(
                                     painter = painterResource(Res.drawable.ic_rounded_close),
-                                    contentDescription = "Stop & Close",
+                                    contentDescription = stringResource(Res.string.mini_stop_close),
                                     tint = colors.onPrimaryContainer.copy(alpha = 0.75f),
                                     modifier = Modifier.size(if (isMedium) 18.dp else 20.dp)
                                 )

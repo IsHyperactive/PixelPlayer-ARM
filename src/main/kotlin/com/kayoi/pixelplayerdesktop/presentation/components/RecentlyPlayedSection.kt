@@ -1,5 +1,9 @@
 package com.kayoi.pixelplayerdesktop.presentation.components
 
+import com.kayoi.pixelplayerdesktop.generated.resources.recent_see_all
+
+import org.jetbrains.compose.resources.stringResource
+
 import com.kayoi.pixelplayerdesktop.generated.resources.Res
 import com.kayoi.pixelplayerdesktop.generated.resources.ic_automirrored_rounded_arrow_forward
 import com.kayoi.pixelplayerdesktop.generated.resources.ic_rounded_music_note
@@ -145,7 +149,7 @@ fun RecentlyPlayedSection(
                 ) {
                     Icon(
                         painter = painterResource(Res.drawable.ic_automirrored_rounded_arrow_forward),
-                        contentDescription = "See all recently played",
+                        contentDescription = stringResource(Res.string.recent_see_all),
                         modifier = Modifier.size(iconSize)
                     )
                 }

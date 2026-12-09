@@ -1,5 +1,18 @@
 package com.kayoi.pixelplayerdesktop.presentation.components
 
+import com.kayoi.pixelplayerdesktop.generated.resources.common_search_genre
+import com.kayoi.pixelplayerdesktop.generated.resources.common_search_track
+import com.kayoi.pixelplayerdesktop.generated.resources.common_search_year
+import com.kayoi.pixelplayerdesktop.generated.resources.common_close
+import com.kayoi.pixelplayerdesktop.generated.resources.common_search_title_artist_album
+import com.kayoi.pixelplayerdesktop.generated.resources.common_search
+import com.kayoi.pixelplayerdesktop.generated.resources.common_search_retry_cover
+import com.kayoi.pixelplayerdesktop.generated.resources.common_cover_art
+import com.kayoi.pixelplayerdesktop.generated.resources.common_cancel
+import com.kayoi.pixelplayerdesktop.generated.resources.common_apply_song
+
+import org.jetbrains.compose.resources.stringResource
+
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.VerticalScrollbar
 import androidx.compose.foundation.background
@@ -188,7 +201,7 @@ fun SearchOnlineMetadataDialog(
                         )
                     }
                     IconButton(onClick = onDismiss) {
-                        Icon(painterResource(Res.drawable.ic_rounded_close), contentDescription = "Close", tint = colors.onSurfaceVariant)
+                        Icon(painterResource(Res.drawable.ic_rounded_close), contentDescription = stringResource(Res.string.common_close), tint = colors.onSurfaceVariant)
                     }
                 }
 
@@ -201,7 +214,7 @@ fun SearchOnlineMetadataDialog(
                     OutlinedTextField(
                         value = searchQuery,
                         onValueChange = { searchQuery = it },
-                        label = { Text("Search title, artist, or album") },
+                        label = { Text(stringResource(Res.string.common_search_title_artist_album)) },
                         modifier = Modifier
                             .weight(1f)
                             .trackInputFocus()
@@ -238,7 +251,7 @@ fun SearchOnlineMetadataDialog(
                     ) {
                         Icon(painterResource(Res.drawable.ic_rounded_search), contentDescription = null, modifier = Modifier.size(18.dp))
                         Spacer(modifier = Modifier.width(6.dp))
-                        Text("Search")
+                        Text(stringResource(Res.string.common_search))
                     }
                 }
 
@@ -410,7 +423,7 @@ fun SearchOnlineMetadataDialog(
                                             ) {
                                                 Icon(
                                                     painter = painterResource(Res.drawable.ic_rounded_refresh),
-                                                    contentDescription = "Retry fetching cover art",
+                                                    contentDescription = stringResource(Res.string.common_search_retry_cover),
                                                     tint = colors.error,
                                                     modifier = Modifier.size(22.dp)
                                                 )
@@ -436,7 +449,7 @@ fun SearchOnlineMetadataDialog(
                                             if (bmp != null) {
                                                 Image(
                                                     bitmap = bmp,
-                                                    contentDescription = "Cover Art",
+                                                    contentDescription = stringResource(Res.string.common_cover_art),
                                                     modifier = Modifier.fillMaxSize(),
                                                     contentScale = ContentScale.Crop
                                                 )
@@ -490,13 +503,13 @@ fun SearchOnlineMetadataDialog(
                                         )
                                     }
                                     if (match.year != null && match.year > 0) {
-                                        Text(text = "Year: ${match.year}", style = MaterialTheme.typography.labelSmall, color = colors.onSurfaceVariant)
+                                        Text(text = stringResource(Res.string.common_search_year, match.year), style = MaterialTheme.typography.labelSmall, color = colors.onSurfaceVariant)
                                     }
                                     if (match.trackNumber != null && match.trackNumber > 0) {
-                                        Text(text = "Track: ${match.trackNumber}", style = MaterialTheme.typography.labelSmall, color = colors.onSurfaceVariant)
+                                        Text(text = stringResource(Res.string.common_search_track, match.trackNumber), style = MaterialTheme.typography.labelSmall, color = colors.onSurfaceVariant)
                                     }
                                     if (!match.genre.isNullOrBlank()) {
-                                        Text(text = "Genre: ${match.genre}", style = MaterialTheme.typography.labelSmall, color = colors.onSurfaceVariant)
+                                        Text(text = stringResource(Res.string.common_search_genre, match.genre), style = MaterialTheme.typography.labelSmall, color = colors.onSurfaceVariant)
                                     }
                                 }
                             }
@@ -512,7 +525,7 @@ fun SearchOnlineMetadataDialog(
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     TextButton(onClick = onDismiss) {
-                        Text("Cancel")
+                        Text(stringResource(Res.string.common_cancel))
                     }
                     Spacer(modifier = Modifier.width(8.dp))
                     Button(
@@ -528,7 +541,7 @@ fun SearchOnlineMetadataDialog(
                     ) {
                         Icon(painterResource(Res.drawable.ic_rounded_check_circle), contentDescription = null, modifier = Modifier.size(18.dp))
                         Spacer(modifier = Modifier.width(6.dp))
-                        Text("Apply to Song")
+                        Text(stringResource(Res.string.common_apply_song))
                     }
                 }
             }

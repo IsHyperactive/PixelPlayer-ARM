@@ -1,6 +1,20 @@
 package com.kayoi.pixelplayerdesktop.presentation.components
 
+import com.kayoi.pixelplayerdesktop.generated.resources.queue_shuffle_on
+import com.kayoi.pixelplayerdesktop.generated.resources.queue_shuffle_off
+import com.kayoi.pixelplayerdesktop.generated.resources.queue_reorder
+
+import org.jetbrains.compose.resources.stringResource
 import com.kayoi.pixelplayerdesktop.generated.resources.Res
+import com.kayoi.pixelplayerdesktop.generated.resources.queue_next_up
+import com.kayoi.pixelplayerdesktop.generated.resources.queue_locate_playing
+import com.kayoi.pixelplayerdesktop.generated.resources.queue_toggle_shuffle
+import com.kayoi.pixelplayerdesktop.generated.resources.queue_repeat_mode
+import com.kayoi.pixelplayerdesktop.generated.resources.queue_clear
+import com.kayoi.pixelplayerdesktop.generated.resources.queue_empty
+import com.kayoi.pixelplayerdesktop.generated.resources.queue_clear_confirm_title
+import com.kayoi.pixelplayerdesktop.generated.resources.queue_clear_confirm_body
+import com.kayoi.pixelplayerdesktop.generated.resources.cancel
 import com.kayoi.pixelplayerdesktop.generated.resources.ic_automirrored_rounded_queue_music
 import com.kayoi.pixelplayerdesktop.generated.resources.ic_rounded_delete_sweep
 import com.kayoi.pixelplayerdesktop.generated.resources.ic_rounded_drag_indicator
@@ -260,7 +274,7 @@ fun QueueSidePanel(
 
                     Column {
                         Text(
-                            text = "Next Up",
+                            text = stringResource(Res.string.queue_next_up),
                             style = MaterialTheme.typography.titleMedium,
                             fontWeight = FontWeight.Bold,
                             color = colors.onSurface
@@ -281,7 +295,7 @@ fun QueueSidePanel(
                         enter = slideInHorizontally(initialOffsetX = { it / 2 }) + fadeIn(),
                         exit = slideOutHorizontally(targetOffsetX = { it / 2 }) + fadeOut()
                     ) {
-                        AppTooltip("Locate playing song") {
+                        AppTooltip(stringResource(Res.string.queue_locate_playing)) {
                             FilledTonalIconButton(
                                 onClick = {
                                     if (currentSongDisplayIndex >= 0) {
@@ -314,7 +328,7 @@ fun QueueSidePanel(
                             ) {
                                 Icon(
                                     painter = painterResource(Res.drawable.ic_rounded_my_location),
-                                    contentDescription = "Locate playing song",
+                                    contentDescription = stringResource(Res.string.queue_locate_playing),
                                     modifier = Modifier.size(18.dp)
                                 )
                             }
@@ -326,7 +340,7 @@ fun QueueSidePanel(
                     val shuffleContainerColor = if (isShuffleOn) colors.primary else colors.surfaceContainerHighest.copy(alpha = 0.6f)
                     val shuffleContentColor = if (isShuffleOn) colors.onPrimary else colors.onSurfaceVariant
 
-                    AppTooltip(if (isShuffleOn) "Shuffle: On" else "Shuffle: Off") {
+                    AppTooltip(if (isShuffleOn) stringResource(Res.string.queue_shuffle_on) else stringResource(Res.string.queue_shuffle_off)) {
                         FilledIconButton(
                             onClick = onToggleShuffle,
                             shape = RoundedCornerShape(
@@ -343,7 +357,7 @@ fun QueueSidePanel(
                         ) {
                             Icon(
                                 painter = painterResource(Res.drawable.ic_rounded_shuffle),
-                                contentDescription = "Toggle Shuffle",
+                                contentDescription = stringResource(Res.string.queue_toggle_shuffle),
                                 modifier = Modifier.size(18.dp)
                             )
                         }
@@ -377,7 +391,7 @@ fun QueueSidePanel(
                         ) {
                             Icon(
                                 painter = painterResource(repeatIcon),
-                                contentDescription = "Repeat Mode",
+                                contentDescription = stringResource(Res.string.queue_repeat_mode),
                                 modifier = Modifier.size(18.dp)
                             )
                         }
@@ -385,7 +399,7 @@ fun QueueSidePanel(
 
                     Spacer(modifier = Modifier.width(buttonGap))
 
-                    AppTooltip("Clear Queue") {
+                    AppTooltip(stringResource(Res.string.queue_clear)) {
                         FilledIconButton(
                             onClick = { showClearDialog = true },
                             enabled = queue.isNotEmpty(),
@@ -405,7 +419,7 @@ fun QueueSidePanel(
                         ) {
                             Icon(
                                 painter = painterResource(Res.drawable.ic_rounded_delete_sweep),
-                                contentDescription = "Clear Queue",
+                                contentDescription = stringResource(Res.string.queue_clear),
                                 modifier = Modifier.size(18.dp)
                             )
                         }
@@ -433,7 +447,7 @@ fun QueueSidePanel(
                             modifier = Modifier.size(48.dp)
                         )
                         Text(
-                            text = "No songs in queue",
+                            text = stringResource(Res.string.queue_empty),
                             style = MaterialTheme.typography.bodyMedium,
                             fontWeight = FontWeight.Medium,
                             color = colors.onSurfaceVariant.copy(alpha = 0.7f)
@@ -524,7 +538,7 @@ fun QueueSidePanel(
                                         ) {
                                             Icon(
                                                 painter = painterResource(Res.drawable.ic_rounded_drag_indicator),
-                                                contentDescription = "Reorder song",
+                                                contentDescription = stringResource(Res.string.queue_reorder),
                                                 tint = if (isSelected || isDragging) colors.onPrimaryContainer.copy(alpha = 0.85f) else colors.onSurfaceVariant.copy(alpha = 0.45f),
                                                 modifier = Modifier.size(20.dp)
                                             )
@@ -569,14 +583,14 @@ fun QueueSidePanel(
             },
             title = {
                 Text(
-                    text = "Clear Queue?",
+                    text = stringResource(Res.string.queue_clear_confirm_title),
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.Bold
                 )
             },
             text = {
                 Text(
-                    text = "Are you sure you want to clear all ${queue.size} songs from the queue?",
+                    text = stringResource(Res.string.queue_clear_confirm_body, queue.size),
                     style = MaterialTheme.typography.bodyMedium,
                     color = colors.onSurfaceVariant
                 )
@@ -592,12 +606,12 @@ fun QueueSidePanel(
                         contentColor = colors.onError
                     )
                 ) {
-                    Text("Clear", fontWeight = FontWeight.Bold)
+                    Text(stringResource(Res.string.queue_clear), fontWeight = FontWeight.Bold)
                 }
             },
             dismissButton = {
                 TextButton(onClick = { showClearDialog = false }) {
-                    Text("Cancel")
+                    Text(stringResource(Res.string.cancel))
                 }
             }
         )

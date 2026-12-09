@@ -1,5 +1,10 @@
 package com.kayoi.pixelplayerdesktop.presentation.components
 
+import com.kayoi.pixelplayerdesktop.generated.resources.common_refresh_devices
+import com.kayoi.pixelplayerdesktop.generated.resources.common_selected
+
+import org.jetbrains.compose.resources.stringResource
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -129,14 +134,14 @@ fun AudioDeviceSelectorDialog(
                         }
                     }
 
-                    AppTooltip(text = "Refresh devices") {
+                    AppTooltip(text = stringResource(Res.string.common_refresh_devices)) {
                         IconButton(
                             onClick = onRefreshDevices,
                             modifier = Modifier.sizeIn(minWidth = 48.dp, minHeight = 48.dp)
                         ) {
                             Icon(
                                 painter = painterResource(Res.drawable.ic_rounded_refresh),
-                                contentDescription = "Refresh devices",
+                                contentDescription = stringResource(Res.string.common_refresh_devices),
                                 tint = colors.onSurfaceVariant,
                                 modifier = Modifier.size(20.dp)
                             )
@@ -216,7 +221,7 @@ fun AudioDeviceSelectorDialog(
                             if (isSelected) {
                                 Icon(
                                     painter = painterResource(Res.drawable.ic_rounded_check),
-                                    contentDescription = "Selected",
+                                    contentDescription = stringResource(Res.string.common_selected),
                                     tint = colors.primary,
                                     modifier = Modifier.size(20.dp)
                                 )

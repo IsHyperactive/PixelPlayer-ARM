@@ -1,5 +1,16 @@
 package com.kayoi.pixelplayerdesktop.presentation.screens.library
 
+import com.kayoi.pixelplayerdesktop.generated.resources.common_add_playlist
+import com.kayoi.pixelplayerdesktop.generated.resources.common_import_m3u
+import com.kayoi.pixelplayerdesktop.generated.resources.common_edit_playlist
+import com.kayoi.pixelplayerdesktop.generated.resources.common_save
+import com.kayoi.pixelplayerdesktop.generated.resources.common_delete_playlist
+import com.kayoi.pixelplayerdesktop.generated.resources.common_delete_playlist_confirm
+import com.kayoi.pixelplayerdesktop.generated.resources.common_delete
+import com.kayoi.pixelplayerdesktop.generated.resources.common_cancel
+
+import org.jetbrains.compose.resources.stringResource
+
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -179,7 +190,7 @@ fun PlaylistsTab(
                                 ) {
                                     Icon(painterResource(Res.drawable.ic_rounded_add), contentDescription = null, modifier = Modifier.size(18.dp))
                                     Spacer(modifier = Modifier.width(6.dp))
-                                    Text("Create Playlist", fontWeight = FontWeight.Bold)
+                                    Text(stringResource(Res.string.common_add_playlist), fontWeight = FontWeight.Bold)
                                 }
                                 Button(
                                     onClick = {
@@ -196,7 +207,7 @@ fun PlaylistsTab(
                                 ) {
                                     Icon(painterResource(Res.drawable.ic_rounded_upload_file), contentDescription = null, modifier = Modifier.size(18.dp))
                                     Spacer(modifier = Modifier.width(6.dp))
-                                    Text("Import M3U", fontWeight = FontWeight.Bold)
+                                    Text(stringResource(Res.string.common_import_m3u), fontWeight = FontWeight.Bold)
                                 }
                             }
 
@@ -274,7 +285,7 @@ fun PlaylistsTab(
 
         if (showCreatePlaylistDialog) {
             CreatePlaylistDialog(
-                title = "New Playlist",
+                title = stringResource(Res.string.common_add_playlist),
                 showCoverCustomization = true,
                 onDismiss = { showCreatePlaylistDialog = false },
                 onConfirm = { name, coverImageUri, coverColorArgb, coverIconName, coverShapeType ->
@@ -292,9 +303,9 @@ fun PlaylistsTab(
 
         playlistToRename?.let { pl ->
             CreatePlaylistDialog(
-                title = "Edit Playlist",
+                title = stringResource(Res.string.common_edit_playlist),
                 initialName = pl.name,
-                confirmButtonText = "Save",
+                confirmButtonText = stringResource(Res.string.common_save),
                 showCoverCustomization = true,
                 initialCoverImageUri = pl.coverImageUri,
                 initialCoverColor = pl.coverColorArgb,
@@ -320,8 +331,8 @@ fun PlaylistsTab(
             TrackDialogInput()
             AlertDialog(
                 onDismissRequest = { playlistToDelete = null },
-                title = { Text("Delete Playlist") },
-                text = { Text("Are you sure you want to delete \"${pl.name}\"? This cannot be undone.") },
+                title = { Text(stringResource(Res.string.common_delete_playlist)) },
+                text = { Text(stringResource(Res.string.common_delete_playlist_confirm, pl.name)) },
                 confirmButton = {
                     Button(
                         onClick = {
@@ -334,7 +345,7 @@ fun PlaylistsTab(
                         ),
                         shape = RoundedCornerShape(12.dp)
                     ) {
-                        Text("Delete")
+                        Text(stringResource(Res.string.common_delete))
                     }
                 },
                 dismissButton = {
@@ -342,7 +353,7 @@ fun PlaylistsTab(
                         onClick = { playlistToDelete = null },
                         shape = RoundedCornerShape(12.dp)
                     ) {
-                        Text("Cancel")
+                        Text(stringResource(Res.string.common_cancel))
                     }
                 },
                 shape = RoundedCornerShape(24.dp)

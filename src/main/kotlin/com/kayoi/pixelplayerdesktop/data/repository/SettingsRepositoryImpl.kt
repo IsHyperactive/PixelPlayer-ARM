@@ -125,6 +125,11 @@ class SettingsRepositoryImpl(
         updateSettings { it.copy(repeatMode = repeatMode.coerceIn(0, 2)) }
     }
 
+    override suspend fun setAppLanguage(language: String) {
+        val normalized = language.takeIf { it in setOf("system", "en", "es-419") } ?: "system"
+        updateSettings { it.copy(appLanguage = normalized) }
+    }
+
     override suspend fun setInitialSetupDone(done: Boolean) {
         updateSettings { it.copy(initialSetupDone = done) }
     }

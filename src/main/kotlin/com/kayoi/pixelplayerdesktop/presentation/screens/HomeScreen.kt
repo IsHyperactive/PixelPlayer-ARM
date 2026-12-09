@@ -1,7 +1,22 @@
 package com.kayoi.pixelplayerdesktop.presentation.screens
 
+import com.kayoi.pixelplayerdesktop.generated.resources.home_shuffle_play
+import com.kayoi.pixelplayerdesktop.generated.resources.home_local_library
+import com.kayoi.pixelplayerdesktop.generated.resources.home_dynamic_theming
+import com.kayoi.pixelplayerdesktop.generated.resources.home_personalized_mixes
+
+import org.jetbrains.compose.resources.stringResource
 import com.kayoi.pixelplayerdesktop.generated.resources.ic_app_logo
 import com.kayoi.pixelplayerdesktop.generated.resources.Res
+import com.kayoi.pixelplayerdesktop.generated.resources.home_mix_title
+import com.kayoi.pixelplayerdesktop.generated.resources.home_mix_subtitle
+import com.kayoi.pixelplayerdesktop.generated.resources.shuffle_play
+import com.kayoi.pixelplayerdesktop.generated.resources.getting_started
+import com.kayoi.pixelplayerdesktop.generated.resources.welcome_title
+import com.kayoi.pixelplayerdesktop.generated.resources.home_empty_description
+import com.kayoi.pixelplayerdesktop.generated.resources.add_music_folders
+import com.kayoi.pixelplayerdesktop.generated.resources.scan
+import com.kayoi.pixelplayerdesktop.generated.resources.scan_library
 import com.kayoi.pixelplayerdesktop.generated.resources.ic_rounded_auto_awesome
 import com.kayoi.pixelplayerdesktop.generated.resources.ic_rounded_folder
 import com.kayoi.pixelplayerdesktop.generated.resources.ic_rounded_folder_open
@@ -170,13 +185,13 @@ fun HomeScreen(
                             ) {
                                 Column(modifier = Modifier.wrapContentWidth()) {
                                     Text(
-                                        text = "Your\nMix",
+                                        text = stringResource(Res.string.home_mix_title),
                                         style = compactTitleStyle,
                                         color = colors.onSurface,
                                         modifier = Modifier.padding(bottom = 4.dp)
                                     )
                                     Text(
-                                        text = "Today's Mix for you",
+                                        text = stringResource(Res.string.home_mix_subtitle),
                                         style = MaterialTheme.typography.bodyMedium,
                                         fontWeight = FontWeight.Medium,
                                         color = colors.onSurface.copy(alpha = 0.7f),
@@ -207,7 +222,7 @@ fun HomeScreen(
                                     ) {
                                         Icon(
                                             painter = painterResource(Res.drawable.ic_rounded_shuffle),
-                                            contentDescription = "Shuffle Play",
+                                            contentDescription = stringResource(Res.string.shuffle_play),
                                             modifier = Modifier.size(38.dp)
                                         )
                                     }
@@ -284,7 +299,7 @@ fun HomeScreen(
                                     ) {
                                         Icon(
                                             painter = painterResource(Res.drawable.ic_rounded_shuffle),
-                                            contentDescription = "Shuffle Play",
+                                            contentDescription = stringResource(Res.string.home_shuffle_play),
                                             modifier = Modifier.size(48.dp)
                                         )
                                     }
@@ -419,7 +434,7 @@ private fun HomeEmptyState(
                                 contentColor = colors.onPrimaryContainer
                             ) {
                                 Text(
-                                    text = "GETTING STARTED",
+                                    text = stringResource(Res.string.getting_started),
                                     style = MaterialTheme.typography.labelSmall,
                                     fontWeight = FontWeight.Bold,
                                     modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp),
@@ -429,13 +444,13 @@ private fun HomeEmptyState(
 
                             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                                 Text(
-                                    text = "Welcome to PixelPlayer",
+                                    text = stringResource(Res.string.welcome_title),
                                     style = MaterialTheme.typography.headlineMedium,
                                     fontWeight = FontWeight.Bold,
                                     color = colors.onSurface
                                 )
                                 Text(
-                                    text = "Your music library is currently empty. Add your music folders or trigger a scan to start listening with personalized mixes, dynamic themes, and lyrics.",
+                                    text = stringResource(Res.string.home_empty_description),
                                     style = MaterialTheme.typography.bodyMedium,
                                     color = colors.onSurfaceVariant.copy(alpha = 0.85f),
                                     lineHeight = 22.sp
@@ -460,7 +475,7 @@ private fun HomeEmptyState(
                                         modifier = Modifier.size(18.dp)
                                     )
                                     Spacer(modifier = Modifier.width(8.dp))
-                                    Text("Add Music Folders", fontWeight = FontWeight.SemiBold)
+                                    Text(stringResource(Res.string.add_music_folders), fontWeight = FontWeight.SemiBold)
                                 }
 
                                 FilledTonalButton(
@@ -473,7 +488,7 @@ private fun HomeEmptyState(
                                         modifier = Modifier.size(18.dp)
                                     )
                                     Spacer(modifier = Modifier.width(6.dp))
-                                    Text("Scan", fontWeight = FontWeight.SemiBold)
+                                    Text(stringResource(Res.string.scan), fontWeight = FontWeight.SemiBold)
                                 }
                             }
                         }
@@ -537,7 +552,7 @@ private fun HomeEmptyState(
                                             modifier = Modifier.size(20.dp)
                                         )
                                         Spacer(modifier = Modifier.width(8.dp))
-                                        Text("Add Music Folders", fontWeight = FontWeight.Bold)
+                                        Text(stringResource(Res.string.add_music_folders), fontWeight = FontWeight.Bold)
                                     }
 
                                     FilledTonalButton(
@@ -551,7 +566,7 @@ private fun HomeEmptyState(
                                             modifier = Modifier.size(18.dp)
                                         )
                                         Spacer(modifier = Modifier.width(6.dp))
-                                        Text("Scan Library", fontWeight = FontWeight.SemiBold)
+                                        Text(stringResource(Res.string.scan_library), fontWeight = FontWeight.SemiBold)
                                     }
                                 }
                             }
@@ -588,19 +603,19 @@ private fun HomeEmptyState(
                         FeatureHighlightCard(
                             icon = Res.drawable.ic_rounded_folder,
                             iconTint = colors.primary,
-                            title = "Local Music Library",
+                            title = stringResource(Res.string.home_local_library),
                             description = "Plays MP3, FLAC, AAC, WAV, OGG, and OPUS with fast indexing."
                         )
                         FeatureHighlightCard(
                             icon = Res.drawable.ic_rounded_palette,
                             iconTint = colors.secondary,
-                            title = "Dynamic Theming",
+                            title = stringResource(Res.string.home_dynamic_theming),
                             description = "Adapts interface colors dynamically to match your current song artwork."
                         )
                         FeatureHighlightCard(
                             icon = Res.drawable.ic_rounded_auto_awesome,
                             iconTint = colors.tertiary,
-                            title = "Personalized Mixes",
+                            title = stringResource(Res.string.home_personalized_mixes),
                             description = "Generates Daily Mixes and smart queues as you listen."
                         )
                     }
@@ -612,21 +627,21 @@ private fun HomeEmptyState(
                         FeatureHighlightCard(
                             icon = Res.drawable.ic_rounded_folder,
                             iconTint = colors.primary,
-                            title = "Local Music Library",
+                            title = stringResource(Res.string.home_local_library),
                             description = "Plays MP3, FLAC, AAC, WAV, OGG, and OPUS with fast indexing.",
                             modifier = Modifier.weight(1f)
                         )
                         FeatureHighlightCard(
                             icon = Res.drawable.ic_rounded_palette,
                             iconTint = colors.secondary,
-                            title = "Dynamic Theming",
+                            title = stringResource(Res.string.home_dynamic_theming),
                             description = "Adapts interface colors dynamically to match your current song artwork.",
                             modifier = Modifier.weight(1f)
                         )
                         FeatureHighlightCard(
                             icon = Res.drawable.ic_rounded_auto_awesome,
                             iconTint = colors.tertiary,
-                            title = "Personalized Mixes",
+                            title = stringResource(Res.string.home_personalized_mixes),
                             description = "Generates Daily Mixes and smart queues as you listen.",
                             modifier = Modifier.weight(1f)
                         )

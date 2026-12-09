@@ -1,4 +1,11 @@
 package com.kayoi.pixelplayerdesktop.presentation.components.subcomps
+import com.kayoi.pixelplayerdesktop.generated.resources.common_play
+import com.kayoi.pixelplayerdesktop.generated.resources.menu_play_next
+import com.kayoi.pixelplayerdesktop.generated.resources.menu_add_queue
+import com.kayoi.pixelplayerdesktop.generated.resources.menu_add_playlist
+import com.kayoi.pixelplayerdesktop.generated.resources.menu_go_artist
+
+import org.jetbrains.compose.resources.stringResource
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -116,7 +123,7 @@ fun AlbumOptionsDropdownMenu(
 
             if (onPlay != null) {
                 DropdownMenuItem(
-                    text = { Text("Play", fontWeight = FontWeight.Medium) },
+                    text = { Text(stringResource(Res.string.common_play), fontWeight = FontWeight.Medium) },
                     leadingIcon = {
                         Icon(
                             painter = painterResource(Res.drawable.ic_rounded_play_arrow),
@@ -138,7 +145,7 @@ fun AlbumOptionsDropdownMenu(
 
             if (onPlayNext != null) {
                 DropdownMenuItem(
-                    text = { Text("Play Next", fontWeight = FontWeight.Medium) },
+                    text = { Text(stringResource(Res.string.menu_play_next), fontWeight = FontWeight.Medium) },
                     leadingIcon = {
                         Icon(
                             painter = painterResource(Res.drawable.ic_automirrored_rounded_queue_music),
@@ -160,7 +167,7 @@ fun AlbumOptionsDropdownMenu(
 
             if (onAddToQueue != null) {
                 DropdownMenuItem(
-                    text = { Text("Add to Queue", fontWeight = FontWeight.Medium) },
+                    text = { Text(stringResource(Res.string.menu_add_queue), fontWeight = FontWeight.Medium) },
                     leadingIcon = {
                         Icon(
                             painter = painterResource(Res.drawable.ic_automirrored_rounded_queue_music),
@@ -182,7 +189,7 @@ fun AlbumOptionsDropdownMenu(
 
             if (onAddToPlaylist != null) {
                 DropdownMenuItem(
-                    text = { Text("Add to Playlist", fontWeight = FontWeight.Medium) },
+                    text = { Text(stringResource(Res.string.menu_add_playlist), fontWeight = FontWeight.Medium) },
                     leadingIcon = {
                         Icon(
                             painter = painterResource(Res.drawable.ic_automirrored_rounded_playlist_add),
@@ -204,7 +211,7 @@ fun AlbumOptionsDropdownMenu(
 
             if (onNavigateToArtist != null) {
                 DropdownMenuItem(
-                    text = { Text("Go to Artist", fontWeight = FontWeight.Medium) },
+                    text = { Text(stringResource(Res.string.menu_go_artist), fontWeight = FontWeight.Medium) },
                     leadingIcon = {
                         Icon(
                             painter = painterResource(Res.drawable.ic_rounded_person),

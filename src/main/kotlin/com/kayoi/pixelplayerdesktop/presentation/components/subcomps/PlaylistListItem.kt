@@ -1,4 +1,13 @@
 package com.kayoi.pixelplayerdesktop.presentation.components.subcomps
+import com.kayoi.pixelplayerdesktop.generated.resources.common_song_one
+import com.kayoi.pixelplayerdesktop.generated.resources.common_songs_count
+import com.kayoi.pixelplayerdesktop.generated.resources.menu_play_playlist
+import com.kayoi.pixelplayerdesktop.generated.resources.menu_more_options
+import com.kayoi.pixelplayerdesktop.generated.resources.menu_edit_playlist
+import com.kayoi.pixelplayerdesktop.generated.resources.menu_export_m3u
+import com.kayoi.pixelplayerdesktop.generated.resources.menu_delete
+
+import org.jetbrains.compose.resources.stringResource
 
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.foundation.ExperimentalFoundationApi
@@ -133,7 +142,7 @@ fun PlaylistListItem(
                     overflow = TextOverflow.Ellipsis
                 )
                 Spacer(modifier = Modifier.height(3.dp))
-                val songCountText = if (playlist.songIds.size == 1) "1 song" else "${playlist.songIds.size} songs"
+                val songCountText = if (playlist.songIds.size == 1) stringResource(Res.string.common_song_one) else stringResource(Res.string.common_songs_count, playlist.songIds.size)
                 Text(
                     text = songCountText,
                     style = MaterialTheme.typography.bodySmall,
@@ -156,7 +165,7 @@ fun PlaylistListItem(
                 ) {
                     Icon(
                         painter = painterResource(Res.drawable.ic_rounded_play_arrow),
-                        contentDescription = "Play playlist",
+                        contentDescription = stringResource(Res.string.menu_play_playlist),
                         modifier = Modifier.size(20.dp)
                     )
                 }
@@ -175,7 +184,7 @@ fun PlaylistListItem(
                 ) {
                     Icon(
                         painter = painterResource(Res.drawable.ic_rounded_more_vert),
-                        contentDescription = "More options",
+                        contentDescription = stringResource(Res.string.menu_more_options),
                         modifier = Modifier.size(18.dp)
                     )
                 }
@@ -194,7 +203,7 @@ fun PlaylistListItem(
                             .padding(horizontal = 4.dp, vertical = 4.dp)
                     ) {
                         DropdownMenuItem(
-                            text = { Text("Edit Playlist", fontWeight = FontWeight.Medium) },
+                            text = { Text(stringResource(Res.string.menu_edit_playlist), fontWeight = FontWeight.Medium) },
                             leadingIcon = {
                                 Icon(painterResource(Res.drawable.ic_rounded_edit), contentDescription = null, modifier = Modifier.size(18.dp))
                             },
@@ -208,7 +217,7 @@ fun PlaylistListItem(
                             }
                         )
                         DropdownMenuItem(
-                            text = { Text("Export as M3U", fontWeight = FontWeight.Medium) },
+                            text = { Text(stringResource(Res.string.menu_export_m3u), fontWeight = FontWeight.Medium) },
                             leadingIcon = {
                                 Icon(painterResource(Res.drawable.ic_outlined_file_upload), contentDescription = null, modifier = Modifier.size(18.dp))
                             },
@@ -248,7 +257,7 @@ fun PlaylistListItem(
                             )
                         }
                         DropdownMenuItem(
-                            text = { Text("Delete", fontWeight = FontWeight.Medium, color = colors.error) },
+                            text = { Text(stringResource(Res.string.menu_delete), fontWeight = FontWeight.Medium, color = colors.error) },
                             leadingIcon = {
                                 Icon(painterResource(Res.drawable.ic_rounded_delete), contentDescription = null, tint = colors.error, modifier = Modifier.size(18.dp))
                             },

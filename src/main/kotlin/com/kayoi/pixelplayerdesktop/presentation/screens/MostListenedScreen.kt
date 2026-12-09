@@ -1,5 +1,14 @@
 package com.kayoi.pixelplayerdesktop.presentation.screens
 
+import com.kayoi.pixelplayerdesktop.generated.resources.mini_artist_portrait_description
+import com.kayoi.pixelplayerdesktop.generated.resources.mini_cover_description
+import com.kayoi.pixelplayerdesktop.generated.resources.most_song_one
+import com.kayoi.pixelplayerdesktop.generated.resources.most_album_options
+import com.kayoi.pixelplayerdesktop.generated.resources.most_songs
+import com.kayoi.pixelplayerdesktop.generated.resources.most_artist_options
+
+import org.jetbrains.compose.resources.stringResource
+
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.ExperimentalFoundationApi
@@ -286,7 +295,7 @@ fun MostListenedScreen(
                         color = colors.onSurface
                     )
                     val subtitle = when (selectedTab) {
-                        MostListenedTab.SONGS -> if (activeListCount == 1) "1 song" else "$activeListCount songs"
+                        MostListenedTab.SONGS -> if (activeListCount == 1) stringResource(Res.string.most_song_one) else "$activeListCount songs"
                         MostListenedTab.ALBUMS -> if (activeListCount == 1) "1 album" else "$activeListCount albums"
                         MostListenedTab.ARTISTS -> if (activeListCount == 1) "1 artist" else "$activeListCount artists"
                     }
@@ -624,7 +633,7 @@ private fun MostListenedAlbumItem(
                     placeholderIconSize = 22.dp,
                     containerColor = colors.surfaceContainerHighest,
                     contentColor = colors.onSurfaceVariant,
-                    contentDescription = "${album.title} cover",
+                    contentDescription = stringResource(Res.string.mini_cover_description, album.title),
                     modifier = Modifier
                         .size(48.dp)
                         .clip(RoundedCornerShape(10.dp))
@@ -650,7 +659,7 @@ private fun MostListenedAlbumItem(
                         if (album.artist.isNotBlank()) append(album.artist)
                         if (album.songCount > 0) {
                             if (isNotEmpty()) append(" • ")
-                            append(if (album.songCount == 1) "1 song" else "${album.songCount} songs")
+                            append(if (album.songCount == 1) stringResource(Res.string.most_song_one) else "${album.songCount} songs")
                         }
                     }
                     Text(
@@ -675,7 +684,7 @@ private fun MostListenedAlbumItem(
                 ) {
                     Icon(
                         painter = painterResource(Res.drawable.ic_rounded_more_vert),
-                        contentDescription = "Album options",
+                        contentDescription = stringResource(Res.string.most_album_options),
                         modifier = Modifier.size(20.dp)
                     )
                 }
@@ -770,7 +779,7 @@ private fun MostListenedArtistItem(
                             placeholderIconSize = 22.dp,
                             containerColor = colors.primaryContainer,
                             contentColor = colors.onPrimaryContainer,
-                            contentDescription = "${artist.name} portrait",
+                            contentDescription = stringResource(Res.string.mini_artist_portrait_description, artist.name),
                             modifier = Modifier.fillMaxSize()
                         )
                     } else {
@@ -799,7 +808,7 @@ private fun MostListenedArtistItem(
                         color = colors.onSurface
                     )
                     Spacer(modifier = Modifier.height(2.dp))
-                    val subtitle = if (artist.songCount == 1) "1 song" else "${artist.songCount} songs"
+                    val subtitle = if (artist.songCount == 1) stringResource(Res.string.most_song_one) else stringResource(Res.string.most_songs, artist.songCount)
                     Text(
                         text = subtitle,
                         style = MaterialTheme.typography.bodyMedium,
@@ -822,7 +831,7 @@ private fun MostListenedArtistItem(
                 ) {
                     Icon(
                         painter = painterResource(Res.drawable.ic_rounded_more_vert),
-                        contentDescription = "Artist options",
+                        contentDescription = stringResource(Res.string.most_artist_options),
                         modifier = Modifier.size(20.dp)
                     )
                 }
