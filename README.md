@@ -13,7 +13,7 @@
     <img src="https://img.shields.io/github/v/release/IsHyperactive/PixelPlayer-ARM?include_prereleases&logo=github&style=for-the-badge&label=Releases" alt="GitHub releases"/>
   </a>
   <a href="https://github.com/IsHyperactive/PixelPlayer-ARM/actions">
-    <img src="https://img.shields.io/github/actions/workflow/status/IsHyperactive/PixelPlayer-ARM/ci.yml?branch=main&style=for-the-badge&logo=githubactions&label=CI" alt="CI status"/>
+    <img src="https://img.shields.io/github/actions/workflow/status/IsHyperactive/PixelPlayer-ARM/build-windows-arm64.yml?branch=main&style=for-the-badge&logo=githubactions&label=Windows%20ARM64" alt="Windows ARM64 build"/>
   </a>
   <img src="https://img.shields.io/badge/Windows-ARM64-blue?style=for-the-badge&logo=windows" alt="Windows ARM64"/>
   <img src="https://img.shields.io/badge/License-GPL--3.0-blue?style=for-the-badge" alt="GPL-3.0 license"/>
