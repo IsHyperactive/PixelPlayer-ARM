@@ -137,7 +137,10 @@ class MpvAudioEngine(
         api.mpv_set_property_string(handle, "gapless-audio", "yes")
         api.mpv_set_property_string(handle, "audio-client-name", "PixelPlayer")
         api.mpv_set_property_string(handle, "audio-pitch-correction", "yes")
-        api.mpv_set_property_string(handle, "audio-fallback-to-null", "no")
+        val audioFallbackToNull = System.getenv("PIXELPLAYER_MPV_AUDIO_FALLBACK_TO_NULL")
+            ?.takeIf { it.isNotBlank() }
+            ?: "no"
+        api.mpv_set_property_string(handle, "audio-fallback-to-null", audioFallbackToNull)
         val speedStr = String.format(java.util.Locale.US, "%.2f", _playbackSpeed.value)
         api.mpv_set_property_string(handle, "speed", speedStr)
 
