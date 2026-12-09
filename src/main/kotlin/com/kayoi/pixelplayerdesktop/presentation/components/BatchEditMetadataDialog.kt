@@ -1,5 +1,27 @@
 package com.kayoi.pixelplayerdesktop.presentation.components
 
+import com.kayoi.pixelplayerdesktop.generated.resources.batch_edit_title
+import com.kayoi.pixelplayerdesktop.generated.resources.batch_artwork_removed
+import com.kayoi.pixelplayerdesktop.generated.resources.batch_artwork_remove_all
+import com.kayoi.pixelplayerdesktop.generated.resources.batch_artwork_new_image
+import com.kayoi.pixelplayerdesktop.generated.resources.batch_artwork_keep_existing
+import com.kayoi.pixelplayerdesktop.generated.resources.batch_selection_summary
+import com.kayoi.pixelplayerdesktop.generated.resources.batch_total_tracks
+import com.kayoi.pixelplayerdesktop.generated.resources.batch_artists_count
+import com.kayoi.pixelplayerdesktop.generated.resources.batch_albums_count
+import com.kayoi.pixelplayerdesktop.generated.resources.batch_select_fields
+import com.kayoi.pixelplayerdesktop.generated.resources.batch_auto_renumber
+import com.kayoi.pixelplayerdesktop.generated.resources.batch_renumber_desc
+import com.kayoi.pixelplayerdesktop.generated.resources.batch_order_by
+import com.kayoi.pixelplayerdesktop.generated.resources.batch_numbered_preview
+import com.kayoi.pixelplayerdesktop.generated.resources.batch_rename_files
+import com.kayoi.pixelplayerdesktop.generated.resources.batch_standardize_names
+import com.kayoi.pixelplayerdesktop.generated.resources.batch_filename_preview
+import com.kayoi.pixelplayerdesktop.generated.resources.batch_original
+import com.kayoi.pixelplayerdesktop.generated.resources.batch_renamed
+import com.kayoi.pixelplayerdesktop.generated.resources.batch_saving_progress
+import com.kayoi.pixelplayerdesktop.generated.resources.batch_save_result
+
 import com.kayoi.pixelplayerdesktop.generated.resources.common_search_album_online
 import com.kayoi.pixelplayerdesktop.generated.resources.common_close
 import com.kayoi.pixelplayerdesktop.generated.resources.common_artwork_preview
@@ -226,7 +248,7 @@ fun BatchEditMetadataDialog(
                     Spacer(modifier = Modifier.width(12.dp))
                     Column(modifier = Modifier.weight(1f)) {
                         Text(
-                            text = "Batch Edit Metadata",
+                            text = stringResource(Res.string.batch_edit_title),
                             style = MaterialTheme.typography.titleLarge,
                             fontWeight = FontWeight.Bold,
                             color = colors.onSurface
@@ -304,7 +326,7 @@ fun BatchEditMetadataDialog(
                                         )
                                         Spacer(modifier = Modifier.height(6.dp))
                                         Text(
-                                            text = "Artwork will be removed",
+                                            text = stringResource(Res.string.batch_artwork_removed),
                                             style = MaterialTheme.typography.labelSmall,
                                             color = colors.error,
                                             textAlign = TextAlign.Center,
@@ -337,9 +359,9 @@ fun BatchEditMetadataDialog(
                         Spacer(modifier = Modifier.height(10.dp))
 
                         val artStatusText = when {
-                            newCoverArtUpdate?.isDeletion == true -> "Artwork: Remove from all"
-                            newCoverArtUpdate?.bytes != null -> "Artwork: New image selected"
-                            else -> "Artwork: Keep existing"
+                            newCoverArtUpdate?.isDeletion == true -> stringResource(Res.string.batch_artwork_remove_all)
+                            newCoverArtUpdate?.bytes != null -> stringResource(Res.string.batch_artwork_new_image)
+                            else -> stringResource(Res.string.batch_artwork_keep_existing)
                         }
                         Text(
                             text = artStatusText,
@@ -422,23 +444,23 @@ fun BatchEditMetadataDialog(
                                 verticalArrangement = Arrangement.spacedBy(4.dp)
                             ) {
                                 Text(
-                                    text = "Selection Summary",
+                                    text = stringResource(Res.string.batch_selection_summary),
                                     style = MaterialTheme.typography.labelMedium,
                                     fontWeight = FontWeight.Bold,
                                     color = colors.primary
                                 )
                                 Text(
-                                    text = "Total: ${songs.size} tracks",
+                                    text = stringResource(Res.string.batch_total_tracks, songs.size),
                                     style = MaterialTheme.typography.bodySmall,
                                     color = colors.onSurfaceVariant
                                 )
                                 Text(
-                                    text = "Artists: ${songs.map { it.artist }.distinct().size}",
+                                    text = stringResource(Res.string.batch_artists_count, songs.map { it.artist }.distinct().size),
                                     style = MaterialTheme.typography.bodySmall,
                                     color = colors.onSurfaceVariant
                                 )
                                 Text(
-                                    text = "Albums: ${songs.map { it.album }.distinct().size}",
+                                    text = stringResource(Res.string.batch_albums_count, songs.map { it.album }.distinct().size),
                                     style = MaterialTheme.typography.bodySmall,
                                     color = colors.onSurfaceVariant
                                 )
@@ -461,7 +483,7 @@ fun BatchEditMetadataDialog(
                             verticalArrangement = Arrangement.spacedBy(10.dp)
                         ) {
                             Text(
-                                text = "Select fields to apply to all selected tracks:",
+                                text = stringResource(Res.string.batch_select_fields),
                                 style = MaterialTheme.typography.labelMedium,
                                 color = colors.onSurfaceVariant
                             )
@@ -658,13 +680,13 @@ fun BatchEditMetadataDialog(
                                         Spacer(modifier = Modifier.width(12.dp))
                                         Column(modifier = Modifier.weight(1f)) {
                                             Text(
-                                                text = "Auto-Renumber Track Numbers",
+                                                text = stringResource(Res.string.batch_auto_renumber),
                                                 style = MaterialTheme.typography.bodyMedium,
                                                 fontWeight = FontWeight.SemiBold,
                                                 color = colors.onSurface
                                             )
                                             Text(
-                                                text = "Sequentially number tracks 1 to ${songs.size}",
+                                                text = stringResource(Res.string.batch_renumber_desc, songs.size),
                                                 style = MaterialTheme.typography.labelSmall,
                                                 color = colors.onSurfaceVariant
                                             )
@@ -685,7 +707,7 @@ fun BatchEditMetadataDialog(
                                             verticalAlignment = Alignment.CenterVertically
                                         ) {
                                             Text(
-                                                text = "Order by:",
+                                                text = stringResource(Res.string.batch_order_by),
                                                 style = MaterialTheme.typography.labelMedium,
                                                 fontWeight = FontWeight.SemiBold,
                                                 color = colors.onSurfaceVariant
@@ -708,7 +730,7 @@ fun BatchEditMetadataDialog(
                                         Spacer(modifier = Modifier.height(10.dp))
 
                                         Text(
-                                            text = "Numbered Tracklist Preview:",
+                                            text = stringResource(Res.string.batch_numbered_preview),
                                             style = MaterialTheme.typography.labelSmall,
                                             fontWeight = FontWeight.Bold,
                                             color = colors.primary
@@ -816,13 +838,13 @@ fun BatchEditMetadataDialog(
                                         Spacer(modifier = Modifier.width(12.dp))
                                         Column(modifier = Modifier.weight(1f)) {
                                             Text(
-                                                text = "Rename Audio Files",
+                                                text = stringResource(Res.string.batch_rename_files),
                                                 style = MaterialTheme.typography.bodyMedium,
                                                 fontWeight = FontWeight.SemiBold,
                                                 color = colors.onSurface
                                             )
                                             Text(
-                                                text = "Standardize file names on disk using a pattern",
+                                                text = stringResource(Res.string.batch_standardize_names),
                                                 style = MaterialTheme.typography.labelSmall,
                                                 color = colors.onSurfaceVariant
                                             )
@@ -883,7 +905,7 @@ fun BatchEditMetadataDialog(
                                                 verticalArrangement = Arrangement.spacedBy(6.dp)
                                             ) {
                                                 Text(
-                                                    text = "Filename Preview (First 2 tracks):",
+                                                    text = stringResource(Res.string.batch_filename_preview),
                                                     style = MaterialTheme.typography.labelSmall,
                                                     fontWeight = FontWeight.Bold,
                                                     color = colors.primary
@@ -915,7 +937,7 @@ fun BatchEditMetadataDialog(
                                                             verticalAlignment = Alignment.Top
                                                         ) {
                                                             Text(
-                                                                text = "Original: ",
+                                                                text = stringResource(Res.string.batch_original),
                                                                 style = MaterialTheme.typography.labelSmall,
                                                                 color = colors.onSurfaceVariant,
                                                                 fontWeight = FontWeight.SemiBold
@@ -935,7 +957,7 @@ fun BatchEditMetadataDialog(
                                                             verticalAlignment = Alignment.Top
                                                         ) {
                                                             Text(
-                                                                text = "Renamed:  ",
+                                                                text = stringResource(Res.string.batch_renamed),
                                                                 style = MaterialTheme.typography.labelSmall,
                                                                 color = colors.primary,
                                                                 fontWeight = FontWeight.Bold
@@ -1006,7 +1028,7 @@ fun BatchEditMetadataDialog(
                             trackColor = colors.surfaceContainerHighest
                         )
                         Text(
-                            text = "Saving tag $savedProgress of ${songs.size}...",
+                            text = stringResource(Res.string.batch_saving_progress, savedProgress, songs.size),
                             style = MaterialTheme.typography.labelSmall,
                             color = colors.primary,
                             fontWeight = FontWeight.Medium
@@ -1075,7 +1097,7 @@ fun BatchEditMetadataDialog(
                                 if (result.failureCount == 0) {
                                     onDismiss()
                                 } else {
-                                    errorMessage = "Saved ${result.successCount} of ${result.total}. ${result.failureCount} failed: ${result.errors.take(2).joinToString("; ")}"
+                                    errorMessage = stringResource(Res.string.batch_save_result, result.successCount, result.total, result.failureCount, result.errors.take(2).joinToString("; "))
                                 }
                             }
                         },
