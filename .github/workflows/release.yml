@@ -178,6 +178,8 @@ jobs:
             "- Surface Pen input support.",
             "- Refined seek slider gesture handling to distinguish seeking from vertical scrolling.",
             "- Functional tests and native ARM64 binary verification completed before publication.",
+            "- Album and artist track indexes are built off the UI thread; Home listening mixes are generated in the background.",
+            "- Missing artist portraits are fetched from Deezer, deduplicated, and stored in a disposable cache capped at 64 MB.",
             "",
             "### Downloads",
             "- PixelPlayer-v$($tag.TrimStart('v'))-windows-arm64-setup.exe: Windows ARM64 installer.",
