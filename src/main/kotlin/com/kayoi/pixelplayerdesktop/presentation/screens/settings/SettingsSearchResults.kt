@@ -1,4 +1,9 @@
 package com.kayoi.pixelplayerdesktop.presentation.screens.settings
+import com.kayoi.pixelplayerdesktop.generated.resources.settings_search_title
+import com.kayoi.pixelplayerdesktop.generated.resources.settings_search_result_one
+import com.kayoi.pixelplayerdesktop.generated.resources.settings_search_result_other
+import com.kayoi.pixelplayerdesktop.generated.resources.settings_search_no_match
+import com.kayoi.pixelplayerdesktop.generated.resources.settings_search_hint
 
 import com.kayoi.pixelplayerdesktop.generated.resources.Res
 import com.kayoi.pixelplayerdesktop.generated.resources.ic_rounded_chevron_right
@@ -60,7 +65,7 @@ fun SettingsSearchResults(
             ) {
                 Column {
                     Text(
-                        text = "Search Settings",
+                        text = stringResource(Res.string.settings_search_title),
                         style = MaterialTheme.typography.headlineMedium.copy(
                             fontWeight = FontWeight.Bold,
                             letterSpacing = (-0.5).sp
@@ -69,7 +74,7 @@ fun SettingsSearchResults(
                     )
                     Spacer(modifier = Modifier.height(4.dp))
                     Text(
-                        text = "${results.size} ${if (results.size == 1) "result" else "results"} for \"$query\"",
+                        text = if (results.size == 1) stringResource(Res.string.settings_search_result_one, query) else stringResource(Res.string.settings_search_result_other, results.size, query),
                         style = MaterialTheme.typography.bodyMedium,
                         color = colors.onSurfaceVariant
                     )
@@ -100,14 +105,14 @@ fun SettingsSearchResults(
                         }
                         Spacer(modifier = Modifier.height(16.dp))
                         Text(
-                            text = "No settings found matching \"$query\"",
+                            text = stringResource(Res.string.settings_search_no_match, query),
                             style = MaterialTheme.typography.titleMedium,
                             fontWeight = FontWeight.SemiBold,
                             color = colors.onSurface
                         )
                         Spacer(modifier = Modifier.height(4.dp))
                         Text(
-                            text = "Try searching for audio, theme, folders, or equalizer",
+                            text = stringResource(Res.string.settings_search_hint),
                             style = MaterialTheme.typography.bodySmall,
                             color = colors.onSurfaceVariant.copy(alpha = 0.7f)
                         )
