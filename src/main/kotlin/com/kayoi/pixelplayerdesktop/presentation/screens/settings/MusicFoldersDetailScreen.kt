@@ -23,6 +23,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.sizeIn
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
@@ -242,7 +243,7 @@ fun MusicFoldersDetailScreen(
                     ) {
                         IconButton(
                             onClick = { currentDirectory = null },
-                            modifier = Modifier.size(32.dp)
+                            modifier = Modifier.sizeIn(minWidth = 48.dp, minHeight = 48.dp)
                         ) {
                             Icon(
                                 painter = painterResource(Res.drawable.ic_rounded_home),
@@ -675,7 +676,7 @@ fun FileExplorerDirectoryItem(
                 if (onDelete != null) {
                     IconButton(
                         onClick = onDelete,
-                        modifier = Modifier.size(36.dp),
+                        modifier = Modifier.sizeIn(minWidth = 48.dp, minHeight = 48.dp),
                         colors = IconButtonDefaults.iconButtonColors(
                             contentColor = colors.onSurfaceVariant.copy(alpha = 0.75f)
                         )
