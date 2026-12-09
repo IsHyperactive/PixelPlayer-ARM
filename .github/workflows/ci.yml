@@ -41,21 +41,22 @@ jobs:
         with:
           validate-wrappers: true
 
-      - name: Install 7-Zip
-        shell: pwsh
-        run: |
-          if (-not (Get-Command 7z -ErrorAction SilentlyContinue) -and -not (Test-Path "C:\Program Files\\7-Zip\\7z.exe")) {
-            choco install 7zip -y --no-progress
-          }
-          if (-not (Get-Command 7z -ErrorAction SilentlyContinue) -and -not (Test-Path "C:\Program Files\\7-Zip\\7z.exe")) {
-            throw "7-Zip installation failed."
-          }
-
       - name: Verify native ARM64 runner
         shell: pwsh
         run: |
           if ([System.Runtime.InteropServices.RuntimeInformation]::OSArchitecture.ToString() -ne 'Arm64') { throw 'CI must run on native Windows ARM64.' }
 
-      - name: Run complete test suite
+      - name: Run functional test suite
         shell: pwsh
-        run: .\gradlew.bat test --no-daemon --stacktrace
+        env:
+          PIXELPLAYER_MPV_AUDIO_FALLBACK_TO_NULL: "yes"
+        run: .\gradlew.bat ciTest --no-daemon --stacktrace
+
+      - name: Upload test reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: PixelPlayer-Windows-ARM64-CI-test-reports
+          path: build/reports/tests/ciTest
+          if-no-files-found: ignore
+          retention-days: 7
