@@ -133,9 +133,16 @@ kotlin {
     sourceSets.getByName("main").kotlin.srcDir(generateBuildConfig)
 }
 
+val functionalTestLauncher = javaToolchains.launcherFor {
+    // Compile/package with JDK 25 for the FFM touch bridge, but execute tests on JDK 21.
+    // Microsoft OpenJDK 25.0.5 ARM64 currently crashes inside KERNELBASE while running
+    // the existing native-backed test suite; tests do not need the FFM runtime.
+    languageVersion.set(JavaLanguageVersion.of(21))
+}
+
 tasks.test {
     useJUnitPlatform()
-    // SQLite/JNA load native libraries in test workers on Windows ARM64.
+    javaLauncher.set(functionalTestLauncher)
     jvmArgs("--enable-native-access=ALL-UNNAMED")
     maxParallelForks = 1
 }
@@ -148,6 +155,7 @@ tasks.register<Test>("ciTest") {
     testClassesDirs = sourceSets["test"].output.classesDirs
     classpath = sourceSets["test"].runtimeClasspath
     useJUnitPlatform()
+    javaLauncher.set(functionalTestLauncher)
     jvmArgs("--enable-native-access=ALL-UNNAMED")
     maxParallelForks = 1
     exclude("**/*Benchmark*")
