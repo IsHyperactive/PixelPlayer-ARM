@@ -1,4 +1,4 @@
-name: Build Windows ARM64
+name: Build PixelPlayer Windows ARM64
 
 on:
   workflow_dispatch:
@@ -15,10 +15,15 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: pixelplayer-windows-arm64-${{ github.ref }}
+  cancel-in-progress: false
+
 jobs:
   build-windows-arm64:
     name: Native Windows ARM64 package
     runs-on: windows-11-arm
+    timeout-minutes: 90
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -26,9 +31,8 @@ jobs:
       - name: Verify native ARM64 runner
         shell: pwsh
         run: |
-          Write-Host "OS architecture: $env:PROCESSOR_ARCHITECTURE"
           if ($env:PROCESSOR_ARCHITECTURE -ne "ARM64") {
-            throw "This workflow must run on a native Windows ARM64 runner."
+            throw "Expected a native Windows ARM64 runner; got $env:PROCESSOR_ARCHITECTURE."
           }
 
       - name: Set up JDK 21 ARM64
@@ -37,36 +41,75 @@ jobs:
           distribution: temurin
           java-version: "21"
           architecture: aarch64
+          cache: gradle
+
+      - name: Verify Java architecture
+        shell: pwsh
+        run: |
+          $details = (& java -XshowSettings:properties -version 2>&1 | Out-String)
+          $details | Write-Host
+          if ($details -notmatch 'os\.arch\s*=\s*aarch64|os\.arch\s*=\s*arm64') {
+            throw "The selected Java runtime is not ARM64."
+          }
 
       - name: Set up 7-Zip
         shell: pwsh
         run: |
-          if (-not (Get-Command 7z -ErrorAction SilentlyContinue)) {
+          $sevenZip = @(
+            "C:\Program Files\7-Zip\7z.exe",
+            "C:\Program Files (x86)\7-Zip\7z.exe"
+          ) | Where-Object { Test-Path $_ } | Select-Object -First 1
+          if (-not $sevenZip) {
             choco install 7zip -y --no-progress
           }
+          if (-not (Get-Command 7z -ErrorAction SilentlyContinue) -and
+              -not (Test-Path "C:\Program Files\7-Zip\7z.exe")) {
+            throw "7-Zip installation failed."
+          }
 
-      - name: Build native ARM64 EXE
-        shell: pwsh
-        run: .\gradlew.bat packageExe createDistributable "-PAPP_VERSION_NAME=0.1.0-arm64" --no-daemon --stacktrace
-
-      - name: Verify bundled libmpv architecture
+      - name: Run tests and build native ARM64 packages
         shell: pwsh
         run: |
-          $dll = Get-ChildItem "src/main/resources-packaged/windows/mpv/libmpv-2.dll" -ErrorAction Stop
-          $bytes = [System.IO.File]::ReadAllBytes($dll.FullName)
-          $peOffset = [BitConverter]::ToInt32($bytes, 0x3c)
-          $machine = [BitConverter]::ToUInt16($bytes, $peOffset + 4)
-          if ($machine -ne 0xAA64) {
-            throw ("libmpv is not ARM64. PE machine: 0x{0:X4}" -f $machine)
-          }
-          Write-Host "libmpv verified as ARM64 (PE 0xAA64)."
+          $versionLine = Get-Content gradle.properties | Where-Object { $_ -match '^APP_VERSION_NAME=' } | Select-Object -First 1
+          if (-not $versionLine) { throw "APP_VERSION_NAME is missing from gradle.properties." }
+          $version = $versionLine.Split('=', 2)[1].Trim()
+          if (-not $version) { throw "APP_VERSION_NAME is empty." }
+          Write-Host "Building PixelPlayer version $version for Windows ARM64."
+          .\gradlew.bat test packageExe createDistributable "-PAPP_VERSION_NAME=$version" --no-daemon --stacktrace
 
-      - name: Upload ARM64 packages
+      - name: Verify native ARM64 binaries
+        shell: pwsh
+        run: |
+          function Get-PeMachine([string]$Path) {
+            $bytes = [System.IO.File]::ReadAllBytes($Path)
+            if ($bytes.Length -lt 0x40) { throw "Invalid PE file: $Path" }
+            $offset = [BitConverter]::ToInt32($bytes, 0x3c)
+            if ($offset -lt 0 -or $offset + 6 -gt $bytes.Length) { throw "Invalid PE header: $Path" }
+            return [BitConverter]::ToUInt16($bytes, $offset + 4)
+          }
+
+          $expected = 0xAA64
+          $mpv = "src/main/resources-packaged/windows/mpv/libmpv-2.dll"
+          if (-not (Test-Path $mpv)) { throw "Bundled libmpv is missing: $mpv" }
+          $mpvMachine = Get-PeMachine $mpv
+          if ($mpvMachine -ne $expected) {
+            throw ("libmpv is not ARM64. PE machine: 0x{0:X4}" -f $mpvMachine)
+          }
+
+          $runtimeJava = Get-ChildItem "build/compose/binaries/main/app" -Filter "java.exe" -Recurse -File | Select-Object -First 1
+          if (-not $runtimeJava) { throw "Bundled Java runtime was not found in the application image." }
+          $javaMachine = Get-PeMachine $runtimeJava.FullName
+          if ($javaMachine -ne $expected) {
+            throw ("Bundled java.exe is not ARM64. PE machine: 0x{0:X4}" -f $javaMachine)
+          }
+
+          Write-Host "Verified ARM64 libmpv and bundled Java runtime."
+
+      - name: Upload Windows ARM64 build
         uses: actions/upload-artifact@v4
         with:
           name: PixelPlayer-Windows-ARM64
           path: |
-            build/compose/binaries/main/**/*.exe
-            build/compose/binaries/main/**/*.msi
+            build/compose/binaries/main/**
           if-no-files-found: error
           retention-days: 14
