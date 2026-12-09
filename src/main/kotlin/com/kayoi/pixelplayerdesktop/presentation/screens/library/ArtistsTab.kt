@@ -26,6 +26,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.withContext
 
 import com.kayoi.pixelplayerdesktop.data.model.Artist
@@ -89,21 +90,26 @@ fun ArtistsTab(
             songs,
             artists
         ) {
+            delay(120)
             value = withContext(Dispatchers.Default) {
                 val tracksByArtist = artists.associate { it.id to mutableListOf<Song>() }
                 val artistNames = artists.map { it.id to it.name.trim().lowercase() }
-                val artistIdsByName = artists.associate { it.name.trim().lowercase() to it.id }
+                val artistIdsByName = artists.groupBy { it.name.trim().lowercase() }
+                    .mapValues { (_, matchingArtists) -> matchingArtists.map { it.id } }
 
                 songs.forEach { song ->
                     val matchedIds = LinkedHashSet<Long>()
                     if (song.artistId != 0L) matchedIds.add(song.artistId)
                     song.artists.forEach { songArtist ->
                         if (songArtist.id != 0L) matchedIds.add(songArtist.id)
-                        artistIdsByName[songArtist.name.trim().lowercase()]?.let(matchedIds::add)
+                        artistIdsByName[songArtist.name.trim().lowercase()]
+                            .orEmpty()
+                            .forEach(matchedIds::add)
                     }
 
+                    val hasKnownArtist = matchedIds.any(tracksByArtist::containsKey)
                     val rawArtist = song.artist.trim().lowercase()
-                    if (rawArtist.isNotEmpty()) {
+                    if (!hasKnownArtist && rawArtist.isNotEmpty()) {
                         artistNames.forEach { (artistId, artistName) ->
                             if (artistName.isNotEmpty() && rawArtist.contains(artistName)) {
                                 matchedIds.add(artistId)
