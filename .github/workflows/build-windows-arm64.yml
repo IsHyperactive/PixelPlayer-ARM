@@ -45,7 +45,7 @@ jobs:
       - name: Run functional test suite
         shell: pwsh
         env:
-          PIXELPLAYER_MPV_AUDIO_FALLBACK_TO_NULL: "yes"
+          PIXELPLAYER_MPV_AUDIO_OUTPUT: "null"
         run: .\gradlew.bat ciTest --no-daemon --stacktrace
 
       - name: Upload test reports
