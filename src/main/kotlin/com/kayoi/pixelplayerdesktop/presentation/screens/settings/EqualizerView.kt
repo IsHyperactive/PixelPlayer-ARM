@@ -484,7 +484,7 @@ private fun BandSliderColumn(
                 thumbColor = colors.primary,
                 modifier = Modifier
                     .fillMaxHeight()
-                    .width(32.dp)
+                    .width(48.dp)
             )
         }
 

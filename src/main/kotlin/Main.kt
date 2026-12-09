@@ -77,6 +77,8 @@ import org.koin.core.context.GlobalContext
 import org.koin.core.context.startKoin
 import com.kayoi.pixelplayerdesktop.domain.player.AudioEngine
 import com.kayoi.pixelplayerdesktop.lifecycle.AppShutdownCoordinator
+import com.kayoi.pixelplayerdesktop.platform.windows.WindowsTouchWindowHook
+import dev.nihildigit.windowstouch.ProvideTouchViewConfiguration
 
 // 600 x 400 keeps the window inside a half-screen snap zone on a 1280-dp-wide display.
 private const val MIN_CONTENT_WIDTH_DP = 600
@@ -512,6 +514,7 @@ fun main(args: Array<String> = emptyArray()) {
          }
     ) {
         DisposableEffect(window) {
+            val touchHook = WindowsTouchWindowHook.attach(window)
             if (icoIconImages.isNotEmpty()) {
                 window.iconImages = icoIconImages
             }
@@ -599,6 +602,7 @@ fun main(args: Array<String> = emptyArray()) {
             window.addComponentListener(componentListener)
 
             onDispose {
+                touchHook?.close()
                 window.removeComponentListener(componentListener)
                 window.removeWindowStateListener(windowStateListener)
             }
@@ -634,6 +638,7 @@ fun main(args: Array<String> = emptyArray()) {
             )
         }
 
+        ProvideTouchViewConfiguration {
         CompositionLocalProvider(
             LocalDensity provides scaledDensity,
             LocalWindowMinimized provides windowState.isMinimized,
@@ -669,6 +674,7 @@ fun main(args: Array<String> = emptyArray()) {
                     }
                 }
             }
+        }
         }
     }
 

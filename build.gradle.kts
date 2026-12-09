@@ -38,6 +38,9 @@ dependencies {
     implementation(compose.components.resources)
     implementation("androidx.navigationevent:navigationevent-compose:1.1.1")
 
+    // Native Windows multi-touch and Surface Pen input for Compose Desktop.
+    implementation("dev.nihildigit:compose-windows-touch:0.1.0")
+
     // Coroutines
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-core:1.10.1")
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-swing:1.10.1")
@@ -125,12 +128,23 @@ val generateBuildConfig = tasks.register("generateBuildConfig") {
 }
 
 kotlin {
-    jvmToolchain(21)
+    // The native pointer bridge uses the finalized Foreign Function & Memory API (JDK 22+).
+    jvmToolchain(23)
     sourceSets.getByName("main").kotlin.srcDir(generateBuildConfig)
+}
+
+val functionalTestLauncher = javaToolchains.launcherFor {
+    // Use the same supported ARM64 JDK for compilation, packaging, and tests.
+    // Microsoft OpenJDK 25.0.5 ARM64 crashed inside KERNELBASE while running
+    // the existing native-backed test suite; tests do not need the FFM runtime.
+    languageVersion.set(JavaLanguageVersion.of(23))
 }
 
 tasks.test {
     useJUnitPlatform()
+    javaLauncher.set(functionalTestLauncher)
+    jvmArgs("--enable-native-access=ALL-UNNAMED")
+    maxParallelForks = 1
 }
 
 // CI runs functional tests; timing-sensitive benchmarks remain available via the full "test" task.
@@ -141,6 +155,9 @@ tasks.register<Test>("ciTest") {
     testClassesDirs = sourceSets["test"].output.classesDirs
     classpath = sourceSets["test"].runtimeClasspath
     useJUnitPlatform()
+    javaLauncher.set(functionalTestLauncher)
+    jvmArgs("--enable-native-access=ALL-UNNAMED")
+    maxParallelForks = 1
     exclude("**/*Benchmark*")
 }
 
@@ -158,6 +175,7 @@ compose.desktop {
 
         jvmArgs(
             "-Dfile.encoding=UTF-8",
+            "--enable-native-access=ALL-UNNAMED",
             "-Dsun.jnu.encoding=UTF-8",
             "-Djna.encoding=UTF-8",
             "-Xms48m",

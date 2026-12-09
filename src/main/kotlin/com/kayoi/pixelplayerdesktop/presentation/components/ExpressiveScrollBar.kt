@@ -97,6 +97,8 @@ fun ExpressiveScrollBar(
     val surfaceVariantColor = trackColor ?: MaterialTheme.colorScheme.surfaceContainerHighest.copy(alpha = 0.5f)
     val innerIcon = Res.drawable.ic_rounded_unfold_more
     val expandedIndicatorWidth = (indicatorExpandedWidth + indicatorExpandedWidthBoost).coerceAtLeast(thickness)
+    // Keep the visual thumb narrow while giving finger and pen input a reliable hit area.
+    val interactionWidth = maxOf(expandedIndicatorWidth + paddingEnd, 44.dp)
 
     val isInteracting = isHovered || isDragging
 
@@ -115,7 +117,7 @@ fun ExpressiveScrollBar(
     BoxWithConstraints(
         modifier = modifier
             .fillMaxHeight()
-            .width(expandedIndicatorWidth + paddingEnd)
+            .width(interactionWidth)
     ) {
         val density = LocalDensity.current
         val constraintsMaxWidth = maxWidth
