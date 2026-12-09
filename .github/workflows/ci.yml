@@ -35,15 +35,15 @@ jobs:
       - name: Set up JDK 21 for functional test runtime
         uses: actions/setup-java@v6
         with:
-          distribution: "microsoft"
-          java-version: "21"
+          distribution: temurin
+          java-version: "23.0.2"
           architecture: aarch64
 
       - name: Set up JDK 25 for FFM build and packaging
         uses: actions/setup-java@v6
         with:
-          distribution: "microsoft"
-          java-version: "25"
+          distribution: temurin
+          java-version: "23.0.2"
           architecture: aarch64
 
       - name: Setup Gradle

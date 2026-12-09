@@ -129,7 +129,7 @@ val generateBuildConfig = tasks.register("generateBuildConfig") {
 
 kotlin {
     // The native pointer bridge uses the finalized Foreign Function & Memory API (JDK 22+).
-    jvmToolchain(25)
+    jvmToolchain(23)
     sourceSets.getByName("main").kotlin.srcDir(generateBuildConfig)
 }
 
