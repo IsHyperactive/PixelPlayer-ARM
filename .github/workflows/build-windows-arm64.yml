@@ -106,6 +106,10 @@ jobs:
             if ($bytes.Length -lt 0x40) { throw "Invalid PE file: $Path" }
             $offset = [BitConverter]::ToInt32($bytes, 0x3c)
             if ($offset -lt 0 -or $offset + 6 -gt $bytes.Length) { throw "Invalid PE header: $Path" }
+            if ($bytes[$offset] -ne 0x50 -or $bytes[$offset + 1] -ne 0x45 -or
+                $bytes[$offset + 2] -ne 0 -or $bytes[$offset + 3] -ne 0) {
+              throw "Missing PE signature: $Path"
+            }
             return [BitConverter]::ToUInt16($bytes, $offset + 4)
           }
 
@@ -118,15 +122,30 @@ jobs:
           }
 
           $appRoot = "build/compose/binaries/main/app"
-          $runtimeJava = Get-ChildItem $appRoot -Filter "java.exe" -Recurse -File | Select-Object -First 1
-          if (-not $runtimeJava) { throw "Bundled Java runtime was not found in the application image." }
-          $javaMachine = Get-PeMachine $runtimeJava.FullName
-          if ($javaMachine -ne $expected) {
-            throw ("Bundled java.exe is not ARM64. PE machine: 0x{0:X4}" -f $javaMachine)
+          if (-not (Test-Path $appRoot)) { throw "Application image was not found: $appRoot" }
+
+          # Compose Desktop may package the JVM without a java.exe launcher.
+          # jvm.dll is the actual HotSpot runtime binary and must be ARM64.
+          $jvm = Get-ChildItem $appRoot -Filter "jvm.dll" -Recurse -File | Select-Object -First 1
+          if (-not $jvm) { throw "Bundled Java VM (jvm.dll) was not found in the application image." }
+          $jvmMachine = Get-PeMachine $jvm.FullName
+          if ($jvmMachine -ne $expected) {
+            throw ("Bundled JVM is not ARM64: {0} (PE 0x{1:X4})" -f $jvm.FullName, $jvmMachine)
           }
 
-          $appExecutables = Get-ChildItem $appRoot -Filter "*.exe" -Recurse -File
-          if (-not $appExecutables) { throw "No application executables were found in the app image." }
+          # If a java.exe launcher is present, validate it too; its absence alone
+          # is not an error because the Compose app image can use its own launcher.
+          $javaLaunchers = Get-ChildItem $appRoot -Filter "java.exe" -Recurse -File
+          foreach ($java in $javaLaunchers) {
+            $machine = Get-PeMachine $java.FullName
+            if ($machine -ne $expected) {
+              throw ("Bundled java.exe is not ARM64: {0} (PE 0x{1:X4})" -f $java.FullName, $machine)
+            }
+          }
+
+          $outputRoot = "build/compose/binaries/main"
+          $appExecutables = Get-ChildItem $outputRoot -Filter "*.exe" -Recurse -File
+          if (-not $appExecutables) { throw "No application executables were found in $outputRoot." }
           foreach ($exe in $appExecutables) {
             $machine = Get-PeMachine $exe.FullName
             if ($machine -ne $expected) {
@@ -134,7 +153,7 @@ jobs:
             }
           }
 
-          Write-Host "Verified ARM64 libmpv, Java runtime, and application executables."
+          Write-Host ("Verified ARM64 libmpv, JVM, {0} Java launcher(s), and {1} application executable(s)." -f $javaLaunchers.Count, $appExecutables.Count)
 
       - name: Upload Windows ARM64 build
         uses: actions/upload-artifact@v4
