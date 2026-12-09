@@ -334,7 +334,7 @@ fun AppSidebar(
                                     if (onOpenQuickAccessSettings != null) {
                                         IconButton(
                                             onClick = onOpenQuickAccessSettings,
-                                            modifier = Modifier.size(30.dp)
+                                            modifier = Modifier.size(48.dp)
                                         ) {
                                             Icon(
                                                 painter = painterResource(Res.drawable.ic_rounded_edit),
