@@ -22,16 +22,15 @@ jobs:
           fetch-depth: 0
 
       - name: Clone upstream PixelPlayer Desktop
-        run: git clone --depth 1 https://github.com/adlifarizi/PixelPlayerDesktop.git upstream
+        run: git clone --depth 1 https://github.com/adlifarizi/PixelPlayerDesktop.git "$RUNNER_TEMP/PixelPlayerDesktop"
 
       - name: Replace Studium with PixelPlayer source
         shell: bash
         run: |
           rsync -a --delete \
             --exclude='.git/' \
-            --exclude='.github/workflows/migrate-pixelplayer.yml' \
-            --exclude='.github/workflows/build-windows-arm64.yml' \
-            upstream/ ./
+            --exclude='.github/workflows/***' \
+            "$RUNNER_TEMP/PixelPlayerDesktop/" ./
           python3 - <<'PY'
           from pathlib import Path
           p = Path("build.gradle.kts")
