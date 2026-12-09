@@ -54,5 +54,5 @@ jobs:
           sudo apt-get install -y libmpv-dev mpv pulseaudio
           pulseaudio --start --exit-idle-time=-1 || true
 
-      - name: Run Checks and Tests
-        run: ./gradlew ciTest --no-daemon --stacktrace
+      - name: Run complete test suite
+        run: ./gradlew test --no-daemon --stacktrace
