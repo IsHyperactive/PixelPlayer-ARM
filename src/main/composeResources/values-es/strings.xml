@@ -529,4 +529,26 @@
     <string name="update_skip_notification">No volver a avisarme de esta versión</string>
     <string name="update_view_release">Ver versión</string>
     <string name="update_later">Más tarde</string>
+    <string name="nav_home">Inicio</string>
+    <string name="nav_songs">Canciones</string>
+    <string name="nav_albums">Álbumes</string>
+    <string name="nav_artists">Artistas</string>
+    <string name="nav_playlists">Listas</string>
+    <string name="nav_folders">Carpetas</string>
+    <string name="nav_liked">Me gusta</string>
+    <string name="nav_settings">Ajustes</string>
+    <string name="nav_menu">Menú</string>
+    <string name="nav_library">Biblioteca</string>
+    <string name="search_target_home_full">canciones, álbumes y artistas</string>
+    <string name="search_target_home_compact">canciones y artistas</string>
+    <string name="search_target_songs">canciones</string>
+    <string name="search_target_albums">álbumes</string>
+    <string name="search_target_artists">artistas</string>
+    <string name="search_target_playlists">listas</string>
+    <string name="search_target_folders">carpetas</string>
+    <string name="search_target_liked">canciones favoritas</string>
+    <string name="search_target_settings">ajustes</string>
+    <string name="search_placeholder_full">Buscar %1$s... (%2$s)</string>
+    <string name="search_placeholder">Buscar %1$s...</string>
+    <string name="search_placeholder_short">Buscar...</string>
 </resources>
