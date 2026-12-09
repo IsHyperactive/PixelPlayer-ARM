@@ -258,7 +258,7 @@ fun ExpandedPlayerScreen(
                     ) {
                         Box(
                             modifier = Modifier
-                                .size(42.dp)
+                                .size(48.dp)
                                 .clip(CircleShape)
                                 .background(colors.surfaceContainerHighest)
                                 .clickable(onClick = onClose),
@@ -586,7 +586,7 @@ fun ExpandedPlayerScreen(
                                             AppTooltip("Search / Change Lyrics") {
                                                 IconButton(
                                                     onClick = { showLyricsSearchDialog = true },
-                                                    modifier = Modifier.size(40.dp)
+                                                    modifier = Modifier.size(48.dp)
                                                 ) {
                                                     Icon(
                                                         painter = painterResource(Res.drawable.ic_rounded_search),
