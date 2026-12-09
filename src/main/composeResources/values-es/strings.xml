@@ -586,7 +586,7 @@
     <string name="lyrics_not_found_song">No se encontraron letras para esta canción</string>
     <string name="lyrics_search_action">Buscar letras</string>
     <string name="settings_search_title">Buscar en ajustes</string>
-    <string name="settings_search_result_one">%1$d resultado para «%2$s»</string>
+    <string name="settings_search_result_one">%1$s resultado para «%2$s»</string>
     <string name="settings_search_result_other">%1$d resultados para «%2$s»</string>
     <string name="settings_search_no_match">No se encontraron ajustes que coincidan con «%1$s»</string>
     <string name="settings_search_hint">Prueba buscando audio, tema, carpetas o ecualizador</string>
