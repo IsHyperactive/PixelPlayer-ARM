@@ -5,6 +5,7 @@ on:
   workflow_dispatch:
   push:
     branches:
+      - main
       - migration/pixelplayer-arm64
     paths:
       - "src/**"
