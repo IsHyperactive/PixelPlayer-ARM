@@ -129,7 +129,7 @@ fun FolderListItem(
             }
 
             Box(
-                modifier = Modifier.size(40.dp),
+                modifier = Modifier.size(48.dp),
                 contentAlignment = Alignment.Center
             ) {
                 Icon(
@@ -147,7 +147,7 @@ fun FolderListItem(
                     ) {
                         FilledTonalIconButton(
                             onClick = onPlayClick,
-                            modifier = Modifier.size(38.dp),
+                            modifier = Modifier.size(48.dp),
                             shape = CircleShape,
                             colors = IconButtonDefaults.filledTonalIconButtonColors(
                                 containerColor = colors.primary,
