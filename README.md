@@ -9,11 +9,11 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/adlifarizi/PixelPlayerDesktop/releases/latest">
-    <img src="https://img.shields.io/github/v/release/adlifarizi/PixelPlayerDesktop?include_prereleases&logo=github&style=for-the-badge&label=Latest%20Release" alt="Latest release">
+  <a href="https://github.com/IsHyperactive/PixelPlayer/releases/latest">
+    <img src="https://img.shields.io/github/v/release/IsHyperactive/PixelPlayer?include_prereleases&logo=github&style=for-the-badge&label=Latest%20Release" alt="Latest release">
   </a>
-  <a href="https://github.com/adlifarizi/PixelPlayerDesktop/releases">
-    <img src="https://img.shields.io/github/downloads/adlifarizi/PixelPlayerDesktop/total?logo=github&style=for-the-badge" alt="Total downloads">
+  <a href="https://github.com/IsHyperactive/PixelPlayer/releases">
+    <img src="https://img.shields.io/github/downloads/IsHyperactive/PixelPlayer/total?logo=github&style=for-the-badge" alt="Total downloads">
   </a>
   <img src="https://img.shields.io/badge/Platform-Linux%20%7C%20macOS%20%7C%20Windows-blue?style=for-the-badge&logo=apple&logoColor=white" alt="Platform Linux, macOS, and Windows">
   <img src="https://img.shields.io/badge/License-GPLv3-blue?style=for-the-badge" alt="GPLv3 license">
@@ -125,7 +125,7 @@ PixelPlayer Desktop includes full keyboard navigation for seamless playback and 
 
 | Requirement | Details |
 | --- | --- |
-| **Operating System** | macOS 12+ (Apple Silicon & Intel), Linux (Ubuntu, Fedora, Arch, etc.), or Windows 10/11 (64-bit) |
+| **Operating System** | macOS 12+ (Apple Silicon & Intel), Linux (Ubuntu, Fedora, Arch, etc.), or Windows 10/11 (x64 and native ARM64) |
 | **macOS Runtime** | `libmpv` is bundled into release packages or resolved via Homebrew (`brew install mpv`) |
 | **Windows Runtime** | `libmpv` is automatically bundled in release installers and portable archives. No separate installation required. |
 | **Linux Runtime** | `libmpv` runtime libraries (`sudo apt install libmpv2 mpv` on Debian/Ubuntu, `sudo dnf install mpv-libs` on Fedora, or distro equivalent) |
@@ -135,7 +135,7 @@ PixelPlayer Desktop includes full keyboard navigation for seamless playback and 
 
 ## Download & Installation
 
-Pre-built binaries and release installers are available on the [GitHub Releases page](https://github.com/adlifarizi/PixelPlayerDesktop/releases):
+Pre-built binaries and release installers are available on the [GitHub Releases page](https://github.com/IsHyperactive/PixelPlayer/releases):
 
 - **macOS**:
   - Installer: `.dmg` drag-and-drop installer.
@@ -155,8 +155,8 @@ Pre-built binaries and release installers are available on the [GitHub Releases 
 Clone the repository:
 
 ```sh
-git clone https://github.com/adlifarizi/PixelPlayerDesktop.git
-cd PixelPlayerDesktop
+git clone https://github.com/IsHyperactive/PixelPlayer.git
+cd PixelPlayer
 ```
 
 Run in development mode:
