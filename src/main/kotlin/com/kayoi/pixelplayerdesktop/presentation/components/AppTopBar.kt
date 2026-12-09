@@ -6,6 +6,18 @@ import com.kayoi.pixelplayerdesktop.generated.resources.topbar_back
 import com.kayoi.pixelplayerdesktop.generated.resources.topbar_forward
 import com.kayoi.pixelplayerdesktop.generated.resources.topbar_search
 import com.kayoi.pixelplayerdesktop.generated.resources.topbar_clear_search
+import com.kayoi.pixelplayerdesktop.generated.resources.search_target_home_full
+import com.kayoi.pixelplayerdesktop.generated.resources.search_target_home_compact
+import com.kayoi.pixelplayerdesktop.generated.resources.search_target_songs
+import com.kayoi.pixelplayerdesktop.generated.resources.search_target_albums
+import com.kayoi.pixelplayerdesktop.generated.resources.search_target_artists
+import com.kayoi.pixelplayerdesktop.generated.resources.search_target_playlists
+import com.kayoi.pixelplayerdesktop.generated.resources.search_target_folders
+import com.kayoi.pixelplayerdesktop.generated.resources.search_target_liked
+import com.kayoi.pixelplayerdesktop.generated.resources.search_target_settings
+import com.kayoi.pixelplayerdesktop.generated.resources.search_placeholder_full
+import com.kayoi.pixelplayerdesktop.generated.resources.search_placeholder
+import com.kayoi.pixelplayerdesktop.generated.resources.search_placeholder_short
 import com.kayoi.pixelplayerdesktop.generated.resources.ic_automirrored_rounded_arrow_back
 import com.kayoi.pixelplayerdesktop.generated.resources.ic_automirrored_rounded_arrow_forward
 import com.kayoi.pixelplayerdesktop.generated.resources.ic_rounded_close
@@ -58,6 +70,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.kayoi.pixelplayerdesktop.presentation.components.subcomps.AppTooltip
 import com.kayoi.pixelplayerdesktop.presentation.navigation.DesktopNavDestination
+import com.kayoi.pixelplayerdesktop.presentation.navigation.localizedTitle
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -99,21 +112,23 @@ fun AppTopBar(
             else -> (availableWidth - 220.dp).coerceIn(140.dp, 200.dp)
         }
 
-        val targetName = when (currentDestination) {
-            DesktopNavDestination.HOME -> if (searchBarWidth >= 420.dp) "songs, albums, artists" else "songs, artists"
-            DesktopNavDestination.SONGS -> "songs"
-            DesktopNavDestination.ALBUMS -> "albums"
-            DesktopNavDestination.ARTISTS -> "artists"
-            DesktopNavDestination.PLAYLISTS -> "playlists"
-            DesktopNavDestination.FOLDERS -> "folders"
-            DesktopNavDestination.LIKED -> "liked songs"
-            DesktopNavDestination.SETTINGS -> "settings"
-        }
+        val targetName = stringResource(
+            when (currentDestination) {
+                DesktopNavDestination.HOME -> if (searchBarWidth >= 420.dp) Res.string.search_target_home_full else Res.string.search_target_home_compact
+                DesktopNavDestination.SONGS -> Res.string.search_target_songs
+                DesktopNavDestination.ALBUMS -> Res.string.search_target_albums
+                DesktopNavDestination.ARTISTS -> Res.string.search_target_artists
+                DesktopNavDestination.PLAYLISTS -> Res.string.search_target_playlists
+                DesktopNavDestination.FOLDERS -> Res.string.search_target_folders
+                DesktopNavDestination.LIKED -> Res.string.search_target_liked
+                DesktopNavDestination.SETTINGS -> Res.string.search_target_settings
+            }
+        )
 
         val placeholder = when {
-            searchBarWidth >= 260.dp -> "Search $targetName... (Ctrl+K)"
-            searchBarWidth >= 180.dp -> "Search $targetName..."
-            else -> "Search..."
+            searchBarWidth >= 260.dp -> stringResource(Res.string.search_placeholder_full, targetName, "Ctrl+K")
+            searchBarWidth >= 180.dp -> stringResource(Res.string.search_placeholder, targetName)
+            else -> stringResource(Res.string.search_placeholder_short)
         }
 
         val searchBorderColor by animateColorAsState(
@@ -179,7 +194,7 @@ fun AppTopBar(
                 Spacer(modifier = Modifier.width(6.dp))
 
                 Text(
-                    text = currentDestination.title,
+                    text = currentDestination.localizedTitle(),
                     style = if (isNarrow) MaterialTheme.typography.titleMedium else MaterialTheme.typography.titleLarge,
                     fontWeight = FontWeight.Bold,
                     color = colors.onSurface,
