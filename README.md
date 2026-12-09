@@ -5,7 +5,7 @@
 <h1 align="center">PixelPlayer Desktop</h1>
 
 <p align="center">
-  Reproductor de música de escritorio con biblioteca local, reproducción de alta fidelidad, letras sincronizadas e integración con servidores musicales.
+  Reproductor de música de escritorio enfocado exclusivamente en Windows ARM64 nativo.
 </p>
 
 <p align="center">
@@ -15,9 +15,7 @@
   <a href="https://github.com/IsHyperactive/PixelPlayer-ARM/actions">
     <img src="https://img.shields.io/github/actions/workflow/status/IsHyperactive/PixelPlayer-ARM/ci.yml?branch=main&style=for-the-badge&logo=githubactions&label=CI" alt="CI status"/>
   </a>
-  <img src="https://img.shields.io/badge/Windows-ARM64%20%7C%20x64-blue?style=for-the-badge&logo=windows" alt="Windows ARM64 and x64"/>
-  <img src="https://img.shields.io/badge/Linux-x64-orange?style=for-the-badge&logo=linux" alt="Linux x64"/>
-  <img src="https://img.shields.io/badge/macOS-12%2B-black?style=for-the-badge&logo=apple" alt="macOS 12 and later"/>
+  <img src="https://img.shields.io/badge/Windows-ARM64-blue?style=for-the-badge&logo=windows" alt="Windows ARM64"/>
   <img src="https://img.shields.io/badge/License-GPL--3.0-blue?style=for-the-badge" alt="GPL-3.0 license"/>
 </p>
 
@@ -76,36 +74,26 @@ PixelPlayer Desktop es la adaptación de escritorio del reproductor PixelPlayer.
 
 ---
 
-## Compatibilidad y arquitectura
+## Plataforma admitida
 
-| Plataforma | Arquitectura | Notas |
+| Sistema | Arquitectura | Estado |
 | --- | --- | --- |
-| Windows 11 | ARM64 nativa | Objetivo prioritario. Se compila en un runner Windows ARM64 y valida la arquitectura de los binarios nativos empaquetados. |
-| Windows 10/11 | x64 | Distribución de escritorio x64. |
-| Linux | x64 | Paquetes y distribución para Linux x64. |
-| macOS 12 o posterior | Intel y Apple Silicon, según el entorno de compilación | La generación del paquete macOS se realiza desde macOS. |
+| Windows 11 | **ARM64 nativa** | Objetivo principal |
+| Windows 10 ARM64 | ARM64 | Compatibilidad sujeta a validación |
+
+Este repositorio se enfoca exclusivamente en Windows ARM64 nativo. No se publican ni mantienen paquetes para Windows x64, Linux o macOS, ni se considera la emulación x64 como objetivo de distribución.
 
 ### Windows ARM64
 
-La prioridad de este repositorio es ofrecer una compilación ARM64 real para equipos como Microsoft Surface Pro X con procesadores SQ1/SQ2.
+La prioridad es ofrecer una compilación nativa para equipos como Microsoft Surface Pro X con procesadores SQ1/SQ2.
 
-El flujo de compilación ARM64 comprueba, entre otros puntos:
-
-- Que el runner de Windows sea ARM64.
-- Que Java 21 se ejecute como ARM64.
-- Que la biblioteca nativa `libmpv` sea ARM64.
-- Que las bibliotecas y ejecutables PE incluidos en el paquete sean ARM64.
-
-Estas comprobaciones verifican la arquitectura del paquete. La validación final de experiencia, rendimiento, audio, suspensión y comportamiento de periféricos debe realizarse también en hardware físico.
+El flujo automatizado comprueba que el runner sea Windows ARM64, que Java 21 se ejecute como ARM64, que `libmpv` tenga arquitectura ARM64 y que las DLL y ejecutables PE empaquetados sean ARM64. Estas comprobaciones no sustituyen las pruebas en un dispositivo físico.
 
 ### Requisitos de ejecución
 
-- **Windows:** las distribuciones empaquetan `libmpv`; no debería ser necesario instalarla por separado.
-- **Linux:** se requiere la biblioteca de ejecución de mpv. En Debian/Ubuntu puede instalarse con `sudo apt install libmpv2 mpv`; en Fedora, con `sudo dnf install mpv-libs`.
-- **macOS:** puede ser necesario instalar mpv mediante Homebrew si la biblioteca no está incluida en el paquete: `brew install mpv`.
+El paquete de Windows incluye la biblioteca nativa `libmpv`. No debería ser necesario instalarla por separado.
 
 ---
-
 ## Capturas de pantalla
 
 <p align="center">
@@ -125,24 +113,13 @@ Estas comprobaciones verifican la arquitectura del paquete. La validación final
 
 ---
 
-## Instalación
+## Descargar
 
-Los paquetes publicados, cuando haya una versión disponible, se encontrarán en:
+**[Descargar PixelPlayer para Windows ARM64](https://github.com/IsHyperactive/PixelPlayer-ARM/releases)**
 
-**[Descargar desde GitHub Releases](https://github.com/IsHyperactive/PixelPlayer-ARM/releases)**
+Los paquetes publicados se identifican expresamente como `windows-arm64`. No descargues paquetes x64: este proyecto no los ofrece ni los considera compatibles con su objetivo.
 
-Los formatos de distribución previstos por los flujos de compilación son:
-
-| Sistema | Paquete |
-| --- | --- |
-| Windows x64 | Instalador `.exe` y paquete portable |
-| Windows ARM64 | Compilación nativa ARM64, instalador y paquete portable |
-| Linux x64 | Paquetes `.deb`, `.rpm` y distribución portable |
-| macOS | Imagen de disco `.dmg` |
-
-Comprueba la arquitectura de tu equipo antes de descargar. En Windows ARM64, elige expresamente el paquete ARM64 y no el x64.
-
-Los artefactos de GitHub Actions son compilaciones de CI y pueden ser temporales; no equivalen necesariamente a una versión estable publicada.
+Los artefactos de GitHub Actions son compilaciones temporales y no equivalen necesariamente a una versión estable publicada.
 
 ---
 
@@ -245,19 +222,10 @@ Pulsa `Ctrl + /` o `F1` dentro de la aplicación para consultar la ayuda de ataj
 
 ## Tecnologías
 
-| Área | Tecnología |
-| --- | --- |
-| Lenguaje | Kotlin |
-| Entorno de ejecución | JDK 21 |
-| Interfaz | Compose Multiplatform Desktop |
-| Diseño | Material 3 y MaterialKolor |
-| Audio | libmpv mediante JNA |
-| Base de datos | SQLite |
-| Inyección de dependencias | Koin |
-| Etiquetas de audio | Jaudiotagger y Vorbis Java |
-| Red | OkHttp y Kotlinx Serialization |
-| Concurrencia | Kotlin Coroutines y Flows |
-| Navegación y listas | Navigation Event y Reorderable |
+- Kotlin y JDK 21.
+- Compose Desktop y Material 3.
+- libmpv mediante JNA.
+- SQLite, Koin, Kotlin Coroutines y Kotlinx Serialization.
 
 ---
 
