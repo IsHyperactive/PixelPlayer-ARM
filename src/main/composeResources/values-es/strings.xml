@@ -590,4 +590,15 @@
     <string name="settings_search_result_other">%1$d resultados para «%2$s»</string>
     <string name="settings_search_no_match">No se encontraron ajustes que coincidan con «%1$s»</string>
     <string name="settings_search_hint">Prueba buscando audio, tema, carpetas o ecualizador</string>
+    <string name="stats_heavy_rotation">En rotación frecuente</string>
+    <string name="stats_heavy_rotation_desc">Lo que más has vuelto a escuchar durante este período.</string>
+    <string name="stats_top_pick">Favorita principal</string>
+    <string name="stats_listening_habits">Hábitos de escucha</string>
+    <string name="stats_listening_variety">Variedad musical</string>
+    <string name="stats_listening_variety_desc">Cómo se distribuye tu tiempo de escucha entre tus canciones más reproducidas.</string>
+    <string name="stats_no_concentration_data">Todavía no hay datos de concentración</string>
+    <string name="stats_concentration_hint">Reproduce más canciones para descubrir qué tan variada es tu escucha.</string>
+    <string name="stats_no_activity">No hay actividad para %1$s</string>
+    <string name="stats_no_activity_hint">Reproduce canciones en PixelPlayer para registrar tus estadísticas y hábitos de escucha.</string>
+    <string name="stats_no_playback_yet">Todavía no hay reproducciones</string>
 </resources>
