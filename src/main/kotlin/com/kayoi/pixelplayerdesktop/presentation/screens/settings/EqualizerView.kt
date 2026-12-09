@@ -1,6 +1,25 @@
 package com.kayoi.pixelplayerdesktop.presentation.screens.settings
 
 import com.kayoi.pixelplayerdesktop.generated.resources.Res
+import com.kayoi.pixelplayerdesktop.generated.resources.eq_title
+import com.kayoi.pixelplayerdesktop.generated.resources.eq_active
+import com.kayoi.pixelplayerdesktop.generated.resources.eq_bypassed
+import com.kayoi.pixelplayerdesktop.generated.resources.eq_save_preset
+import com.kayoi.pixelplayerdesktop.generated.resources.eq_manage_presets
+import com.kayoi.pixelplayerdesktop.generated.resources.eq_reset_db
+import com.kayoi.pixelplayerdesktop.generated.resources.eq_flat_reset
+import com.kayoi.pixelplayerdesktop.generated.resources.eq_save_custom
+import com.kayoi.pixelplayerdesktop.generated.resources.eq_preset_prompt
+import com.kayoi.pixelplayerdesktop.generated.resources.eq_preset_name
+import com.kayoi.pixelplayerdesktop.generated.resources.eq_rename_preset
+import com.kayoi.pixelplayerdesktop.generated.resources.eq_new_name
+import com.kayoi.pixelplayerdesktop.generated.resources.eq_rename
+import com.kayoi.pixelplayerdesktop.generated.resources.eq_no_presets
+import com.kayoi.pixelplayerdesktop.generated.resources.eq_pin
+import com.kayoi.pixelplayerdesktop.generated.resources.eq_close
+import com.kayoi.pixelplayerdesktop.generated.resources.eq_save
+import com.kayoi.pixelplayerdesktop.generated.resources.eq_cancel
+import org.jetbrains.compose.resources.stringResource
 import com.kayoi.pixelplayerdesktop.generated.resources.ic_automirrored_rounded_show_chart
 import com.kayoi.pixelplayerdesktop.generated.resources.ic_automirrored_rounded_view_quilt
 import com.kayoi.pixelplayerdesktop.generated.resources.ic_rounded_add
@@ -160,8 +179,8 @@ fun EqualizerContent(
         verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
         ExpressiveSwitchRow(
-            title = "Equalizer",
-            subtitle = if (equalizerEnabled) "Audio processing active • ${currentPreset.displayName}" else "Equalizer bypassed",
+            title = stringResource(Res.string.eq_title),
+            subtitle = if (equalizerEnabled) stringResource(Res.string.eq_active, currentPreset.displayName) else stringResource(Res.string.eq_bypassed),
             checked = equalizerEnabled,
             onCheckedChange = { viewModel.setEqualizerEnabled(it) },
             leadingIcon = {
@@ -193,7 +212,7 @@ fun EqualizerContent(
                             horizontalArrangement = Arrangement.SpaceBetween
                         ) {
                             Text(
-                                text = "PRESETS",
+                                text = stringResource(Res.string.eq_manage_presets).uppercase(),
                                 style = MaterialTheme.typography.labelMedium,
                                 fontWeight = FontWeight.Bold,
                                 color = colors.primary
@@ -215,7 +234,7 @@ fun EqualizerContent(
                                         containerColor = colors.surfaceContainerHighest
                                     )
                                 ) {
-                                    Icon(painterResource(Res.drawable.ic_rounded_add), contentDescription = "Save Preset", modifier = Modifier.size(18.dp))
+                                    Icon(painterResource(Res.drawable.ic_rounded_add), contentDescription = stringResource(Res.string.eq_save_preset), modifier = Modifier.size(18.dp))
                                 }
 
                                 FilledTonalIconButton(
@@ -225,7 +244,7 @@ fun EqualizerContent(
                                         containerColor = colors.surfaceContainerHighest
                                     )
                                 ) {
-                                    Icon(painterResource(Res.drawable.ic_rounded_tune), contentDescription = "Manage Presets", modifier = Modifier.size(18.dp))
+                                    Icon(painterResource(Res.drawable.ic_rounded_tune), contentDescription = stringResource(Res.string.eq_manage_presets), modifier = Modifier.size(18.dp))
                                 }
                             }
                         }
@@ -714,7 +733,7 @@ fun EqualizerDialog(
                             }
                         }
                         Text(
-                            text = "Equalizer",
+                            text = stringResource(Res.string.eq_title),
                             style = MaterialTheme.typography.titleLarge,
                             fontWeight = FontWeight.Bold,
                             color = colors.onSurface
@@ -722,7 +741,7 @@ fun EqualizerDialog(
                     }
 
                     IconButton(onClick = onDismiss) {
-                        Icon(painterResource(Res.drawable.ic_rounded_close), contentDescription = "Close")
+                        Icon(painterResource(Res.drawable.ic_rounded_close), contentDescription = stringResource(Res.string.eq_close))
                     }
                 }
 
@@ -747,14 +766,14 @@ private fun SavePresetDialog(
 
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("Save Custom Preset") },
+        title = { Text(stringResource(Res.string.eq_save_custom)) },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text("Enter a unique name for your custom equalizer preset:")
+                Text(stringResource(Res.string.eq_preset_prompt))
                 OutlinedTextField(
                     value = presetName,
                     onValueChange = { presetName = it },
-                    label = { Text("Preset Name") },
+                    label = { Text(stringResource(Res.string.eq_preset_name)) },
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth().trackInputFocus()
                 )
@@ -765,12 +784,12 @@ private fun SavePresetDialog(
                 onClick = { if (presetName.isNotBlank()) onSave(presetName.trim()) },
                 enabled = presetName.isNotBlank()
             ) {
-                Text("Save")
+                Text(stringResource(Res.string.eq_save))
             }
         },
         dismissButton = {
             TextButton(onClick = onDismiss) {
-                Text("Cancel")
+                Text(stringResource(Res.string.eq_cancel))
             }
         }
     )
@@ -793,12 +812,12 @@ private fun ManagePresetsDialog(
         TrackDialogInput()
         AlertDialog(
             onDismissRequest = { renamingTarget = null },
-            title = { Text("Rename Preset") },
+            title = { Text(stringResource(Res.string.eq_rename_preset)) },
             text = {
                 OutlinedTextField(
                     value = newName,
                     onValueChange = { newName = it },
-                    label = { Text("New Name") },
+                    label = { Text(stringResource(Res.string.eq_new_name)) },
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth().trackInputFocus()
                 )
@@ -814,7 +833,7 @@ private fun ManagePresetsDialog(
                     },
                     enabled = newName.isNotBlank()
                 ) {
-                    Text("Rename")
+                    Text(stringResource(Res.string.eq_rename))
                 }
             },
             dismissButton = {
@@ -826,7 +845,7 @@ private fun ManagePresetsDialog(
     TrackDialogInput()
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("Manage Presets") },
+        title = { Text(stringResource(Res.string.eq_manage_presets)) },
         text = {
             Column(
                 modifier = Modifier
@@ -837,7 +856,7 @@ private fun ManagePresetsDialog(
             ) {
                 if (customPresets.isEmpty()) {
                     Box(modifier = Modifier.fillMaxSize().padding(24.dp), contentAlignment = Alignment.Center) {
-                        Text("No custom presets created yet.", color = colors.onSurfaceVariant)
+                        Text(stringResource(Res.string.eq_no_presets), color = colors.onSurfaceVariant)
                     }
                 } else {
                     customPresets.forEach { preset ->
@@ -864,7 +883,7 @@ private fun ManagePresetsDialog(
                                 Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                                     IconButton(onClick = { onTogglePin(preset.name) }) {
                                         Icon(painterResource(Res.drawable.ic_rounded_push_pin),
-                                            contentDescription = "Pin",
+                                            contentDescription = stringResource(Res.string.eq_pin),
                                             tint = if (isPinned) colors.primary else colors.onSurfaceVariant.copy(alpha = 0.5f)
                                         )
                                     }
