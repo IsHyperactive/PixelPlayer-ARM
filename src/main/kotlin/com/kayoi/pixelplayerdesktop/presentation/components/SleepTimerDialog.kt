@@ -281,7 +281,7 @@ fun SleepTimerDialog(
                                         color = colors.onSurface
                                     )
                                     Text(
-                                        text = if (activeDurationMinutes != null) stringResource(Res.string.sleep_timer_active_preset, activeDurationMinutes) else stringResource(Res.string.sleep_timer_stop_after_duration),
+                                        text = activeDurationMinutes?.let { stringResource(Res.string.sleep_timer_active_preset, it) } ?: stringResource(Res.string.sleep_timer_stop_after_duration),
                                         style = MaterialTheme.typography.bodySmall,
                                         color = if (activeDurationMinutes != null) colors.primary else colors.onSurfaceVariant
                                     )
