@@ -19,7 +19,7 @@ import com.kayoi.pixelplayerdesktop.data.database.PixelPlayerDatabase
 import com.kayoi.pixelplayerdesktop.data.model.Lyrics
 import com.kayoi.pixelplayerdesktop.data.model.Song
 import com.kayoi.pixelplayerdesktop.data.player.QueueManager
-import com.kayoi.pixelplayerdesktop.data.player.mpv.MpvAudioEngine
+
 import com.kayoi.pixelplayerdesktop.data.repository.LyricsRepositoryImpl
 import com.kayoi.pixelplayerdesktop.data.repository.MusicRepositoryImpl
 import com.kayoi.pixelplayerdesktop.data.repository.SettingsRepositoryImpl
@@ -48,7 +48,7 @@ class PlayerViewModelTest {
         val lyricsRepo = LyricsRepositoryImpl(lyricsDao, settingsRepository = settingsRepo, ioDispatcher = testDispatcher)
         val scanner = DesktopMusicScanner(musicDao, ioDispatcher = testDispatcher)
 
-        val audioEngine = MpvAudioEngine(coroutineScope = backgroundScope)
+        val audioEngine = FakeAudioEngine()
         val queueManager = QueueManager()
 
         val testScope = CoroutineScope(backgroundScope.coroutineContext + testDispatcher)
@@ -96,7 +96,7 @@ class PlayerViewModelTest {
         val lyricsRepo = LyricsRepositoryImpl(lyricsDao, settingsRepository = settingsRepo, ioDispatcher = testDispatcher)
         val scanner = DesktopMusicScanner(musicDao, ioDispatcher = testDispatcher)
 
-        val audioEngine = MpvAudioEngine(coroutineScope = backgroundScope)
+        val audioEngine = FakeAudioEngine()
         val queueManager = QueueManager()
 
         val testScope = CoroutineScope(backgroundScope.coroutineContext + testDispatcher)
@@ -164,7 +164,7 @@ class PlayerViewModelTest {
         val lyricsRepo = LyricsRepositoryImpl(lyricsDao, settingsRepository = settingsRepo, ioDispatcher = testDispatcher)
         val scanner = DesktopMusicScanner(musicDao, ioDispatcher = testDispatcher)
 
-        val audioEngine = MpvAudioEngine(coroutineScope = backgroundScope)
+        val audioEngine = FakeAudioEngine()
         val queueManager = QueueManager()
 
         val testScope = CoroutineScope(backgroundScope.coroutineContext + testDispatcher)
