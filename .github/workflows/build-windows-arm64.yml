@@ -212,6 +212,7 @@ jobs:
             exit 0
           }
           "publish=true" >> $env:GITHUB_OUTPUT
+          "version=$version" >> $env:GITHUB_OUTPUT
 
           $appRoot = "build/compose/binaries/main/app"
           $appDir = Get-ChildItem -Directory $appRoot | Select-Object -First 1
@@ -245,8 +246,8 @@ jobs:
         if: steps.release_assets.outputs.publish == 'true'
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.2.0
-          name: "PixelPlayer v1.2.0 — Windows ARM64"
+          tag_name: v${{ steps.release_assets.outputs.version }}
+          name: "PixelPlayer v${{ steps.release_assets.outputs.version }} — Windows ARM64"
           body_path: release-notes.md
           prerelease: false
           draft: false
