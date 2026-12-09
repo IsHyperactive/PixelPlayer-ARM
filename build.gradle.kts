@@ -62,6 +62,9 @@ dependencies {
     implementation("org.gagravarr:vorbis-java-core:0.8")
     implementation("net.java.dev.jna:jna:5.16.0")
     implementation("net.java.dev.jna:jna-platform:5.16.0")
+
+    // Experimental native Windows multitouch + pen bridge (validated separately before use).
+    implementation("dev.nihildigit:compose-windows-touch:0.1.0")
     implementation("io.methvin:directory-watcher:0.19.1")
 
     // Reorderable LazyList
@@ -125,7 +128,7 @@ val generateBuildConfig = tasks.register("generateBuildConfig") {
 }
 
 kotlin {
-    jvmToolchain(21)
+    jvmToolchain(22)
     sourceSets.getByName("main").kotlin.srcDir(generateBuildConfig)
 }
 
