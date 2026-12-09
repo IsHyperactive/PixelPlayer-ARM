@@ -38,6 +38,9 @@ dependencies {
     implementation(compose.components.resources)
     implementation("androidx.navigationevent:navigationevent-compose:1.1.1")
 
+    // Native Windows multi-touch and Surface Pen input for Compose Desktop.
+    implementation("dev.nihildigit:compose-windows-touch:0.1.0")
+
     // Coroutines
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-core:1.10.1")
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-swing:1.10.1")
@@ -125,7 +128,8 @@ val generateBuildConfig = tasks.register("generateBuildConfig") {
 }
 
 kotlin {
-    jvmToolchain(21)
+    // The native pointer bridge uses the finalized Foreign Function & Memory API (JDK 22+).
+    jvmToolchain(25)
     sourceSets.getByName("main").kotlin.srcDir(generateBuildConfig)
 }
 
