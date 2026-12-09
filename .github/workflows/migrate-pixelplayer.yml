@@ -2,6 +2,11 @@ name: Migrate Studium to PixelPlayer
 
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - migration/pixelplayer-arm64
+    paths:
+      - ".github/workflows/migrate-pixelplayer.yml"
 
 permissions:
   contents: write
