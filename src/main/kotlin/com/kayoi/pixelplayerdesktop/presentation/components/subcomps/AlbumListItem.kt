@@ -223,7 +223,7 @@ fun AlbumListItem(
                         containerColor = Color.Transparent,
                         contentColor = onGradientColor.copy(alpha = 0.85f)
                     ),
-                    modifier = Modifier.size(36.dp)
+                    modifier = Modifier.size(48.dp)
                 ) {
                     Icon(
                         painter = painterResource(Res.drawable.ic_rounded_more_vert),
