@@ -2,6 +2,7 @@ package com.kayoi.pixelplayerdesktop.presentation.screens.player
 import com.kayoi.pixelplayerdesktop.generated.resources.lyrics_loading
 import com.kayoi.pixelplayerdesktop.generated.resources.lyrics_not_found_song
 import com.kayoi.pixelplayerdesktop.generated.resources.lyrics_search_action
+import org.jetbrains.compose.resources.stringResource
 
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animateFloatAsState
