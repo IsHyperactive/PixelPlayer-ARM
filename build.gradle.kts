@@ -252,19 +252,26 @@ tasks.register("setupMpvWindows") {
     outputs.dir(targetDir)
     onlyIf {
         val dll = targetDir.resolve("libmpv-2.dll")
-        if (!dll.exists()) {
-            true
-        } else {
-            val bytes = dll.readBytes()
-            val peOffset = java.nio.ByteBuffer.wrap(bytes)
-                .order(java.nio.ByteOrder.LITTLE_ENDIAN)
-                .getInt(0x3c)
-            val machine = java.nio.ByteBuffer.wrap(bytes)
-                .order(java.nio.ByteOrder.LITTLE_ENDIAN)
-                .getShort(peOffset + 4).toInt() and 0xffff
-            val expectedMachine = if (mpvArch == "aarch64") 0xAA64 else 0x8664
-            machine != expectedMachine
-        }
+        val expectedMachine = if (mpvArch == "aarch64") 0xAA64 else 0x8664
+        val isCorrectArchitecture = runCatching {
+            if (!dll.isFile || dll.length() < 0x40) {
+                false
+            } else {
+                val bytes = dll.readBytes()
+                val peOffset = java.nio.ByteBuffer.wrap(bytes)
+                    .order(java.nio.ByteOrder.LITTLE_ENDIAN)
+                    .getInt(0x3c)
+                if (peOffset < 0 || peOffset + 6 > bytes.size) {
+                    false
+                } else {
+                    val machine = java.nio.ByteBuffer.wrap(bytes)
+                        .order(java.nio.ByteOrder.LITTLE_ENDIAN)
+                        .getShort(peOffset + 4).toInt() and 0xffff
+                    machine == expectedMachine
+                }
+            }
+        }.getOrDefault(false)
+        !isCorrectArchitecture
     }
 
     doLast {
@@ -290,8 +297,11 @@ tasks.register("setupMpvWindows") {
         )
         val sevenZip = candidates.firstOrNull { bin ->
             try {
-                ProcessBuilder(bin).redirectErrorStream(true).start().waitFor()
-                true
+                ProcessBuilder(bin, "-h")
+                    .redirectErrorStream(true)
+                    .redirectOutput(ProcessBuilder.Redirect.DISCARD)
+                    .start()
+                    .waitFor() == 0
             } catch (_: Exception) {
                 false
             }
