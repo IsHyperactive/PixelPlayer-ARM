@@ -205,30 +205,13 @@ compose.desktop {
             )
             appResourcesRootDir.set(project.layout.projectDirectory.dir("src/main/resources-packaged"))
 
-            targetFormats(
-                org.jetbrains.compose.desktop.application.dsl.TargetFormat.Deb,
-                org.jetbrains.compose.desktop.application.dsl.TargetFormat.Rpm,
-                org.jetbrains.compose.desktop.application.dsl.TargetFormat.Exe,
-                org.jetbrains.compose.desktop.application.dsl.TargetFormat.Dmg
-            )
+            targetFormats(org.jetbrains.compose.desktop.application.dsl.TargetFormat.Exe)
 
             packageName = "PixelPlayer"
             packageVersion = windowsVersion
             description = "PixelPlayer Desktop - Modern Material 3 Music Player"
             vendor = "PixelPlayer"
             copyright = "Copyright (C) 2026 Theo Vilardo"
-
-            linux {
-                packageName = "pixelplayer"
-                iconFile.set(project.file("src/main/resources/icons/icon.png"))
-                debPackageVersion = debianPackageVersion
-                rpmPackageVersion = rpmVersion
-                appRelease = rpmRelease
-                debMaintainer = "adlifarizi <adlifarizi@users.noreply.github.com>"
-                menuGroup = "AudioVideo;Player;Audio;"
-                appCategory = "AudioVideo"
-                rpmLicenseType = "GPL-3.0"
-            }
 
             windows {
                 iconFile.set(project.file("src/main/resources/icons/icon.ico"))
@@ -238,15 +221,6 @@ compose.desktop {
                 upgradeUuid = "d7bfb9d0-6243-4f9e-a81d-e4b5efc4e723"
             }
 
-            macOS {
-                iconFile.set(project.file("src/main/resources/icons/icon.icns"))
-                packageVersion = windowsVersion
-                dmgPackageVersion = windowsVersion
-                bundleID = "com.kayoi.pixelplayerdesktop"
-                packageName = "PixelPlayer"
-                appCategory = "public.app-category.music"
-                minimumSystemVersion = "12.0"
-            }
         }
     }
 }
@@ -257,7 +231,7 @@ tasks.register("setupMpvWindows") {
     val targetDir = layout.projectDirectory.dir("src/main/resources-packaged/windows/mpv").asFile
     val mpvArch = when (System.getProperty("os.arch").lowercase()) {
         "aarch64", "arm64" -> "aarch64"
-        else -> "x86_64"
+        else -> throw GradleException("PixelPlayer is built only on native Windows ARM64. Detected JVM architecture: " + System.getProperty("os.arch"))
     }
     val mpvUrl = "https://github.com/shinchiro/mpv-winbuild-cmake/releases/download/20261021/mpv-dev-$mpvArch-20261021-git-e471496c56.7z"
     val downloadDir = layout.buildDirectory.dir("downloads").get().asFile
@@ -359,182 +333,13 @@ tasks.register("setupMpvWindows") {
     }
 }
 
-tasks.register("setupMpvLinux") {
-    group = "mpv"
-    description = "Bundles libmpv for Linux from host system"
-    val targetDir = layout.projectDirectory.dir("src/main/resources-packaged/linux/mpv").asFile
-    outputs.dir(targetDir)
-    onlyIf {
-        !targetDir.resolve("libmpv.so.2").exists() && !targetDir.resolve("libmpv.so").exists()
-    }
-
-    doLast {
-        val searchDirs = listOf(
-            file("/usr/lib/x86_64-linux-gnu"),
-            file("/usr/lib64"),
-            file("/usr/lib")
-        )
-        val mpvLibDir = searchDirs.firstOrNull { dir ->
-            dir.resolve("libmpv.so.2").exists() || dir.resolve("libmpv.so").exists()
-        }
-
-        if (mpvLibDir == null) {
-            println("WARNING: libmpv not found on host Linux system. Install with: sudo apt install -y libmpv-dev mpv")
-            return@doLast
-        }
-
-        println("Bundling libmpv from $mpvLibDir to $targetDir...")
-        targetDir.mkdirs()
-
-        copy {
-            from(mpvLibDir) {
-                include("libmpv.so*")
-            }
-            into(targetDir)
-        }
-
-        println("libmpv Linux bundled successfully.")
-    }
-}
-
-tasks.register("setupMpvMacos") {
-    group = "mpv"
-    description = "Bundles libmpv for macOS from host system"
-    val targetDir = layout.projectDirectory.dir("src/main/resources-packaged/macos/mpv").asFile
-    outputs.dir(targetDir)
-    onlyIf {
-        !targetDir.resolve("libmpv.2.dylib").exists() && !targetDir.resolve("libmpv.dylib").exists()
-    }
-
-    doLast {
-        val searchDirs = listOf(
-            file("/opt/homebrew/lib"),
-            file("/usr/local/lib"),
-            file("/usr/lib")
-        )
-        val mpvLibDir = searchDirs.firstOrNull { dir ->
-            dir.resolve("libmpv.2.dylib").exists() || dir.resolve("libmpv.dylib").exists()
-        }
-
-        if (mpvLibDir == null) {
-            println("WARNING: libmpv not found on host macOS system. Install with: brew install mpv")
-            return@doLast
-        }
-
-        println("Bundling libmpv from $mpvLibDir to $targetDir...")
-        targetDir.mkdirs()
-
-        val dylibFiles = mpvLibDir.listFiles { _, name -> name.startsWith("libmpv") && name.endsWith(".dylib") } ?: emptyArray()
-        for (file in dylibFiles) {
-            val realFile = file.canonicalFile
-            val dest = targetDir.resolve(file.name)
-            realFile.copyTo(dest, overwrite = true)
-        }
-
-        val bundlerCandidates = listOf("dylibbundler", "/opt/homebrew/bin/dylibbundler", "/usr/local/bin/dylibbundler")
-        val dylibbundler = bundlerCandidates.firstOrNull { bin ->
-            try {
-                ProcessBuilder(bin, "-h").redirectErrorStream(true).start().waitFor() == 0
-            } catch (_: Exception) {
-                false
-            }
-        }
-
-        if (dylibbundler != null) {
-            println("Resolving and bundling dylib dependencies with dylibbundler...")
-            val copiedDylibs = targetDir.listFiles { _, name -> name.startsWith("libmpv") && name.endsWith(".dylib") } ?: emptyArray()
-            val cmd = mutableListOf(dylibbundler, "-b", "-d", targetDir.absolutePath, "-p", "@loader_path/", "-cd", "-of")
-            for (lib in copiedDylibs) {
-                cmd.add("-x")
-                cmd.add(lib.absolutePath)
-            }
-            val process = ProcessBuilder(cmd).redirectErrorStream(true).start()
-            val output = process.inputStream.bufferedReader().readText()
-            val exitCode = process.waitFor()
-            if (exitCode != 0) {
-                println("WARNING: dylibbundler failed with exit code $exitCode:\n$output")
-            } else {
-                println("Dependencies bundled successfully with dylibbundler.")
-            }
-
-            val allBundledDylibs = targetDir.listFiles { _, name -> name.endsWith(".dylib") } ?: emptyArray()
-            for (dylib in allBundledDylibs) {
-                var attempts = 0
-                while (attempts < 10) {
-                    attempts++
-                    val otoolProc = ProcessBuilder("otool", "-l", dylib.absolutePath).start()
-                    val otoolOutput = otoolProc.inputStream.bufferedReader().readText()
-                    otoolProc.waitFor()
-
-                    val rpaths = mutableListOf<String>()
-                    val lines = otoolOutput.lines()
-                    for (i in lines.indices) {
-                        val line = lines[i].trim()
-                        if (line.endsWith("LC_RPATH")) {
-                            for (j in (i + 1)..minOf(i + 4, lines.size - 1)) {
-                                val cand = lines[j].trim()
-                                if (cand.startsWith("path ")) {
-                                    val rpath = cand.removePrefix("path ").replace(Regex("\\s*\\(offset.*"), "").trim()
-                                    rpaths.add(rpath)
-                                    break
-                                }
-                            }
-                        }
-                    }
-
-                    val duplicates = rpaths.groupingBy { it }.eachCount().filter { it.value > 1 }.keys
-                    if (duplicates.isEmpty()) {
-                        break
-                    }
-
-                    var deletedAny = false
-                    for (dup in duplicates) {
-                        println("Removing duplicate LC_RPATH '$dup' from ${dylib.name}...")
-                        val proc = ProcessBuilder("install_name_tool", "-delete_rpath", dup, dylib.absolutePath)
-                            .redirectErrorStream(true)
-                            .start()
-                        proc.inputStream.bufferedReader().readText()
-                        if (proc.waitFor() == 0) {
-                            deletedAny = true
-                        }
-                    }
-                    if (!deletedAny) {
-                        break
-                    }
-                }
-            }
-
-            for (dylib in allBundledDylibs) {
-                try {
-                    ProcessBuilder("codesign", "-f", "-s", "-", dylib.absolutePath)
-                        .redirectErrorStream(true)
-                        .start()
-                        .waitFor()
-                } catch (_: Exception) {
-                }
-            }
-        } else {
-            println("WARNING: dylibbundler not found. Dependent dylibs may not be bundled. Install with: brew install dylibbundler")
-        }
-
-        println("libmpv macOS bundled successfully.")
-    }
-}
-
 tasks.matching {
     it.name.contains("Resource", ignoreCase = true) ||
     it.name.startsWith("package") ||
     it.name == "createDistributable"
 }.configureEach {
-    if (name != "setupMpvWindows" && name != "setupMpvLinux" && name != "setupMpvMacos") {
-        val os = org.gradle.internal.os.OperatingSystem.current()
-        if (os.isWindows) {
-            dependsOn("setupMpvWindows")
-        } else if (os.isLinux) {
-            dependsOn("setupMpvLinux")
-        } else if (os.isMacOsX) {
-            dependsOn("setupMpvMacos")
-        }
+    if (name != "setupMpvWindows") {
+        dependsOn("setupMpvWindows")
     }
 }
 
