@@ -78,10 +78,6 @@ dependencies {
     // FileKit (Native File & Directory Picker)
     implementation("io.github.vinceglb:filekit-dialogs:0.16.0")
 
-    // Linux D-Bus & MPRIS
-    implementation("com.github.hypfvieh:dbus-java-core:5.1.0")
-    implementation("com.github.hypfvieh:dbus-java-transport-native-unixsocket:5.1.0")
-
     // Testing
     testImplementation(kotlin("test"))
     testImplementation("org.jetbrains.kotlinx:kotlinx-coroutines-test:1.10.1")
