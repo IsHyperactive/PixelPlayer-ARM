@@ -223,7 +223,7 @@ fun MiniPlayerBar(
                         AppTooltip("Previous") {
                             FilledIconButton(
                                 onClick = onPreviousClick,
-                                modifier = Modifier.size(38.dp),
+                                modifier = Modifier.size(48.dp),
                                 shape = CircleShape,
                                 colors = IconButtonDefaults.filledIconButtonColors(
                                     containerColor = colors.onPrimary,
@@ -241,7 +241,7 @@ fun MiniPlayerBar(
                         AppTooltip(if (isBuffering) "Buffering…" else if (isPlaying) "Pause" else "Play") {
                             FilledIconButton(
                                 onClick = onPlayPauseClick,
-                                modifier = Modifier.size(38.dp),
+                                modifier = Modifier.size(48.dp),
                                 shape = RoundedCornerShape(playPauseCorner),
                                 colors = IconButtonDefaults.filledIconButtonColors(
                                     containerColor = colors.primary,
@@ -267,7 +267,7 @@ fun MiniPlayerBar(
                         AppTooltip("Next") {
                             FilledIconButton(
                                 onClick = onNextClick,
-                                modifier = Modifier.size(38.dp),
+                                modifier = Modifier.size(48.dp),
                                 shape = CircleShape,
                                 colors = IconButtonDefaults.filledIconButtonColors(
                                     containerColor = colors.onPrimary,
@@ -286,7 +286,7 @@ fun MiniPlayerBar(
                             AppTooltip("Mini Player (Ctrl+Shift+M)") {
                                 IconButton(
                                     onClick = onMiniPlayerClick,
-                                    modifier = Modifier.size(32.dp)
+                                    modifier = Modifier.size(44.dp)
                                 ) {
                                     Icon(
                                         painter = painterResource(Res.drawable.ic_rounded_tab),
@@ -301,7 +301,7 @@ fun MiniPlayerBar(
                         AppTooltip("Stop & Close") {
                             IconButton(
                                 onClick = onCloseClick,
-                                modifier = Modifier.size(32.dp)
+                                modifier = Modifier.size(44.dp)
                             ) {
                                 Icon(
                                     painter = painterResource(Res.drawable.ic_rounded_close),
