@@ -1,1 +1,1 @@
-rootProject.name = "PixelPlayerDesktop"
+rootProject.name = "PixelPlayer"
