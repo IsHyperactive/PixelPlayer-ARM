@@ -622,4 +622,15 @@
     <string name="batch_renamed">Nuevo nombre: </string>
     <string name="batch_saving_progress">Guardando etiqueta %1$d de %2$d...</string>
     <string name="batch_save_result">Guardadas %1$d de %2$d. Fallaron %3$d: %4$s</string>
+    <string name="expanded_now_playing">Reproduciendo ahora</string>
+    <string name="expanded_speed_active">Velocidad: %1$sx</string>
+    <string name="expanded_sleep_timer_active">Temporizador activo</string>
+    <string name="expanded_lyrics_title">Letras</string>
+    <string name="expanded_lyrics_saved">Se guardó %1$s</string>
+    <string name="expanded_lyrics_save_failed">No se pudieron guardar las letras</string>
+    <string name="expanded_lyrics_exported">Se exportó %1$s</string>
+    <string name="expanded_lyrics_export_failed">No se pudieron exportar las letras</string>
+    <string name="expanded_lyrics_embedded">Letras incrustadas en el archivo de audio</string>
+    <string name="expanded_lyrics_embed_failed">No se pudieron incrustar las letras</string>
+    <string name="expanded_lyrics_reset">Se restablecieron las letras predeterminadas</string>
 </resources>
