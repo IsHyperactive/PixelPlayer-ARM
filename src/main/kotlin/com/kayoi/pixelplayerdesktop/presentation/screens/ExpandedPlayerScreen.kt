@@ -156,6 +156,13 @@ fun ExpandedPlayerScreen(
     val playerInfo by viewModel.playerInfo.collectAsState()
     val currentSong by viewModel.currentSong.collectAsState()
     val unknownAlbumLabel = stringResource(Res.string.common_unknown_album)
+    val lyricsSavedFormat = stringResource(Res.string.expanded_lyrics_saved)
+    val lyricsSaveFailedMessage = stringResource(Res.string.expanded_lyrics_save_failed)
+    val lyricsExportedFormat = stringResource(Res.string.expanded_lyrics_exported)
+    val lyricsExportFailedMessage = stringResource(Res.string.expanded_lyrics_export_failed)
+    val lyricsEmbeddedMessage = stringResource(Res.string.expanded_lyrics_embedded)
+    val lyricsEmbedFailedMessage = stringResource(Res.string.expanded_lyrics_embed_failed)
+    val lyricsResetMessage = stringResource(Res.string.expanded_lyrics_reset)
     val queue by viewModel.queue.collectAsState()
     val currentQueueIndex by viewModel.currentQueueIndex.collectAsState()
     val allArtists by viewModel.artists.collectAsState()
@@ -858,7 +865,7 @@ fun ExpandedPlayerScreen(
                 onSaveToSongFolder = {
                     showSaveLyricsDialog = false
                     val saved = viewModel.saveLyricsBesideCurrentSong()
-                    lyricsStatusMessage = if (saved != null) stringResource(Res.string.expanded_lyrics_saved, saved.name) else stringResource(Res.string.expanded_lyrics_save_failed)
+                    lyricsStatusMessage = if (saved != null) lyricsSavedFormat.format(saved.name) else lyricsSaveFailedMessage
                 },
                 onExportFile = {
                     showSaveLyricsDialog = false
@@ -870,14 +877,14 @@ fun ExpandedPlayerScreen(
                         initialDir = initialDir
                     ) { file ->
                         val ok = viewModel.exportLyricsToFile(file)
-                        lyricsStatusMessage = if (ok) stringResource(Res.string.expanded_lyrics_exported, file.name) else stringResource(Res.string.expanded_lyrics_export_failed)
+                        lyricsStatusMessage = if (ok) lyricsExportedFormat.format(file.name) else lyricsExportFailedMessage
                     }
                 },
                 onEmbedToAudioFile = {
                     showSaveLyricsDialog = false
                     coroutineScope.launch {
                         val ok = viewModel.saveLyricsToEmbeddedMetadata()
-                        lyricsStatusMessage = if (ok) stringResource(Res.string.expanded_lyrics_embedded) else stringResource(Res.string.expanded_lyrics_embed_failed)
+                        lyricsStatusMessage = if (ok) lyricsEmbeddedMessage else lyricsEmbedFailedMessage
                     }
                 },
                 onDismiss = {
@@ -897,7 +904,7 @@ fun ExpandedPlayerScreen(
                         onClick = {
                             showResetConfirmDialog = false
                             viewModel.resetCurrentSongLyrics()
-                            lyricsStatusMessage = stringResource(Res.string.expanded_lyrics_reset)
+                            lyricsStatusMessage = lyricsResetMessage
                         }
                     ) {
                         Text(stringResource(Res.string.common_reset), color = colors.error)
