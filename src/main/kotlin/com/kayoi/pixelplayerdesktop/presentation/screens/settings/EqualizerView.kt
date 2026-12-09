@@ -37,6 +37,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.sizeIn
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
@@ -209,7 +210,7 @@ fun EqualizerContent(
 
                                 FilledTonalIconButton(
                                     onClick = { showSaveDialog = true },
-                                    modifier = Modifier.size(36.dp),
+                                    modifier = Modifier.sizeIn(minWidth = 48.dp, minHeight = 48.dp),
                                     colors = IconButtonDefaults.filledTonalIconButtonColors(
                                         containerColor = colors.surfaceContainerHighest
                                     )
@@ -219,7 +220,7 @@ fun EqualizerContent(
 
                                 FilledTonalIconButton(
                                     onClick = { showManageDialog = true },
-                                    modifier = Modifier.size(36.dp),
+                                    modifier = Modifier.sizeIn(minWidth = 48.dp, minHeight = 48.dp),
                                     colors = IconButtonDefaults.filledTonalIconButtonColors(
                                         containerColor = colors.surfaceContainerHighest
                                     )
@@ -706,7 +707,7 @@ fun EqualizerDialog(
                         Surface(
                             shape = CircleShape,
                             color = colors.primaryContainer,
-                            modifier = Modifier.size(40.dp)
+                            modifier = Modifier.sizeIn(minWidth = 48.dp, minHeight = 48.dp)
                         ) {
                             Box(contentAlignment = Alignment.Center) {
                                 Icon(painterResource(Res.drawable.ic_rounded_graphic_eq), null, tint = colors.onPrimaryContainer, modifier = Modifier.size(22.dp))
