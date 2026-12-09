@@ -19,16 +19,16 @@
   <img src="https://img.shields.io/badge/License-GPL--3.0-blue?style=for-the-badge" alt="GPL-3.0 license"/>
 </p>
 
-PixelPlayer Desktop es la adaptación de escritorio del reproductor PixelPlayer. Este repositorio mantiene la aplicación de escritorio basada en Kotlin y Compose Multiplatform. El trabajo de compatibilidad prioriza Windows ARM64 nativo, sin depender de emulación x64 para la aplicación ni para sus bibliotecas nativas.
+PixelPlayer es un reproductor musical de escritorio desarrollado en Kotlin y Compose Desktop, mantenido y distribuido exclusivamente para Windows ARM64 nativo.
 
 > **Estado del proyecto:** desarrollo activo. La compilación y las pruebas automatizadas no sustituyen las pruebas de funcionamiento en cada modelo físico de equipo.
 
 ## Contenido
 
 - [Características](#características)
-- [Compatibilidad y arquitectura](#compatibilidad-y-arquitectura)
+- [Plataforma admitida](#plataforma-admitida)
 - [Capturas de pantalla](#capturas-de-pantalla)
-- [Instalación](#instalación)
+- [Descargar](#descargar)
 - [Compilar desde el código fuente](#compilar-desde-el-código-fuente)
 - [Atajos de teclado](#atajos-de-teclado)
 - [Tecnologías](#tecnologías)
@@ -70,7 +70,7 @@ PixelPlayer Desktop es la adaptación de escritorio del reproductor PixelPlayer.
 - Interfaz Compose Multiplatform con Material 3.
 - Temas claros y oscuros, colores dinámicos derivados de las portadas y paletas configurables.
 - Panel de cola adaptable, mini reproductor y vista de reproducción ampliada.
-- Integración con teclas multimedia del sistema y MPRIS en Linux.
+- Integración con teclas multimedia de Windows.
 
 ---
 
@@ -79,7 +79,7 @@ PixelPlayer Desktop es la adaptación de escritorio del reproductor PixelPlayer.
 | Sistema | Arquitectura | Estado |
 | --- | --- | --- |
 | Windows 11 | **ARM64 nativa** | Objetivo principal |
-| Windows 10 ARM64 | ARM64 | Compatibilidad sujeta a validación |
+| Windows 11 | ARM64 nativa | Objetivo admitido |
 
 Este repositorio se enfoca exclusivamente en Windows ARM64 nativo. No se publican ni mantienen paquetes para Windows x64, Linux o macOS, ni se considera la emulación x64 como objetivo de distribución.
 
@@ -127,76 +127,47 @@ Los artefactos de GitHub Actions son compilaciones temporales y no equivalen nec
 
 ### Requisitos
 
-- JDK 21.
+- Windows ARM64.
+- JDK 21 ARM64.
 - Git.
+- 7-Zip para preparar la biblioteca nativa de audio.
 - Conexión a Internet para descargar dependencias de Gradle.
-- Dependencias de desarrollo de mpv en Linux.
-- Para generar un paquete Windows ARM64 nativo: Windows ARM64, JDK 21 ARM64 y las herramientas requeridas por el proyecto.
 
 ### Clonar el repositorio
 
-```bash
+```powershell
 git clone https://github.com/IsHyperactive/PixelPlayer-ARM.git
 cd PixelPlayer-ARM
 ```
 
 ### Ejecutar en modo desarrollo
 
-Linux y macOS:
-
-```bash
-./gradlew run
-```
-
-Windows:
-
 ```powershell
 .\gradlew.bat run
 ```
 
-### Generar paquetes
+### Generar el paquete Windows ARM64
 
-La generación de paquetes depende del sistema operativo anfitrión y de las tareas disponibles para esa plataforma.
-
-Linux:
-
-```bash
-./gradlew packageDeb packageRpm createDistributable
-```
-
-Windows:
+Ejecuta desde Windows ARM64 con JDK 21 ARM64:
 
 ```powershell
-.\gradlew.bat packageExe createDistributable
+.\gradlew.bat packageExe createDistributable --no-daemon
 ```
 
-macOS:
-
-```bash
-./gradlew packageDmg
-```
-
-Para crear el paquete Windows ARM64, ejecuta la compilación desde un entorno Windows ARM64 con JDK 21 ARM64. El flujo automatizado correspondiente también puede iniciarse desde la pestaña **Actions** de GitHub.
+El flujo automatizado también puede iniciarse desde la pestaña **Actions** de GitHub.
 
 ### Pruebas
 
-```bash
-./gradlew test
+```powershell
+.\gradlew.bat test
+.\gradlew.bat check
 ```
-
-Verificación general:
-
-```bash
-./gradlew check
-```
-
-En Windows, utiliza `gradlew.bat` en lugar de `./gradlew`.
 
 ---
 
 ## Atajos de teclado
 
-Pulsa `Ctrl + /` o `F1` dentro de la aplicación para consultar la ayuda de atajos. En macOS, `Command` sustituye a `Ctrl` en los atajos correspondientes.
+Pulsa `Ctrl + /` o `F1` dentro de la aplicación para consultar la ayuda de atajos.
 
 | Acción | Atajo |
 | --- | --- |
