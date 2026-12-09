@@ -74,7 +74,7 @@ fun SettingsSearchResults(
                     )
                     Spacer(modifier = Modifier.height(4.dp))
                     Text(
-                        text = if (results.size == 1) stringResource(Res.string.settings_search_result_one, query) else stringResource(Res.string.settings_search_result_other, results.size, query),
+                        text = if (results.size == 1) stringResource(Res.string.settings_search_result_one, results.size, query) else stringResource(Res.string.settings_search_result_other, results.size, query),
                         style = MaterialTheme.typography.bodyMedium,
                         color = colors.onSurfaceVariant
                     )
