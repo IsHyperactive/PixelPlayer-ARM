@@ -1,0 +1,64 @@
+name: Migrate Studium to PixelPlayer
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  migrate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout migration branch
+        uses: actions/checkout@v4
+        with:
+          ref: migration/pixelplayer-arm64
+          fetch-depth: 0
+
+      - name: Clone upstream PixelPlayer Desktop
+        run: git clone --depth 1 https://github.com/adlifarizi/PixelPlayerDesktop.git upstream
+
+      - name: Replace Studium with PixelPlayer source
+        shell: bash
+        run: |
+          rsync -a --delete \
+            --exclude='.git/' \
+            --exclude='.github/workflows/migrate-pixelplayer.yml' \
+            upstream/ ./
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path("build.gradle.kts")
+          s = p.read_text(encoding="utf-8")
+          s = s.replace(
+              'description = "Downloads and bundles libmpv for Windows x64"',
+              'description = "Downloads and bundles the native libmpv build for Windows"'
+          )
+          s = s.replace(
+              '    val mpvUrl = "https://github.com/shinchiro/mpv-winbuild-cmake/releases/download/20261021/mpv-dev-x86_64-20261021-git-e471496c56.7z"\n'
+              '    val downloadDir = layout.buildDirectory.dir("downloads").get().asFile\n'
+              '    val archiveFile = downloadDir.resolve("mpv-dev-x86_64.7z")',
+              '    val mpvArch = when (System.getProperty("os.arch").lowercase()) {\n'
+              '        "aarch64", "arm64" -> "aarch64"\n'
+              '        else -> "x86_64"\n'
+              '    }\n'
+              '    val mpvUrl = "https://github.com/shinchiro/mpv-winbuild-cmake/releases/download/20261021/mpv-dev-$mpvArch-20261021-git-e471496c56.7z"\n'
+              '    val downloadDir = layout.buildDirectory.dir("downloads").get().asFile\n'
+              '    val archiveFile = downloadDir.resolve("mpv-dev-$mpvArch.7z")'
+          )
+          s = s.replace(
+              '            val tempFile = downloadDir.resolve("mpv-dev-x86_64.7z.part")',
+              '            val tempFile = downloadDir.resolve("mpv-dev-$mpvArch.7z.part")'
+          )
+          if "val mpvArch = when" not in s:
+              raise SystemExit("Could not safely patch the Windows libmpv architecture selection")
+          p.write_text(s, encoding="utf-8")
+          PY
+
+      - name: Commit migrated source
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Replace Studium with PixelPlayer Desktop source"
+          git push origin migration/pixelplayer-arm64
