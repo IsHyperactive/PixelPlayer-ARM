@@ -39,7 +39,7 @@ jobs:
           cache: gradle
 
       - name: Run complete test suite
-        run: .\gradlew test --no-daemon --stacktrace
+        run: ./gradlew test --no-daemon --stacktrace
 
   build-windows-arm64:
     name: Native Windows ARM64 package
