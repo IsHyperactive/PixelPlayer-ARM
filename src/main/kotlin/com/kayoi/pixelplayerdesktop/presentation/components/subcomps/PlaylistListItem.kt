@@ -152,7 +152,7 @@ fun PlaylistListItem(
                         containerColor = colors.primary,
                         contentColor = colors.onPrimary
                     ),
-                    modifier = Modifier.size(38.dp)
+                    modifier = Modifier.size(48.dp)
                 ) {
                     Icon(
                         painter = painterResource(Res.drawable.ic_rounded_play_arrow),
@@ -171,7 +171,7 @@ fun PlaylistListItem(
                         containerColor = Color.Transparent,
                         contentColor = colors.onSurfaceVariant
                     ),
-                    modifier = Modifier.size(36.dp)
+                    modifier = Modifier.size(48.dp)
                 ) {
                     Icon(
                         painter = painterResource(Res.drawable.ic_rounded_more_vert),
