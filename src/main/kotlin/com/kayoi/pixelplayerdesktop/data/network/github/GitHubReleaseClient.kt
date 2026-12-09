@@ -26,8 +26,8 @@ class GitHubReleaseClient(
     private val okHttpClient: OkHttpClient,
     private val json: Json,
     private val ioDispatcher: CoroutineDispatcher = Dispatchers.IO,
-    private val owner: String = "adlifarizi",
-    private val repo: String = "PixelPlayerDesktop"
+    private val owner: String = "IsHyperactive",
+    private val repo: String = "PixelPlayer-ARM"
 ) {
     suspend fun fetchLatestRelease(): AppReleaseInfo? = withContext(ioDispatcher) {
         val url = "https://api.github.com/repos/$owner/$repo/releases/latest"
