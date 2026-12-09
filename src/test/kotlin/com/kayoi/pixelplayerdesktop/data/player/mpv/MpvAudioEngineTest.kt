@@ -44,7 +44,11 @@ class MpvAudioEngineTest {
 
             assertEquals("auto", engine.getCurrentAudioDevice())
             val devices = engine.getAudioDevices()
-            assertTrue(devices.isNotEmpty(), "Audio devices list should not be empty")
+            // A headless CI runner using mpv's null output legitimately has no
+            // physical audio devices. On a normal desktop, keep requiring devices.
+            if (System.getenv("PIXELPLAYER_MPV_AUDIO_OUTPUT") != "null") {
+                assertTrue(devices.isNotEmpty(), "Audio devices list should not be empty")
+            }
             engine.setAudioDevice("auto")
             assertEquals("auto", engine.getCurrentAudioDevice())
 
