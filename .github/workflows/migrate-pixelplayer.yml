@@ -30,8 +30,7 @@ jobs:
         run: |
           rsync -a --delete \
             --exclude='.git/' \
-            --exclude='.github/workflows/migrate-pixelplayer.yml' \
-            --exclude='.github/workflows/build-windows-arm64.yml' \
+            --exclude='.github/workflows/***' \
             "$RUNNER_TEMP/PixelPlayerDesktop/" ./
           python3 - <<'PY'
           from pathlib import Path
