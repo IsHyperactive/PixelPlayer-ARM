@@ -20,6 +20,18 @@ import com.kayoi.pixelplayerdesktop.generated.resources.stats_active_days_count
 import com.kayoi.pixelplayerdesktop.generated.resources.stats_sessions_day
 import com.kayoi.pixelplayerdesktop.generated.resources.stats_top3_share
 import com.kayoi.pixelplayerdesktop.generated.resources.stats_avg_plays_track
+import com.kayoi.pixelplayerdesktop.generated.resources.stats_listening_title
+import com.kayoi.pixelplayerdesktop.generated.resources.stats_heavy_rotation
+import com.kayoi.pixelplayerdesktop.generated.resources.stats_heavy_rotation_desc
+import com.kayoi.pixelplayerdesktop.generated.resources.stats_top_pick
+import com.kayoi.pixelplayerdesktop.generated.resources.stats_listening_habits
+import com.kayoi.pixelplayerdesktop.generated.resources.stats_listening_variety
+import com.kayoi.pixelplayerdesktop.generated.resources.stats_listening_variety_desc
+import com.kayoi.pixelplayerdesktop.generated.resources.stats_no_concentration_data
+import com.kayoi.pixelplayerdesktop.generated.resources.stats_concentration_hint
+import com.kayoi.pixelplayerdesktop.generated.resources.stats_no_activity
+import com.kayoi.pixelplayerdesktop.generated.resources.stats_no_activity_hint
+import com.kayoi.pixelplayerdesktop.generated.resources.stats_no_playback_yet
 
 import org.jetbrains.compose.resources.stringResource
 
@@ -195,7 +207,7 @@ fun StatsScreen(
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Text(
-                            text = "Listening Stats",
+                            text = stringResource(Res.string.stats_listening_title),
                             style = MaterialTheme.typography.headlineMedium.copy(
                                 fontWeight = FontWeight.Bold,
                                 fontSize = 32.sp
@@ -929,13 +941,13 @@ private fun HeavyRotationSection(
     ) {
         Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
             Text(
-                text = "Heavy rotation",
+                text = stringResource(Res.string.stats_heavy_rotation),
                 style = MaterialTheme.typography.titleLarge,
                 fontWeight = FontWeight.Bold,
                 color = colors.onSurface
             )
             Text(
-                text = "What you kept coming back to in this range.",
+                text = stringResource(Res.string.stats_heavy_rotation_desc),
                 style = MaterialTheme.typography.bodyMedium,
                 color = colors.onSurfaceVariant
             )
@@ -1099,7 +1111,7 @@ private fun RotationSpotlightCard(
             verticalArrangement = Arrangement.spacedBy(2.dp)
         ) {
             Text(
-                text = "Top pick",
+                text = stringResource(Res.string.stats_top_pick),
                 style = MaterialTheme.typography.labelMedium,
                 fontWeight = FontWeight.SemiBold,
                 color = content.copy(alpha = 0.76f)
@@ -1336,7 +1348,7 @@ private fun ListeningHabitsGrid(
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
         Text(
-            text = "Listening habits",
+            text = stringResource(Res.string.stats_listening_habits),
             style = MaterialTheme.typography.titleLarge,
             fontWeight = FontWeight.Bold,
             color = MaterialTheme.colorScheme.onSurface
@@ -1377,7 +1389,7 @@ private fun ListeningHabitsGrid(
                     val activeDaySupporting = if (summary.peakDayDurationMs > 0L) {
                         formatListeningDurationCompact(summary.peakDayDurationMs)
                     } else {
-                        "No playback yet"
+                        stringResource(Res.string.stats_no_playback_yet)
                     }
                     HabitTile(
                         icon = Res.drawable.ic_outlined_calendar_month,
@@ -1534,13 +1546,13 @@ private fun ListeningVarietyCard(
     ) {
         Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
             Text(
-                text = "Listening variety",
+                text = stringResource(Res.string.stats_listening_variety),
                 style = MaterialTheme.typography.titleLarge,
                 fontWeight = FontWeight.Bold,
                 color = MaterialTheme.colorScheme.onSurface
             )
             Text(
-                text = "How your listening time is distributed across your top tracks.",
+                text = stringResource(Res.string.stats_listening_variety_desc),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
@@ -1577,13 +1589,13 @@ private fun ListeningVarietyCard(
                             )
                         }
                         Text(
-                            text = "No concentration data yet",
+                            text = stringResource(Res.string.stats_no_concentration_data),
                             style = MaterialTheme.typography.titleSmall,
                             fontWeight = FontWeight.SemiBold,
                             color = MaterialTheme.colorScheme.onSurface
                         )
                         Text(
-                            text = "Play more tracks to see how focused your listening is.",
+                            text = stringResource(Res.string.stats_concentration_hint),
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             textAlign = TextAlign.Center
@@ -1770,14 +1782,14 @@ private fun StatsEmptyState(
                 }
 
                 Text(
-                    text = "No Activity for ${range.displayName}",
+                    text = stringResource(Res.string.stats_no_activity, range.displayName),
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.Bold,
                     color = colors.onSurface
                 )
 
                 Text(
-                    text = "Play songs in PixelPlayer to track your listening statistics and habits.",
+                    text = stringResource(Res.string.stats_no_activity_hint),
                     style = MaterialTheme.typography.bodyMedium,
                     color = colors.onSurfaceVariant,
                     textAlign = TextAlign.Center
