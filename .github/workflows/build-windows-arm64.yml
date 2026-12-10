@@ -59,7 +59,7 @@ jobs:
         shell: pwsh
         env:
           PIXELPLAYER_MPV_AUDIO_OUTPUT: "null"
-        run: .\gradlew.bat ciTest --no-daemon --stacktrace
+        run: .\gradlew.bat test --no-daemon --stacktrace
 
       - name: Upload test reports
         if: always()
@@ -67,7 +67,6 @@ jobs:
         with:
           name: PixelPlayer-Windows-ARM64-test-reports
           path: |
-            build/reports/tests/ciTest
             build/reports/tests/test
           if-no-files-found: ignore
           retention-days: 7
