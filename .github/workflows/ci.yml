@@ -24,7 +24,7 @@ concurrency:
 
 jobs:
   test-and-check:
-    name: Check & Unit Tests
+    name: Full test suite & checks
     runs-on: windows-11-arm
     timeout-minutes: 45
 
