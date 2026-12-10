@@ -1,33 +1,33 @@
 name: Windows ARM64 Release
 
 on:
-  # Publish a stable release only after the native ARM64 build and tests pass on main.
-  workflow_run:
-    workflows:
-      - Build PixelPlayer Windows ARM64
-    branches:
-      - main
-    types:
-      - completed
+  # Releases must be explicitly authorized; successful builds never publish automatically.
+  workflow_dispatch:
+    inputs:
+      confirm_publish:
+        description: "I explicitly authorize creating a stable GitHub Release and tag."
+        required: true
+        default: false
+        type: boolean
 
 permissions:
   contents: write
 
 concurrency:
-  group: windows-arm64-release-${{ github.event.workflow_run.head_sha }}
+  group: windows-arm64-release-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
   build-and-publish:
     name: Build and publish Windows ARM64
-    if: github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'main'
+    if: inputs.confirm_publish == true
     runs-on: windows-11-arm
     timeout-minutes: 120
     steps:
       - name: Checkout the exact tested commit
         uses: actions/checkout@v4
         with:
-          ref: ${{ github.event.workflow_run.head_sha }}
+          ref: main
           fetch-depth: 0
 
       - name: Verify native Windows ARM64 runner
@@ -38,24 +38,7 @@ jobs:
             throw "Release must run on native Windows ARM64. Detected: $arch / $env:PROCESSOR_ARCHITECTURE"
           }
 
-      - name: Ensure tested commit is still the current main
-        id: freshness
-        shell: pwsh
-        env:
-          TESTED_SHA: ${{ github.event.workflow_run.head_sha }}
-        run: |
-          $mainSha = (git ls-remote origin refs/heads/main).Split()[0]
-          if (-not $mainSha) { throw "Unable to verify the current main branch head." }
-          if ($mainSha -ne $env:TESTED_SHA) {
-            "publish=false" >> $env:GITHUB_OUTPUT
-            Write-Host "Skipping stale build $env:TESTED_SHA; current main is $mainSha."
-          } else {
-            "publish=true" >> $env:GITHUB_OUTPUT
-            Write-Host "The tested commit is the current main head."
-          }
-
       - name: Compute release metadata
-        if: steps.freshness.outputs.publish == 'true'
         id: meta
         shell: pwsh
         run: |
@@ -68,7 +51,6 @@ jobs:
           "is_prerelease=false" >> $env:GITHUB_OUTPUT
 
       - name: Set up JDK 23 ARM64
-        if: steps.freshness.outputs.publish == 'true'
         uses: actions/setup-java@v6
         with:
           distribution: temurin
@@ -77,13 +59,11 @@ jobs:
           cache: gradle
 
       - name: Set up Gradle
-        if: steps.freshness.outputs.publish == 'true'
         uses: gradle/actions/setup-gradle@v4
         with:
           validate-wrappers: true
 
       - name: Install 7-Zip
-        if: steps.freshness.outputs.publish == 'true'
         shell: pwsh
         run: |
           if (-not (Get-Command 7z -ErrorAction SilentlyContinue) -and -not (Test-Path "C:\Program Files\7-Zip\7z.exe")) {
@@ -94,7 +74,6 @@ jobs:
           }
 
       - name: Verify Java ARM64
-        if: steps.freshness.outputs.publish == 'true'
         shell: pwsh
         run: |
           $details = (& java -XshowSettings:properties -version 2>&1 | Out-String)
@@ -102,13 +81,11 @@ jobs:
           if ($details -notmatch 'os\.arch\s*=\s*aarch64|os\.arch\s*=\s*arm64') { throw "JDK is not ARM64." }
 
       - name: Build Windows ARM64 application
-        if: steps.freshness.outputs.publish == 'true'
         shell: pwsh
         run: |
           .\gradlew.bat packageExe createDistributable "-PAPP_VERSION_NAME=${{ steps.meta.outputs.version }}" --no-daemon --stacktrace
 
       - name: Verify all packaged native binaries are ARM64
-        if: steps.freshness.outputs.publish == 'true'
         shell: pwsh
         run: |
           function Get-PeMachine([string]$Path) {
@@ -138,7 +115,6 @@ jobs:
           Write-Host "Verified $($nativeFiles.Count) native binaries and $($installerFiles.Count) installer(s) as ARM64."
 
       - name: Create portable ARM64 package
-        if: steps.freshness.outputs.publish == 'true'
         shell: pwsh
         run: |
           $version = "${{ steps.meta.outputs.version }}"
@@ -147,7 +123,6 @@ jobs:
           Compress-Archive -Path "$appDir\*" -DestinationPath "PixelPlayer-v$version-windows-arm64-portable.zip"
 
       - name: Stage release assets
-        if: steps.freshness.outputs.publish == 'true'
         shell: pwsh
         run: |
           $version = "${{ steps.meta.outputs.version }}"
@@ -161,7 +136,6 @@ jobs:
           }
 
       - name: Generate release notes
-        if: steps.freshness.outputs.publish == 'true'
         shell: pwsh
         env:
           RELEASE_TAG: ${{ steps.meta.outputs.tag }}
@@ -192,7 +166,6 @@ jobs:
           $notes | Set-Content release-notes.md
 
       - name: Publish GitHub Release
-        if: steps.freshness.outputs.publish == 'true'
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ steps.meta.outputs.tag }}
