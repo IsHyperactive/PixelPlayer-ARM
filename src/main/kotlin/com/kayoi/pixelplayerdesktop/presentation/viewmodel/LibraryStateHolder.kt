@@ -148,6 +148,14 @@ class LibraryStateHolder(
         .map { it.isFoldersPlaylistView }
         .stateIn(coroutineScope, SharingStarted.Eagerly, false)
 
+    val isPlaylistsListView: StateFlow<Boolean> = settingsRepository.settingsFlow
+        .map { it.isPlaylistsListView }
+        .stateIn(coroutineScope, SharingStarted.Eagerly, true)
+
+    val playlistGridSize: StateFlow<String> = settingsRepository.settingsFlow
+        .map { it.playlistGridSize }
+        .stateIn(coroutineScope, SharingStarted.Eagerly, "MEDIUM")
+
     val quickAccessItems: StateFlow<List<QuickAccessItem>> = settingsRepository.settingsFlow
         .map { it.quickAccessItems }
         .stateIn(coroutineScope, SharingStarted.Eagerly, QuickAccessItem.DEFAULT_ITEMS)
@@ -317,6 +325,14 @@ class LibraryStateHolder(
         coroutineScope.launch {
             settingsRepository.setFoldersPlaylistView(isPlaylistView)
         }
+    }
+
+    fun setPlaylistsListView(isListView: Boolean) {
+        coroutineScope.launch { settingsRepository.setPlaylistsListView(isListView) }
+    }
+
+    fun setPlaylistGridSize(size: String) {
+        coroutineScope.launch { settingsRepository.setPlaylistGridSize(size) }
     }
 
     fun setAppLanguage(language: String) {
