@@ -107,6 +107,7 @@ class SettingsRepositoryTest {
     fun testPlaylistGridPreferencesAreValidatedAndPersisted() = runTest {
         val tempFile = File.createTempFile("test_playlist_grid", ".json")
         tempFile.deleteOnExit()
+        tempFile.writeText("{}")
 
         val repository = SettingsRepositoryImpl(settingsFile = tempFile)
         assertTrue(repository.getSettings().isPlaylistsListView)
