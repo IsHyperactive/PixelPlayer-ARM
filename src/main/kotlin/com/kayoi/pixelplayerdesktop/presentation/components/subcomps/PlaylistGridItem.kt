@@ -34,6 +34,7 @@ import com.kayoi.pixelplayerdesktop.data.model.Playlist
 import com.kayoi.pixelplayerdesktop.data.model.Song
 import com.kayoi.pixelplayerdesktop.generated.resources.Res
 import com.kayoi.pixelplayerdesktop.generated.resources.ic_rounded_more_vert
+import com.kayoi.pixelplayerdesktop.generated.resources.ic_rounded_push_pin
 import com.kayoi.pixelplayerdesktop.presentation.components.PlaylistCover
 
 @Composable
@@ -46,6 +47,8 @@ fun PlaylistGridItem(
     onRenameClick: () -> Unit,
     onDeleteClick: () -> Unit,
     onExportClick: () -> Unit,
+    isPinned: Boolean = false,
+    onTogglePin: () -> Unit = {},
     modifier: Modifier = Modifier
 ) {
     val colors = MaterialTheme.colorScheme
@@ -75,6 +78,11 @@ fun PlaylistGridItem(
                         DropdownMenuItem(text = { Text("Play") }, onClick = { menuExpanded = false; onPlayClick() }, enabled = playlistSongs.isNotEmpty())
                         DropdownMenuItem(text = { Text("Edit playlist") }, onClick = { menuExpanded = false; onRenameClick() })
                         DropdownMenuItem(text = { Text("Export M3U") }, onClick = { menuExpanded = false; onExportClick() })
+                        DropdownMenuItem(
+                            text = { Text(if (isPinned) "Unpin from Quick Access" else "Pin to Quick Access") },
+                            leadingIcon = { Icon(painterResource(Res.drawable.ic_rounded_push_pin), contentDescription = null) },
+                            onClick = { menuExpanded = false; onTogglePin() }
+                        )
                         DropdownMenuItem(text = { Text("Delete") }, onClick = { menuExpanded = false; onDeleteClick() })
                     }
                 }
