@@ -67,6 +67,7 @@ import com.kayoi.pixelplayerdesktop.presentation.components.TrackDialogInput
 import com.kayoi.pixelplayerdesktop.presentation.components.playlistFastScrollLabel
 import com.kayoi.pixelplayerdesktop.presentation.components.subcomps.LibraryActionRow
 import com.kayoi.pixelplayerdesktop.presentation.components.subcomps.PlaylistListItem
+import com.kayoi.pixelplayerdesktop.presentation.components.subcomps.PlaylistGridItem
 import com.kayoi.pixelplayerdesktop.presentation.screens.PlaylistDetailScreen
 import com.kayoi.pixelplayerdesktop.presentation.viewmodel.PlayerViewModel
 import com.kayoi.pixelplayerdesktop.ui.theme.ShapeCache
