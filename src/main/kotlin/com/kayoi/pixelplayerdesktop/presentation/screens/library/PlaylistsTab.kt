@@ -8,6 +8,11 @@ import com.kayoi.pixelplayerdesktop.generated.resources.common_delete_playlist
 import com.kayoi.pixelplayerdesktop.generated.resources.common_delete_playlist_confirm
 import com.kayoi.pixelplayerdesktop.generated.resources.common_delete
 import com.kayoi.pixelplayerdesktop.generated.resources.common_cancel
+import com.kayoi.pixelplayerdesktop.generated.resources.playlist_grid_size
+import com.kayoi.pixelplayerdesktop.generated.resources.playlist_grid_small
+import com.kayoi.pixelplayerdesktop.generated.resources.playlist_grid_medium
+import com.kayoi.pixelplayerdesktop.generated.resources.playlist_grid_large
+import com.kayoi.pixelplayerdesktop.generated.resources.playlist_grid_extra_large
 
 import org.jetbrains.compose.resources.stringResource
 
@@ -187,10 +192,21 @@ fun PlaylistsTab(
                 ) {
                     Box {
                         androidx.compose.material3.TextButton(onClick = { showGridSizeMenu = true }) {
-                            Text("Grid size: ${playlistGridSize.lowercase().replace('_', ' ')}")
+                            val sizeLabel = when (playlistGridSize) {
+                                "SMALL" -> stringResource(Res.string.playlist_grid_small)
+                                "LARGE" -> stringResource(Res.string.playlist_grid_large)
+                                "EXTRA_LARGE" -> stringResource(Res.string.playlist_grid_extra_large)
+                                else -> stringResource(Res.string.playlist_grid_medium)
+                            }
+                            Text(stringResource(Res.string.playlist_grid_size, sizeLabel))
                         }
                         DropdownMenu(expanded = showGridSizeMenu, onDismissRequest = { showGridSizeMenu = false }) {
-                            listOf("SMALL" to "Small", "MEDIUM" to "Medium", "LARGE" to "Large", "EXTRA_LARGE" to "Extra large").forEach { (key, label) ->
+                            listOf(
+                                "SMALL" to stringResource(Res.string.playlist_grid_small),
+                                "MEDIUM" to stringResource(Res.string.playlist_grid_medium),
+                                "LARGE" to stringResource(Res.string.playlist_grid_large),
+                                "EXTRA_LARGE" to stringResource(Res.string.playlist_grid_extra_large)
+                            ).forEach { (key, label) ->
                                 DropdownMenuItem(text = { Text(label) }, onClick = { viewModel.setPlaylistGridSize(key); showGridSizeMenu = false })
                             }
                         }
