@@ -23,6 +23,10 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.grid.GridCells
+import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
+import androidx.compose.foundation.lazy.grid.itemsIndexed as gridItemsIndexed
+import androidx.compose.foundation.lazy.grid.rememberLazyGridState
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -30,6 +34,9 @@ import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -90,11 +97,27 @@ fun PlaylistsTab(
     } else {
         val colors = MaterialTheme.colorScheme
         val currentPlaylistSortOption by viewModel.libraryStateHolder.playlistSortOption.collectAsState()
+        val isPlaylistsListView by viewModel.isPlaylistsListView.collectAsState()
+        val playlistGridSize by viewModel.playlistGridSize.collectAsState()
         val quickAccessItems by viewModel.quickAccessItems.collectAsState()
         val pinnedPlaylistIds = remember(quickAccessItems) {
             quickAccessItems.filter { it.type == QuickAccessType.PLAYLIST }.map { it.targetKey }.toSet()
         }
         val playlistsListState = rememberLazyListState()
+        val playlistsGridState = rememberLazyGridState()
+        var showGridSizeMenu by remember { mutableStateOf(false) }
+        val gridMinSize = when (playlistGridSize) {
+            "SMALL" -> 124.dp
+            "LARGE" -> 224.dp
+            "EXTRA_LARGE" -> 280.dp
+            else -> 172.dp
+        }
+        val gridCoverSize = when (playlistGridSize) {
+            "SMALL" -> 92.dp
+            "LARGE" -> 184.dp
+            "EXTRA_LARGE" -> 232.dp
+            else -> 140.dp
+        }
         var lastHandledPlaylistSortKey by remember { mutableStateOf(currentPlaylistSortOption.storageKey) }
         var pendingPlaylistSortScrollReset by remember { mutableStateOf(false) }
 
@@ -138,6 +161,9 @@ fun PlaylistsTab(
                 itemCountLabel = "playlists",
                 currentSortOption = currentPlaylistSortOption,
                 availableSortOptions = SortOption.PLAYLISTS,
+                showViewModeToggle = true,
+                isListView = isPlaylistsListView,
+                onToggleViewMode = { viewModel.setPlaylistsListView(!isPlaylistsListView) },
                 showCreateButton = true,
                 createButtonLabel = "New",
                 onCreateClick = { showCreatePlaylistDialog = true },
@@ -151,6 +177,25 @@ fun PlaylistsTab(
                 showShuffleButton = false,
                 onSortOptionSelect = { option -> viewModel.setPlaylistSortOption(option) }
             )
+
+            if (!isPlaylistsListView) {
+                Row(
+                    modifier = Modifier.fillMaxWidth().padding(end = 28.dp, top = 2.dp, bottom = 4.dp),
+                    horizontalArrangement = Arrangement.End,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Box {
+                        androidx.compose.material3.TextButton(onClick = { showGridSizeMenu = true }) {
+                            Text("Grid size: ${playlistGridSize.lowercase().replace('_', ' ')}")
+                        }
+                        DropdownMenu(expanded = showGridSizeMenu, onDismissRequest = { showGridSizeMenu = false }) {
+                            listOf("SMALL" to "Small", "MEDIUM" to "Medium", "LARGE" to "Large", "EXTRA_LARGE" to "Extra large").forEach { (key, label) ->
+                                DropdownMenuItem(text = { Text(label) }, onClick = { viewModel.setPlaylistGridSize(key); showGridSizeMenu = false })
+                            }
+                        }
+                    }
+                }
+            }
 
             if (filteredPlaylists.isEmpty()) {
                 BoxWithConstraints(
@@ -231,7 +276,7 @@ fun PlaylistsTab(
                 }
             } else {
                 Box(modifier = Modifier.fillMaxSize()) {
-                    LazyColumn(
+                    if (isPlaylistsListView) LazyColumn(
                         state = playlistsListState,
                         modifier = Modifier.fillMaxSize(),
                         contentPadding = PaddingValues(start = 24.dp, end = 28.dp, top = 4.dp, bottom = 16.dp),
@@ -270,13 +315,39 @@ fun PlaylistsTab(
                                 onTogglePin = onTogglePin
                             )
                         }
+                    } else LazyVerticalGrid(
+                        state = playlistsGridState,
+                        columns = GridCells.Adaptive(minSize = gridMinSize),
+                        contentPadding = PaddingValues(start = 24.dp, end = 28.dp, top = 4.dp, bottom = 16.dp),
+                        horizontalArrangement = Arrangement.spacedBy(16.dp),
+                        verticalArrangement = Arrangement.spacedBy(16.dp),
+                        modifier = Modifier.fillMaxSize()
+                    ) {
+                        gridItemsIndexed(filteredPlaylists, key = { _, item -> item.id }) { _, pl ->
+                            val plSongs = remember(pl.songIds, songs) { songs.filter { it.id in pl.songIds } }
+                            PlaylistGridItem(
+                                playlist = pl,
+                                playlistSongs = plSongs,
+                                coverSize = gridCoverSize,
+                                onClick = { onSelectPlaylist(pl.id) },
+                                onPlayClick = { if (plSongs.isNotEmpty()) viewModel.playSongs(plSongs, 0) },
+                                onRenameClick = { playlistToRename = pl },
+                                onDeleteClick = { playlistToDelete = pl },
+                                onExportClick = {
+                                    DirectoryPicker.saveM3uFile(defaultFileName = "${pl.name}.m3u") { targetFile ->
+                                        viewModel.exportPlaylistToM3u(pl.id, targetFile)
+                                    }
+                                }
+                            )
+                        }
                     }
 
                     ExpressiveScrollBar(
                         modifier = Modifier
                             .align(Alignment.CenterEnd)
                             .padding(end = 4.dp, top = 4.dp, bottom = 16.dp),
-                        listState = playlistsListState,
+                        listState = if (isPlaylistsListView) playlistsListState else null,
+                        gridState = if (!isPlaylistsListView) playlistsGridState else null,
                         dragLabelProvider = playlistFastScrollLabelProvider
                     )
                 }
