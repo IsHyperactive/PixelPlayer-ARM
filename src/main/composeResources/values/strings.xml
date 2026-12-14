@@ -633,4 +633,11 @@
     <string name="expanded_lyrics_embedded">Embedded lyrics into audio file</string>
     <string name="expanded_lyrics_embed_failed">Failed to embed lyrics</string>
     <string name="expanded_lyrics_reset">Lyrics reset to default</string>
+    <string name="playlist_grid_size">Grid size: %1$s</string>
+    <string name="playlist_grid_small">Small</string>
+    <string name="playlist_grid_medium">Medium</string>
+    <string name="playlist_grid_large">Large</string>
+    <string name="playlist_grid_extra_large">Extra large</string>
+    <string name="playlist_pin_quick_access">Pin to Quick Access</string>
+    <string name="playlist_unpin_quick_access">Unpin from Quick Access</string>
 </resources>
