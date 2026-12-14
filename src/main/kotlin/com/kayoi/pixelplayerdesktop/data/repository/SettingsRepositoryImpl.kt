@@ -218,6 +218,15 @@ class SettingsRepositoryImpl(
         updateSettings { it.copy(isFoldersPlaylistView = isPlaylistView) }
     }
 
+    override suspend fun setPlaylistsListView(isListView: Boolean) {
+        updateSettings { it.copy(isPlaylistsListView = isListView) }
+    }
+
+    override suspend fun setPlaylistGridSize(size: String) {
+        val supported = setOf("SMALL", "MEDIUM", "LARGE", "EXTRA_LARGE")
+        updateSettings { it.copy(playlistGridSize = size.uppercase().takeIf(supported::contains) ?: "MEDIUM") }
+    }
+
     override suspend fun setMinSongDuration(durationMs: Int) {
         updateSettings { it.copy(minSongDurationMs = durationMs.coerceIn(0, 120000)) }
     }
