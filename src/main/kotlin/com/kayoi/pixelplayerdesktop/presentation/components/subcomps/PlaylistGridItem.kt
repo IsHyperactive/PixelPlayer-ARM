@@ -1,7 +1,5 @@
 package com.kayoi.pixelplayerdesktop.presentation.components.subcomps
 
-import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -15,6 +13,7 @@ import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -24,16 +23,24 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import org.jetbrains.compose.resources.painterResource
+import org.jetbrains.compose.resources.stringResource
 import com.kayoi.pixelplayerdesktop.data.model.Playlist
 import com.kayoi.pixelplayerdesktop.data.model.Song
 import com.kayoi.pixelplayerdesktop.generated.resources.Res
 import com.kayoi.pixelplayerdesktop.generated.resources.ic_rounded_more_vert
+import com.kayoi.pixelplayerdesktop.generated.resources.common_song_one
+import com.kayoi.pixelplayerdesktop.generated.resources.common_songs_count
+import com.kayoi.pixelplayerdesktop.generated.resources.menu_play_playlist
+import com.kayoi.pixelplayerdesktop.generated.resources.menu_edit_playlist
+import com.kayoi.pixelplayerdesktop.generated.resources.menu_export_m3u
+import com.kayoi.pixelplayerdesktop.generated.resources.menu_delete
+import com.kayoi.pixelplayerdesktop.generated.resources.playlist_pin_quick_access
+import com.kayoi.pixelplayerdesktop.generated.resources.playlist_unpin_quick_access
 import com.kayoi.pixelplayerdesktop.generated.resources.ic_rounded_push_pin
 import com.kayoi.pixelplayerdesktop.presentation.components.PlaylistCover
 
@@ -68,22 +75,21 @@ fun PlaylistGridItem(
                     playlist = playlist,
                     playlistSongs = playlistSongs,
                     size = coverSize,
-                    modifier = Modifier.clip(RoundedCornerShape(16.dp))
                 )
                 Box {
-                    androidx.compose.material3.IconButton(onClick = { menuExpanded = true }) {
-                        Icon(painterResource(Res.drawable.ic_rounded_more_vert), contentDescription = "Playlist options")
+                    IconButton(onClick = { menuExpanded = true }) {
+                        Icon(painterResource(Res.drawable.ic_rounded_more_vert), contentDescription = stringResource(Res.string.menu_more_options))
                     }
                     DropdownMenu(expanded = menuExpanded, onDismissRequest = { menuExpanded = false }) {
-                        DropdownMenuItem(text = { Text("Play") }, onClick = { menuExpanded = false; onPlayClick() }, enabled = playlistSongs.isNotEmpty())
-                        DropdownMenuItem(text = { Text("Edit playlist") }, onClick = { menuExpanded = false; onRenameClick() })
-                        DropdownMenuItem(text = { Text("Export M3U") }, onClick = { menuExpanded = false; onExportClick() })
+                        DropdownMenuItem(text = { Text(stringResource(Res.string.menu_play_playlist)) }, onClick = { menuExpanded = false; onPlayClick() }, enabled = playlistSongs.isNotEmpty())
+                        DropdownMenuItem(text = { Text(stringResource(Res.string.menu_edit_playlist)) }, onClick = { menuExpanded = false; onRenameClick() })
+                        DropdownMenuItem(text = { Text(stringResource(Res.string.menu_export_m3u)) }, onClick = { menuExpanded = false; onExportClick() })
                         DropdownMenuItem(
-                            text = { Text(if (isPinned) "Unpin from Quick Access" else "Pin to Quick Access") },
+                            text = { Text(stringResource(if (isPinned) Res.string.playlist_unpin_quick_access else Res.string.playlist_pin_quick_access)) },
                             leadingIcon = { Icon(painterResource(Res.drawable.ic_rounded_push_pin), contentDescription = null) },
                             onClick = { menuExpanded = false; onTogglePin() }
                         )
-                        DropdownMenuItem(text = { Text("Delete") }, onClick = { menuExpanded = false; onDeleteClick() })
+                        DropdownMenuItem(text = { Text(stringResource(Res.string.menu_delete)) }, onClick = { menuExpanded = false; onDeleteClick() })
                     }
                 }
             }
@@ -97,7 +103,7 @@ fun PlaylistGridItem(
                 modifier = Modifier.fillMaxWidth()
             )
             Text(
-                text = "${playlist.songIds.size} songs",
+                text = if (playlist.songIds.size == 1) stringResource(Res.string.common_song_one) else stringResource(Res.string.common_songs_count, playlist.songIds.size),
                 style = MaterialTheme.typography.bodySmall,
                 color = colors.onSurfaceVariant,
                 modifier = Modifier.fillMaxWidth()
