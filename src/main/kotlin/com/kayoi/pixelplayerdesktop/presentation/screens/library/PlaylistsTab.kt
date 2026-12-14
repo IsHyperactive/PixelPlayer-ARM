@@ -19,6 +19,7 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -36,7 +37,6 @@ import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -338,7 +338,9 @@ fun PlaylistsTab(
                                     DirectoryPicker.saveM3uFile(defaultFileName = "${pl.name}.m3u") { targetFile ->
                                         viewModel.exportPlaylistToM3u(pl.id, targetFile)
                                     }
-                                }
+                                },
+                                isPinned = pl.id in pinnedPlaylistIds,
+                                onTogglePin = { viewModel.togglePin("playlist_${pl.id}", pl.name, QuickAccessType.PLAYLIST, pl.id, pl.id in pinnedPlaylistIds) }
                             )
                         }
                     }
