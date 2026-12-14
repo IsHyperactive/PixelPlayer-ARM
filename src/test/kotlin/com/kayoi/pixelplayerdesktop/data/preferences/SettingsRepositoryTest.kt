@@ -37,6 +37,8 @@ class SettingsRepositoryTest {
         repository.setAlbumsListView(true)
         repository.setArtistsListView(true)
         repository.setFoldersPlaylistView(true)
+        repository.setPlaylistsListView(false)
+        repository.setPlaylistGridSize("EXTRA_LARGE")
         repository.setLyricsAlignment("center")
         repository.setLyricsSyncOffset("song_123", 500)
         repository.setLyricsSyncOffset("song_456", -300)
@@ -52,6 +54,8 @@ class SettingsRepositoryTest {
         assertEquals(true, updated.isAlbumsListView)
         assertEquals(true, updated.isArtistsListView)
         assertEquals(true, updated.isFoldersPlaylistView)
+        assertEquals(false, updated.isPlaylistsListView)
+        assertEquals("EXTRA_LARGE", updated.playlistGridSize)
         assertEquals("center", updated.lyricsAlignment)
         assertEquals(500, updated.lyricsSyncOffsets["song_123"])
         assertEquals(-300, updated.lyricsSyncOffsets["song_456"])
@@ -93,8 +97,33 @@ class SettingsRepositoryTest {
         assertEquals(true, reloadedSettings.isAlbumsListView)
         assertEquals(true, reloadedSettings.isArtistsListView)
         assertEquals(true, reloadedSettings.isFoldersPlaylistView)
+        assertEquals(false, reloadedSettings.isPlaylistsListView)
+        assertEquals("EXTRA_LARGE", reloadedSettings.playlistGridSize)
         assertEquals("center", reloadedSettings.lyricsAlignment)
         assertEquals(-300, reloadedSettings.lyricsSyncOffsets["song_456"])
+    }
+
+    @Test
+    fun testPlaylistGridPreferencesAreValidatedAndPersisted() = runTest {
+        val tempFile = File.createTempFile("test_playlist_grid", ".json")
+        tempFile.deleteOnExit()
+        tempFile.writeText("{}")
+
+        val repository = SettingsRepositoryImpl(settingsFile = tempFile)
+        assertTrue(repository.getSettings().isPlaylistsListView)
+        assertEquals("MEDIUM", repository.getSettings().playlistGridSize)
+
+        repository.setPlaylistsListView(false)
+        repository.setPlaylistGridSize("  extra_large  ")
+        assertEquals(false, repository.getSettings().isPlaylistsListView)
+        assertEquals("EXTRA_LARGE", repository.getSettings().playlistGridSize)
+
+        repository.setPlaylistGridSize("unsupported")
+        assertEquals("MEDIUM", repository.getSettings().playlistGridSize)
+
+        val reloaded = SettingsRepositoryImpl(settingsFile = tempFile)
+        assertEquals(false, reloaded.getSettings().isPlaylistsListView)
+        assertEquals("MEDIUM", reloaded.getSettings().playlistGridSize)
     }
 
     @Test

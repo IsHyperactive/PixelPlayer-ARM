@@ -32,6 +32,8 @@ data class UserSettings(
     val isAlbumsListView: Boolean = false,
     val isArtistsListView: Boolean = false,
     val isFoldersPlaylistView: Boolean = false,
+    val isPlaylistsListView: Boolean = true,
+    val playlistGridSize: String = "MEDIUM",
     val minSongDurationMs: Int = 10000,
     val minTracksPerAlbum: Int = 1,
     val albumArtCacheLimitMb: Int = 200,

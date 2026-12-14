@@ -43,6 +43,8 @@ interface SettingsRepository {
     suspend fun setAlbumsListView(isListView: Boolean)
     suspend fun setArtistsListView(isListView: Boolean)
     suspend fun setFoldersPlaylistView(isPlaylistView: Boolean)
+    suspend fun setPlaylistsListView(isListView: Boolean)
+    suspend fun setPlaylistGridSize(size: String)
     suspend fun setMinSongDuration(durationMs: Int)
     suspend fun setMinTracksPerAlbum(minTracks: Int)
     suspend fun setAlbumArtCacheLimitMb(limitMb: Int)

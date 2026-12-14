@@ -235,6 +235,8 @@ class PlayerViewModel(
     val isAlbumsListView = libraryStateHolder.isAlbumsListView
     val isArtistsListView = libraryStateHolder.isArtistsListView
     val isFoldersPlaylistView = libraryStateHolder.isFoldersPlaylistView
+    val isPlaylistsListView = libraryStateHolder.isPlaylistsListView
+    val playlistGridSize = libraryStateHolder.playlistGridSize
     val minSongDurationMs = libraryStateHolder.minSongDurationMs
     val minTracksPerAlbum = libraryStateHolder.minTracksPerAlbum
     val albumArtCacheLimitMb = libraryStateHolder.albumArtCacheLimitMb
@@ -259,6 +261,8 @@ class PlayerViewModel(
     fun setAlbumsListView(isListView: Boolean) = libraryStateHolder.setAlbumsListView(isListView)
     fun setArtistsListView(isListView: Boolean) = libraryStateHolder.setArtistsListView(isListView)
     fun setFoldersPlaylistView(isPlaylistView: Boolean) = libraryStateHolder.setFoldersPlaylistView(isPlaylistView)
+    fun setPlaylistsListView(isListView: Boolean) = libraryStateHolder.setPlaylistsListView(isListView)
+    fun setPlaylistGridSize(size: String) = libraryStateHolder.setPlaylistGridSize(size)
     fun setAppLanguage(language: String) = libraryStateHolder.setAppLanguage(language)
     fun setInitialSetupDone(done: Boolean) = libraryStateHolder.setInitialSetupDone(done)
     fun setFetchDeezerArtistImages(enabled: Boolean) = libraryStateHolder.setFetchDeezerArtistImages(enabled)

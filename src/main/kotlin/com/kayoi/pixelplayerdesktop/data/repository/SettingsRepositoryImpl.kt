@@ -1,6 +1,7 @@
 package com.kayoi.pixelplayerdesktop.data.repository
 
 import java.io.File
+import java.util.Locale
 import kotlin.math.roundToInt
 
 import kotlinx.coroutines.CoroutineDispatcher
@@ -216,6 +217,16 @@ class SettingsRepositoryImpl(
 
     override suspend fun setFoldersPlaylistView(isPlaylistView: Boolean) {
         updateSettings { it.copy(isFoldersPlaylistView = isPlaylistView) }
+    }
+
+    override suspend fun setPlaylistsListView(isListView: Boolean) {
+        updateSettings { it.copy(isPlaylistsListView = isListView) }
+    }
+
+    override suspend fun setPlaylistGridSize(size: String) {
+        val supported = setOf("SMALL", "MEDIUM", "LARGE", "EXTRA_LARGE")
+        val normalized = size.trim().uppercase(Locale.ROOT).takeIf(supported::contains) ?: "MEDIUM"
+        updateSettings { it.copy(playlistGridSize = normalized) }
     }
 
     override suspend fun setMinSongDuration(durationMs: Int) {
