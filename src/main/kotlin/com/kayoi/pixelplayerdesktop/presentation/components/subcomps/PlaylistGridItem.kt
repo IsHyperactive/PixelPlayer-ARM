@@ -39,6 +39,7 @@ import com.kayoi.pixelplayerdesktop.generated.resources.menu_play_playlist
 import com.kayoi.pixelplayerdesktop.generated.resources.menu_edit_playlist
 import com.kayoi.pixelplayerdesktop.generated.resources.menu_export_m3u
 import com.kayoi.pixelplayerdesktop.generated.resources.menu_delete
+import com.kayoi.pixelplayerdesktop.generated.resources.menu_more_options
 import com.kayoi.pixelplayerdesktop.generated.resources.playlist_pin_quick_access
 import com.kayoi.pixelplayerdesktop.generated.resources.playlist_unpin_quick_access
 import com.kayoi.pixelplayerdesktop.generated.resources.ic_rounded_push_pin
