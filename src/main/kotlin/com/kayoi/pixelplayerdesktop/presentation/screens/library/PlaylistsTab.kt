@@ -150,13 +150,17 @@ fun PlaylistsTab(
             if (currentSortKey != lastHandledPlaylistSortKey) {
                 lastHandledPlaylistSortKey = currentSortKey
                 pendingPlaylistSortScrollReset = true
-                playlistsListState.scrollToItem(0)
+                if (isPlaylistsListView) playlistsListState.scrollToItem(0) else playlistsGridState.scrollToItem(0)
             }
+        }
+
+        LaunchedEffect(searchQuery) {
+            if (isPlaylistsListView) playlistsListState.scrollToItem(0) else playlistsGridState.scrollToItem(0)
         }
 
         LaunchedEffect(filteredPlaylists, pendingPlaylistSortScrollReset) {
             if (pendingPlaylistSortScrollReset) {
-                playlistsListState.scrollToItem(0)
+                if (isPlaylistsListView) playlistsListState.scrollToItem(0) else playlistsGridState.scrollToItem(0)
                 pendingPlaylistSortScrollReset = false
             }
         }
