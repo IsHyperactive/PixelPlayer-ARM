@@ -104,6 +104,28 @@ class SettingsRepositoryTest {
     }
 
     @Test
+    fun testPlaylistGridPreferencesAreValidatedAndPersisted() = runTest {
+        val tempFile = File.createTempFile("test_playlist_grid", ".json")
+        tempFile.deleteOnExit()
+
+        val repository = SettingsRepositoryImpl(settingsFile = tempFile)
+        assertTrue(repository.getSettings().isPlaylistsListView)
+        assertEquals("MEDIUM", repository.getSettings().playlistGridSize)
+
+        repository.setPlaylistsListView(false)
+        repository.setPlaylistGridSize("  extra_large  ")
+        assertEquals(false, repository.getSettings().isPlaylistsListView)
+        assertEquals("EXTRA_LARGE", repository.getSettings().playlistGridSize)
+
+        repository.setPlaylistGridSize("unsupported")
+        assertEquals("MEDIUM", repository.getSettings().playlistGridSize)
+
+        val reloaded = SettingsRepositoryImpl(settingsFile = tempFile)
+        assertEquals(false, reloaded.getSettings().isPlaylistsListView)
+        assertEquals("MEDIUM", reloaded.getSettings().playlistGridSize)
+    }
+
+    @Test
     fun testAppLanguageIsValidatedAndPersisted() = runTest {
         val tempFile = File.createTempFile("test_app_language", ".json")
         tempFile.deleteOnExit()
