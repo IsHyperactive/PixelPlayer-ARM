@@ -633,4 +633,11 @@
     <string name="expanded_lyrics_embedded">Letras incrustadas en el archivo de audio</string>
     <string name="expanded_lyrics_embed_failed">No se pudieron incrustar las letras</string>
     <string name="expanded_lyrics_reset">Se restablecieron las letras predeterminadas</string>
+    <string name="playlist_grid_size">Tamaño de cuadrícula: %1$s</string>
+    <string name="playlist_grid_small">Pequeño</string>
+    <string name="playlist_grid_medium">Mediano</string>
+    <string name="playlist_grid_large">Grande</string>
+    <string name="playlist_grid_extra_large">Extra grande</string>
+    <string name="playlist_pin_quick_access">Fijar en acceso rápido</string>
+    <string name="playlist_unpin_quick_access">Quitar de acceso rápido</string>
 </resources>
