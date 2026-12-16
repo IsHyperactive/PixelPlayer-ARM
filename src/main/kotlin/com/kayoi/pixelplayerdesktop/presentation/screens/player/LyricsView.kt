@@ -7,6 +7,7 @@ import org.jetbrains.compose.resources.stringResource
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -194,9 +195,9 @@ fun LyricsView(
             }
             val itemSpacing = if (isCompact) 8.dp else 12.dp
             val (baseMainSize, baseRomanSize) = when (textSize.lowercase()) {
-                "small" -> 18.sp to 13.5.sp
-                "large" -> 28.sp to 19.5.sp
-                else -> 23.sp to 16.5.sp
+                "small" -> 20.sp to 14.sp
+                "large" -> 34.sp to 21.sp
+                else -> 28.sp to 18.5.sp
             }
             val mainFontSize = when {
                 isVeryCompact -> (baseMainSize.value - 4f).sp
@@ -213,7 +214,7 @@ fun LyricsView(
                     val targetIndex = when {
                         isVeryCompact -> activeIndex
                         isCompact -> (activeIndex - 1).coerceAtLeast(0)
-                        else -> (activeIndex - 2).coerceAtLeast(0)
+                        else -> (activeIndex - 1).coerceAtLeast(0)
                     }
                     listState.animateScrollToItem(targetIndex)
                 } else if (activeIndex < 0) {
@@ -247,7 +248,7 @@ fun LyricsView(
                     )
                 } else {
                     val scaleAnim = animateFloatAsState(
-                        targetValue = if (isActive) 1f else 17f / 23f,
+                        targetValue = if (isActive) 1f else 0.86f,
                         animationSpec = spring(stiffness = Spring.StiffnessLow),
                         label = "lyricScale"
                     )
@@ -255,8 +256,8 @@ fun LyricsView(
                     val alphaAnim = animateFloatAsState(
                         targetValue = when {
                             isActive -> 1f
-                            isPast -> 0.85f
-                            else -> 0.38f
+                            isPast -> 0.66f
+                            else -> 0.34f
                         },
                         animationSpec = spring(stiffness = Spring.StiffnessLow),
                         label = "lyricAlpha"
@@ -265,9 +266,9 @@ fun LyricsView(
                     val textColor = if (isActive) {
                         colors.primary
                     } else if (isPast) {
-                        colors.onSurface
+                        colors.onSurface.copy(alpha = 0.78f)
                     } else {
-                        colors.onSurfaceVariant
+                        colors.onSurfaceVariant.copy(alpha = 0.58f)
                     }
 
                     val romanization = remember(line, hasKana) {
@@ -280,9 +281,13 @@ fun LyricsView(
                     Column(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .clip(RoundedCornerShape(12.dp))
+                            .clip(RoundedCornerShape(18.dp))
+                            .background(
+                                color = if (isActive) colors.primary.copy(alpha = 0.10f) else Color.Transparent,
+                                shape = RoundedCornerShape(18.dp)
+                            )
                             .clickable { onSeekToMs(((line.time - syncOffsetMs).toLong()).coerceAtLeast(0L)) }
-                            .padding(vertical = 4.dp, horizontal = 10.dp)
+                            .padding(vertical = if (isActive) 12.dp else 8.dp, horizontal = 14.dp)
                             .graphicsLayer {
                                 scaleX = scaleAnim.value
                                 scaleY = scaleAnim.value
